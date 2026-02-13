@@ -1,0 +1,43 @@
+{
+  "claim_reference": "CLM90452",
+  "created_date": "2025-09-18",
+  "loss_date": "2025-09-10",
+  "referral_type": "Other CIU Review",
+  "business_area": "Motor",
+  "claim_type": "Motor Comprehensive",
+  "reserve_gbp": 7500.00,
+  "incident": {
+    "location": "Birmingham, West Midlands",
+    "details": "Rear-end collision at a traffic light junction",
+    "concern_type": "Inflated Repair Estimate",
+    "circumstances": "The insured driver reports that their vehicle was stationary at a red traffic light when it was struck from behind by a third-party vehicle. The claimant states that significant rear bumper, boot lid, and structural damage was sustained. The claim was reported three days after the incident.",
+    "concerns": "The submitted repair estimate appears disproportionate to the reported low-speed impact. Damage claimed includes components not typically affected in rear-end collisions."
+  },
+  "parties": {
+    "insured_driver": {
+      "title": "Mr",
+      "first_name": "James",
+      "last_name": "Walker",
+      "full_name": "James Walker",
+      "date_of_birth": "1988-04-12",
+      "address": {
+        "line_1": "24 High Street",
+        "city": "Birmingham",
+        "postcode": "B12 8AA",
+        "region": "uk"
+      },
+      "phone_number": "+447700900123",
+      "email": "j.walker88@email.co.uk",
+      "vehicle": {
+        "vrn": "AB12CDE",
+        "make": "Ford",
+        "model": "Focus",
+        "year": 2019
+      }
+    }
+  },
+  "client": {
+    "client_id": "2",
+    "client_name": "ClaimSure Partners"
+  }
+}

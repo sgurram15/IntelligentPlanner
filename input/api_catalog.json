@@ -1,0 +1,650 @@
+{
+  "catalog_version": "1.0.0",
+  "last_updated": "2026-02-12",
+  "providers": {
+    "telesign": {
+      "provider_name": "Telesign",
+      "base_endpoint": "https://rest-ww.telesign.com",
+      "apis": {
+        "telesign_phoneid": {
+          "api_name": "Phone ID",
+          "category": "phone",
+          "route_url": "/v1/phoneid/{phone_number}",
+          "cost_per_call_gbp": 0.50,
+          "description": "Phone type, carrier, and basic validation",
+          "region": "global",
+          "required_inputs": ["phone_number"],
+          "output_summary": "Phone type, carrier, location, validation status",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "contact_validation"
+        },
+        "telesign_live": {
+          "api_name": "Live",
+          "category": "phone",
+          "route_url": "/v1/phoneid/live/{phone_number}",
+          "cost_per_call_gbp": 0.75,
+          "description": "Real-time phone number verification with live network check",
+          "region": "global",
+          "required_inputs": ["phone_number"],
+          "output_summary": "Live network status, phone reachability, real-time validation",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "contact_validation"
+        },
+        "telesign_score": {
+          "api_name": "Score",
+          "category": "phone",
+          "route_url": "/v1/score/{phone_number}",
+          "cost_per_call_gbp": 1.00,
+          "description": "Fraud risk score and phone reputation analysis",
+          "region": "global",
+          "required_inputs": ["phone_number"],
+          "output_summary": "Risk score, fraud indicators, phone reputation",
+          "dlb_default_layers": ["1a", "1b"],
+          "evidence_category": "fraud_risk"
+        }
+      }
+    },
+    "lexisnexis_rms": {
+      "provider_name": "LexisNexis RMS",
+      "base_endpoint": "https://ws-eddinsight.tracesmart.co.uk",
+      "apis": {
+        "rms_people_search": {
+          "api_name": "People Search",
+          "category": "identity",
+          "route_url": "/api/v1/people/search",
+          "cost_per_call_gbp": 2.50,
+          "description": "Person address history, CCJ, mortality and insolvency data",
+          "region": "uk",
+          "required_inputs": ["full_name", "date_of_birth"],
+          "output_summary": "Address history, CCJ records, insolvency status, mortality check",
+          "dlb_default_layers": ["1a", "1b", "2"],
+          "evidence_category": "identity_verification"
+        },
+        "rms_reverse_people_search": {
+          "api_name": "Reverse People Search",
+          "category": "identity",
+          "route_url": "/api/v1/people/search",
+          "cost_per_call_gbp": 2.50,
+          "description": "Reverse lookup from address to persons associated",
+          "region": "uk",
+          "required_inputs": ["address", "postcode"],
+          "output_summary": "Residents at address, historical occupants, current occupiers",
+          "dlb_default_layers": ["1b", "2"],
+          "evidence_category": "identity_verification"
+        }
+      }
+    },
+    "lexisnexis_idu": {
+      "provider_name": "LexisNexis IDU",
+      "base_endpoint": "https://ws-idu.tracesmart.co.uk",
+      "apis": {
+        "idu_comprehensive": {
+          "api_name": "IDU Comprehensive",
+          "category": "identity",
+          "route_url": "/v5.8",
+          "cost_per_call_gbp": 5.00,
+          "description": "Detailed identity data including CCJ, insolvency, land registry and AML sanctions",
+          "region": "uk",
+          "required_inputs": ["full_name", "date_of_birth", "address"],
+          "output_summary": "CCJ records, insolvency data, PRS (Land Registry), sanctions (AML) screening",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "identity_verification"
+        }
+      }
+    },
+    "lexisnexis_emailage": {
+      "provider_name": "LexisNexis Emailage",
+      "base_endpoint": "https://h-api-sb.online-metrix.net",
+      "apis": {
+        "emailage_query": {
+          "api_name": "Emailage",
+          "category": "email",
+          "route_url": "/api/attribute-query?org_id={OrgId}&api_key={APIKey}&service_type=session-policy&policy=emailage&output_format=json&event_type=transaction_other&account_email={email}",
+          "cost_per_call_gbp": 0.75,
+          "description": "Email reputation, risk analysis and fraud detection",
+          "region": "global",
+          "required_inputs": ["email"],
+          "output_summary": "Email reputation score, fraud risk, domain age, email history",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "fraud_risk"
+        }
+      }
+    },
+    "prospect": {
+      "provider_name": "Prospect",
+      "base_endpoint": "https://oneweb.thecotswoldgroup.co.uk",
+      "apis": {
+        "prospect_search": {
+          "api_name": "Prospect Search",
+          "category": "security",
+          "route_url": "/prospectsearch",
+          "cost_per_call_gbp": 3.00,
+          "description": "Security screening search across multiple databases",
+          "region": "uk",
+          "required_inputs": ["full_name", "date_of_birth"],
+          "output_summary": "Security screening results, potential matches, risk flags",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "identity_verification"
+        },
+        "prospect_hit": {
+          "api_name": "Prospect Hit",
+          "category": "security",
+          "route_url": "/prospecthit",
+          "cost_per_call_gbp": 1.50,
+          "description": "Retrieve detailed hit information from prospect search",
+          "region": "uk",
+          "required_inputs": ["search_id", "hit_id"],
+          "output_summary": "Detailed hit information, match confidence, supporting data",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "identity_verification"
+        },
+        "prospect_profile": {
+          "api_name": "Prospect Profile",
+          "category": "security",
+          "route_url": "/prospectprofile",
+          "cost_per_call_gbp": 2.00,
+          "description": "Complete profile information for security screening",
+          "region": "uk",
+          "required_inputs": ["profile_id"],
+          "output_summary": "Full security profile, detailed background information",
+          "dlb_default_layers": ["3"],
+          "evidence_category": "identity_verification"
+        }
+      }
+    },
+    "companies_house": {
+      "provider_name": "Companies House",
+      "base_endpoint": "https://api.company-information.service.gov.uk",
+      "apis": {
+        "ch_companies_search": {
+          "api_name": "Companies Search",
+          "category": "business",
+          "route_url": "/search/companies?q={search_term}&items_per_page=50&start_index=1",
+          "cost_per_call_gbp": 0.00,
+          "description": "Search for UK limited companies by name or number",
+          "region": "uk",
+          "required_inputs": ["search_term"],
+          "output_summary": "Company details, registration number, status, address",
+          "dlb_default_layers": ["0", "1a", "1b"],
+          "evidence_category": "business_verification"
+        },
+        "ch_people_by_company": {
+          "api_name": "People By Company",
+          "category": "business",
+          "route_url": "/company/{company_number}/officers",
+          "cost_per_call_gbp": 0.00,
+          "description": "Get officers and directors of a company",
+          "region": "uk",
+          "required_inputs": ["company_number"],
+          "output_summary": "Officers list, directors, appointments, resignations",
+          "dlb_default_layers": ["1a", "1b"],
+          "evidence_category": "business_verification"
+        },
+        "ch_disqualified_officer": {
+          "api_name": "Disqualified Officer",
+          "category": "business",
+          "route_url": "/disqualified-officers/natural/{officer_id}",
+          "cost_per_call_gbp": 0.00,
+          "description": "Get details of a disqualified company officer",
+          "region": "uk",
+          "required_inputs": ["officer_id"],
+          "output_summary": "Disqualification details, reasons, period, restrictions",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "business_verification"
+        },
+        "ch_officer_search": {
+          "api_name": "Officer Search",
+          "category": "business",
+          "route_url": "/search/officers?q={search_term}&items_per_page=50&start_index=1",
+          "cost_per_call_gbp": 0.00,
+          "description": "Search for company officers by name",
+          "region": "uk",
+          "required_inputs": ["search_term"],
+          "output_summary": "Officer matches, appointments, linked companies",
+          "dlb_default_layers": ["1a", "1b"],
+          "evidence_category": "business_verification"
+        },
+        "ch_disqualified_officer_search": {
+          "api_name": "Disqualified Officer Search",
+          "category": "business",
+          "route_url": "/search/disqualified-officers?q={search_term}&items_per_page=50&start_index=1",
+          "cost_per_call_gbp": 0.00,
+          "description": "Search for disqualified company officers",
+          "region": "uk",
+          "required_inputs": ["search_term"],
+          "output_summary": "Disqualified officers list, disqualification details",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "business_verification"
+        },
+        "ch_universal_search": {
+          "api_name": "Universal Search",
+          "category": "business",
+          "route_url": "/search?q={search_term}&items_per_page=50&start_index=1",
+          "cost_per_call_gbp": 0.00,
+          "description": "Search across all Companies House records",
+          "region": "uk",
+          "required_inputs": ["search_term"],
+          "output_summary": "Combined search results, companies, officers, disqualifications",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "business_verification"
+        }
+      }
+    },
+    "ava": {
+      "provider_name": "AVA",
+      "base_endpoint": "https://avaapi-prod.azure-api.net",
+      "apis": {
+        "ava_vehicle_data": {
+          "api_name": "Get Vehicle Data",
+          "category": "vehicle",
+          "route_url": "/api/GetVehicleData/{VRN}",
+          "cost_per_call_gbp": 1.50,
+          "description": "UK vehicle details, MOT history and advertisement data",
+          "region": "uk",
+          "required_inputs": ["vrn"],
+          "output_summary": "Vehicle specifications, MOT history, advertisement data, valuation",
+          "dlb_default_layers": ["1a", "1b"],
+          "evidence_category": "vehicle_verification"
+        }
+      }
+    },
+    "zenserp": {
+      "provider_name": "Zenserp",
+      "base_endpoint": "https://app.zenserp.com",
+      "apis": {
+        "zenserp_search": {
+          "api_name": "Search",
+          "category": "osint",
+          "route_url": "/api/v2/search?apikey={api_key}&device=desktop&gl={location}&q={request_url_link}&num=50",
+          "cost_per_call_gbp": 0.25,
+          "description": "Google search scraping for OSINT research",
+          "region": "global",
+          "required_inputs": ["search_query"],
+          "output_summary": "Search results, snippets, URLs, related queries",
+          "dlb_default_layers": ["1b", "2", "3"],
+          "evidence_category": "osint"
+        }
+      }
+    },
+    "debounce": {
+      "provider_name": "Debounce",
+      "base_endpoint_1": "https://disposable.debounce.io",
+      "base_endpoint_2": "https://api.debounce.io",
+      "apis": {
+        "debounce_disposable": {
+          "api_name": "Disposable Email Check",
+          "category": "email",
+          "route_url": "/?email={email}",
+          "base_endpoint": "https://disposable.debounce.io",
+          "cost_per_call_gbp": 0.10,
+          "description": "Check if email domain is disposable/temporary",
+          "region": "global",
+          "required_inputs": ["email"],
+          "output_summary": "Disposable status, domain validation",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "contact_validation"
+        },
+        "debounce_email_validation": {
+          "api_name": "Email Validation",
+          "category": "email",
+          "route_url": "/v1/?email={email}&api={api_key}",
+          "base_endpoint": "https://api.debounce.io",
+          "cost_per_call_gbp": 0.25,
+          "description": "Comprehensive email validation and deliverability check",
+          "region": "global",
+          "required_inputs": ["email"],
+          "output_summary": "Email validity, deliverability, syntax check, MX records",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "contact_validation"
+        }
+      }
+    },
+    "creditsafe": {
+      "provider_name": "Creditsafe",
+      "base_endpoint": "https://connect.creditsafe.com",
+      "apis": {
+        "creditsafe_land_registry": {
+          "api_name": "Land Registry",
+          "category": "property",
+          "route_url": "/v1/localSolutions/GB/landRegistry/{company_number}",
+          "cost_per_call_gbp": 3.50,
+          "description": "UK land registry information for companies",
+          "region": "uk",
+          "required_inputs": ["company_number"],
+          "output_summary": "Property ownership, land registry records, titles",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "property_verification"
+        },
+        "creditsafe_company_by_number": {
+          "api_name": "Company Search by Number",
+          "category": "business",
+          "route_url": "/v1/companies/{company_number}",
+          "cost_per_call_gbp": 2.00,
+          "description": "Detailed company information by company number",
+          "region": "uk",
+          "required_inputs": ["company_number"],
+          "output_summary": "Company profile, financial data, credit score, director details",
+          "dlb_default_layers": ["1a", "1b", "2"],
+          "evidence_category": "business_verification"
+        },
+        "creditsafe_people_search": {
+          "api_name": "People Search",
+          "category": "business",
+          "route_url": "/v1/people/{people_id}",
+          "cost_per_call_gbp": 1.50,
+          "description": "Search for people associated with businesses",
+          "region": "uk",
+          "required_inputs": ["people_id"],
+          "output_summary": "Person details, business associations, director positions",
+          "dlb_default_layers": ["1b", "2"],
+          "evidence_category": "business_verification"
+        },
+        "creditsafe_company_search": {
+          "api_name": "Company Search",
+          "category": "business",
+          "route_url": "/v1/companies?countries=GB&pageSize=100&exact=true&postCode={company_postcode}&name={company_name}",
+          "cost_per_call_gbp": 1.50,
+          "description": "Search for companies by name and postcode",
+          "region": "uk",
+          "required_inputs": ["company_name", "company_postcode"],
+          "output_summary": "Company matches, registration details, addresses",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "business_verification"
+        }
+      }
+    },
+    "dvla": {
+      "provider_name": "DVLA",
+      "base_endpoint": "https://driver-vehicle-licensing.api.gov.uk",
+      "apis": {
+        "dvla_vehicle_enquiry": {
+          "api_name": "Vehicle Enquiry",
+          "category": "vehicle",
+          "route_url": "/vehicle-enquiry/v1/vehicles",
+          "cost_per_call_gbp": 0.00,
+          "description": "UK vehicle registration and licensing information",
+          "region": "uk",
+          "required_inputs": ["vrn"],
+          "output_summary": "Registration details, vehicle make/model, tax status, MOT expiry",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "vehicle_verification"
+        }
+      }
+    },
+    "experian_motor": {
+      "provider_name": "Experian Motor",
+      "base_endpoint": "https://uk-api.experian.com",
+      "apis": {
+        "experian_automotive_velocity": {
+          "api_name": "Automotive Velocity",
+          "category": "vehicle",
+          "route_url": "/ukci/automotive/v1/vehicle",
+          "cost_per_call_gbp": 2.50,
+          "description": "Comprehensive UK vehicle technical details and history",
+          "region": "uk",
+          "required_inputs": ["vrn"],
+          "output_summary": "Full technical specifications, vehicle history, valuation, insurance data",
+          "dlb_default_layers": ["1b", "2"],
+          "evidence_category": "vehicle_verification"
+        }
+      }
+    },
+    "experian_business": {
+      "provider_name": "Experian Business",
+      "base_endpoint": "https://uk-api.experian.com",
+      "apis": {
+        "experian_business_search": {
+          "api_name": "Business Search",
+          "category": "business",
+          "route_url": "/risk/business/v2/businesstargeter",
+          "cost_per_call_gbp": 2.50,
+          "description": "Search for UK business information and credit data",
+          "region": "uk",
+          "required_inputs": ["business_name", "postcode"],
+          "output_summary": "Business matches, credit scores, financial data, risk indicators",
+          "dlb_default_layers": ["1a", "1b", "2"],
+          "evidence_category": "business_verification"
+        },
+        "experian_non_registered_business": {
+          "api_name": "Non Registered Business Profile",
+          "category": "business",
+          "route_url": "/risk/business/v1/nonregisteredbusinessprofile/{business_reference}",
+          "cost_per_call_gbp": 3.00,
+          "description": "Profile for non-registered businesses including sole traders",
+          "region": "uk",
+          "required_inputs": ["business_reference"],
+          "output_summary": "Business profile, trading history, financial indicators",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "business_verification"
+        }
+      }
+    },
+    "globaldata": {
+      "provider_name": "Global Data",
+      "base_endpoint": "https://gdapi.globaldata.net.au",
+      "apis": {
+        "globaldata_person_history": {
+          "api_name": "Person History",
+          "category": "identity",
+          "route_url": "/api/v2/person_history",
+          "cost_per_call_gbp": 2.00,
+          "description": "Australian person historical data and address history",
+          "region": "australia",
+          "required_inputs": ["full_name", "date_of_birth"],
+          "output_summary": "Address history, identity verification, person records",
+          "dlb_default_layers": ["1a", "1b", "2"],
+          "evidence_category": "identity_verification"
+        },
+        "globaldata_enhanced_record_plus": {
+          "api_name": "Enhanced Record Plus",
+          "category": "identity",
+          "route_url": "/api/v2/enhance_record_plus",
+          "cost_per_call_gbp": 3.50,
+          "description": "Enhanced Australian person data with additional verification",
+          "region": "australia",
+          "required_inputs": ["full_name", "address"],
+          "output_summary": "Enhanced identity data, verification flags, contact details",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "identity_verification"
+        }
+      }
+    },
+    "mot_history": {
+      "provider_name": "MOT History",
+      "base_endpoint": "https://beta.check-mot.service.gov.uk",
+      "apis": {
+        "mot_vehicle_tests": {
+          "api_name": "MOT Tests",
+          "category": "vehicle",
+          "route_url": "/trade/vehicles/mot-tests?registration={vrn}",
+          "cost_per_call_gbp": 0.00,
+          "description": "UK vehicle MOT test history and results",
+          "region": "uk",
+          "required_inputs": ["vrn"],
+          "output_summary": "MOT test history, pass/fail status, advisories, mileage records",
+          "dlb_default_layers": ["1a", "1b"],
+          "evidence_category": "vehicle_verification"
+        }
+      }
+    },
+    "motorweb": {
+      "provider_name": "Motor Web",
+      "base_endpoint": "https://robot.motorweb.com.au",
+      "apis": {
+        "motorweb_auto_description": {
+          "api_name": "Auto Description",
+          "category": "vehicle",
+          "route_url": "/b2b/autodescription/generate/xml/1.0?plate={plate}&jurisdiction={state}",
+          "cost_per_call_gbp": 1.50,
+          "description": "Australian vehicle information lookup",
+          "region": "australia",
+          "required_inputs": ["plate", "state"],
+          "output_summary": "Vehicle description, registration details, basic specifications",
+          "dlb_default_layers": ["1a"],
+          "evidence_category": "vehicle_verification"
+        }
+      }
+    },
+    "pipl": {
+      "provider_name": "PIPL",
+      "base_endpoint": "https://api.pipl.com",
+      "apis": {
+        "pipl_search": {
+          "api_name": "Search",
+          "category": "osint",
+          "route_url": "/search/?full_name={full_name}&phone={phone_number}&email={email}&key={api_key}",
+          "cost_per_call_gbp": 2.00,
+          "description": "Social media and OSINT person information aggregation",
+          "region": "global",
+          "required_inputs": ["full_name"],
+          "output_summary": "Social media profiles, online presence, contact information, relationships",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "osint"
+        }
+      }
+    },
+    "t2a": {
+      "provider_name": "T2A",
+      "base_endpoint": "https://api.t2a.io",
+      "apis": {
+        "t2a_address_person": {
+          "api_name": "Address Person",
+          "category": "property",
+          "route_url": "/rest?method=address_person&api_key={api_key}&output=json&client={reference}&postcode={postcode}&premises={addressline1}",
+          "cost_per_call_gbp": 1.50,
+          "description": "UK property owner and resident information",
+          "region": "uk",
+          "required_inputs": ["postcode", "address_line_1"],
+          "output_summary": "Property owner details, resident information, occupancy data",
+          "dlb_default_layers": ["1b", "2"],
+          "evidence_category": "property_verification"
+        }
+      }
+    },
+    "trustid": {
+      "provider_name": "Trust ID",
+      "base_endpoint": "https://cloud.trustid.co.uk",
+      "apis": {
+        "trustid_create_guest_link": {
+          "api_name": "Create Guest Link",
+          "category": "document",
+          "route_url": "/VPE/guestLink/createGuestLink",
+          "cost_per_call_gbp": 0.50,
+          "description": "Create guest link for document verification session",
+          "region": "global",
+          "required_inputs": ["user_reference"],
+          "output_summary": "Guest link URL, session token, expiry time",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "document_validation"
+        },
+        "trustid_create_document_container": {
+          "api_name": "Create Document Container",
+          "category": "document",
+          "route_url": "/VPE/dataAccess/createDocumentContainer",
+          "cost_per_call_gbp": 0.25,
+          "description": "Create container for document storage",
+          "region": "global",
+          "required_inputs": ["session_id"],
+          "output_summary": "Container ID, storage reference",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "document_validation"
+        },
+        "trustid_create_document": {
+          "api_name": "Create Document",
+          "category": "document",
+          "route_url": "/VPE/dataAccess/createDocument",
+          "cost_per_call_gbp": 0.25,
+          "description": "Create document record for verification",
+          "region": "global",
+          "required_inputs": ["container_id", "document_type"],
+          "output_summary": "Document ID, verification status",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "document_validation"
+        },
+        "trustid_upload_image": {
+          "api_name": "Upload Image",
+          "category": "document",
+          "route_url": "/VPE/dataAccess/uploadImage?__TT_ContainerId={container_id}&__TT_DocumentId={document_id}&__TT_ImageType=2",
+          "cost_per_call_gbp": 0.50,
+          "description": "Upload document image for verification",
+          "region": "global",
+          "required_inputs": ["container_id", "document_id", "image_file"],
+          "output_summary": "Upload status, image reference",
+          "dlb_default_layers": ["2", "3"],
+          "evidence_category": "document_validation"
+        },
+        "trustid_publish_document": {
+          "api_name": "Publish Document",
+          "category": "document",
+          "route_url": "/VPE/dataAccess/publishDocumentContainer",
+          "cost_per_call_gbp": 1.00,
+          "description": "Publish and finalize document verification",
+          "region": "global",
+          "required_inputs": ["container_id"],
+          "output_summary": "Verification results, document authenticity, extracted data",
+          "dlb_default_layers": ["3"],
+          "evidence_category": "document_validation"
+        }
+      }
+    },
+    "vat_api": {
+      "provider_name": "VAT API",
+      "base_endpoint": "https://api.service.hmrc.gov.uk",
+      "apis": {
+        "vat_lookup": {
+          "api_name": "VAT Lookup",
+          "category": "business",
+          "route_url": "/organisations/vat/check-vat-number/lookup/{vat_number}",
+          "cost_per_call_gbp": 0.00,
+          "description": "UK VAT number validation and business details",
+          "region": "uk",
+          "required_inputs": ["vat_number"],
+          "output_summary": "VAT registration status, business name, address, registration date",
+          "dlb_default_layers": ["0", "1a"],
+          "evidence_category": "business_verification"
+        }
+      }
+    },
+    "vehicleid": {
+      "provider_name": "Vehicle ID",
+      "base_endpoint": "https://api.vehicleid.com.au",
+      "apis": {
+        "vehicleid_lookup_by_plate": {
+          "api_name": "Lookup by Plate",
+          "category": "vehicle",
+          "route_url": "/api/p2v/v1/lookup-by-plate?plate={plate}&clientReference={reference}&state={state}&product={service_want_to_search}",
+          "cost_per_call_gbp": 2.00,
+          "description": "Detailed Australian vehicle information by plate number",
+          "region": "australia",
+          "required_inputs": ["plate", "state"],
+          "output_summary": "Vehicle specifications, registration data, ownership history, valuation",
+          "dlb_default_layers": ["1a", "1b", "2"],
+          "evidence_category": "vehicle_verification"
+        }
+      }
+    }
+  },
+  "metadata": {
+    "total_providers": 21,
+    "total_apis": 48,
+    "regions_covered": ["global", "uk", "australia"],
+    "evidence_categories": [
+      "contact_validation",
+      "fraud_risk",
+      "identity_verification",
+      "vehicle_verification",
+      "business_verification",
+      "property_verification",
+      "osint",
+      "document_validation",
+      "financial_risk"
+    ],
+    "dlb_layers": {
+      "0": "Initial screening and basic validation",
+      "1a": "First level enhanced checks",
+      "1b": "First level deep verification",
+      "2": "Second level comprehensive analysis",
+      "3": "Maximum depth investigation"
+    }
+  }
+}

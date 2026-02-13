@@ -1,0 +1,37 @@
+{
+  "client_id": "2",
+  "client_name": "ClaimSure Partners",
+  "subscribed_apis": [
+    "telesign_phoneid",
+    "telesign_live",
+    "telesign_score",
+    "rms_people_search",
+    "rms_reverse_people_search",
+    "idu_comprehensive",
+    "emailage_query",
+    "dvla_vehicle_enquiry",
+    "ava_vehicle_data",
+    "mot_vehicle_tests",
+    "experian_automotive_velocity",
+    "zenserp_search",
+    "debounce_disposable",
+    "debounce_email_validation",
+    "pipl_search",
+    "t2a_address_person",
+    "trustid_create_guest_link",
+    "trustid_create_document_container",
+    "trustid_create_document",
+    "trustid_upload_image",
+    "trustid_publish_document",
+    "ch_companies_search",
+    "ch_officer_search",
+    "ch_universal_search",
+    "creditsafe_company_search"
+  ],
+  "budget_rules": {
+    "default_budget_gbp": 50.00,
+    "high_value_budget_gbp": 150.00,
+    "high_value_threshold_gbp": 10000,
+    "siu_budget_gbp": 500.00
+  }
+}
