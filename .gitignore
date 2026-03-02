@@ -1,5 +1,6 @@
 # Environment & secrets
 .env
+AI_model.txt
 
 # Python virtual environment
 .venv/
