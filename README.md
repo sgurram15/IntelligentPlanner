@@ -53,14 +53,11 @@ toolagen/
 │
 ├── input/
 │   ├── api_catalog.json            # 48 APIs from 21 providers with costs & metadata
-│   └── *.docx                      # SOP documents per claim type
-│
-├── data/
-│   └── clients/
-│       └── claimsure_partners.json # Client subscription & budget rules
-│
-├── sample_claims/
-│   └── clm90452.json               # Sample motor comprehensive claim
+│   ├── *.docx                      # SOP documents per claim type
+│   ├── clients/                    # Client subscription & budget rules
+│   │   └── claimsure_partners.json
+│   └── sample_claims/              # Sample claim JSON files
+│       └── clm90452.json
 │
 ├── output/
 │   └── clm90452_output.json        # Generated investigation plan (JSON)
@@ -111,7 +108,7 @@ Key settings in `config.py`:
 | `DEFAULT_BUDGET_LIMIT` | `500` | Default investigation budget (GBP) |
 | `FRAUD_ESCALATION_THRESHOLD` | `0.8` | Fraud score threshold for SIU escalation |
 
-Client-level budgets are configured in `data/clients/*.json`:
+Client-level budgets are configured in `input/clients/*.json`:
 
 - **Default**: £50 per claim
 - **High-value** (reserve > £10k): £150

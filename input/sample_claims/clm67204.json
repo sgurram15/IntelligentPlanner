@@ -1,0 +1,44 @@
+{
+  "claim_reference": "CLM67204",
+  "created_date": "2025-10-30",
+  "loss_date": "2025-10-22",
+  "referral_type": "Other CIU Review",
+  "business_area": "Motor",
+  "claim_type": "Motor Comprehensive",
+  "reserve_gbp": 9200.00,
+  "incident": {
+    "location": "Sydney, New South Wales",
+    "details": "Side-impact collision at an intersection",
+    "concern_type": "Inflated Repair Estimate",
+    "circumstances": "The insured driver reports being struck on the driver-side door while proceeding through a green traffic light. The third-party ran a red light. The repair estimate submitted includes full replacement of both driver and passenger side panels, structural realignment, and a new paint job for the entire vehicle.",
+    "concerns": "The repair estimate is significantly inflated relative to the described impact. The quote includes work unrelated to the collision area, and the chosen repairer has been flagged in prior investigations."
+  },
+  "parties": {
+    "insured_driver": {
+      "title": "Mrs",
+      "first_name": "Emily",
+      "last_name": "Nguyen",
+      "full_name": "Emily Nguyen",
+      "date_of_birth": "1990-03-25",
+      "address": {
+        "line_1": "42 Pitt Street",
+        "city": "Sydney",
+        "postcode": "2000",
+        "region": "australia"
+      },
+      "phone_number": "+61412345678",
+      "email": "e.nguyen90@gmail.com",
+      "vehicle": {
+        "vrn": "CX45AB",
+        "make": "Toyota",
+        "model": "Camry",
+        "year": 2021,
+        "state": "NSW"
+      }
+    }
+  },
+  "client": {
+    "client_id": "3",
+    "client_name": "Pacific Claims Group"
+  }
+}

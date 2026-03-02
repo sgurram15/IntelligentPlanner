@@ -1,0 +1,42 @@
+{
+  "claim_reference": "CLM10278",
+  "created_date": "2025-11-05",
+  "loss_date": "2025-10-28",
+  "referral_type": "Counter Fraud Referral",
+  "business_area": "Motor",
+  "claim_type": "Motor Third Party",
+  "reserve_gbp": 12000.00,
+  "incident": {
+    "location": "Leeds, West Yorkshire",
+    "details": "Multi-vehicle collision at a roundabout involving three vehicles",
+    "concern_type": "Staged Accident",
+    "circumstances": "The third-party claimant alleges their vehicle was struck by the insured's vehicle at a busy roundabout. Two additional vehicles were also involved. All three third-party drivers have submitted personal injury claims with the same solicitor within 24 hours of the incident.",
+    "concerns": "Classic crash-for-cash indicators: multiple claimants, same legal representative, rapid claim submission, and the reported collision dynamics are inconsistent with the vehicle damage patterns."
+  },
+  "parties": {
+    "insured_driver": {
+      "title": "Ms",
+      "first_name": "Sarah",
+      "last_name": "Patel",
+      "full_name": "Sarah Patel",
+      "date_of_birth": "1992-07-19",
+      "address": {
+        "line_1": "17 Cardigan Road",
+        "city": "Leeds",
+        "postcode": "LS6 3AG",
+        "region": "uk"
+      },
+      "phone_number": "+447911234567",
+      "vehicle": {
+        "vrn": "FG18HJK",
+        "make": "Vauxhall",
+        "model": "Corsa",
+        "year": 2018
+      }
+    }
+  },
+  "client": {
+    "client_id": "2",
+    "client_name": "ClaimSure Partners"
+  }
+}

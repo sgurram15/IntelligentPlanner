@@ -27,11 +27,5 @@
     "ch_officer_search",
     "ch_universal_search",
     "creditsafe_company_search"
-  ],
-  "budget_rules": {
-    "default_budget_gbp": 50.00,
-    "high_value_budget_gbp": 150.00,
-    "high_value_threshold_gbp": 10000,
-    "siu_budget_gbp": 500.00
-  }
+  ]
 }

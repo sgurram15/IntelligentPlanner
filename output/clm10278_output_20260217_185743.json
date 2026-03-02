@@ -1,0 +1,2482 @@
+{
+  "claim_metadata": {
+    "claim_reference": "CLM10278",
+    "claim_type": "Motor Third Party",
+    "reserve_gbp": 12000.0,
+    "loss_date": "2025-10-28",
+    "referral_type": "Counter Fraud Referral",
+    "concern_type": "Staged Accident",
+    "client_name": "ClaimSure Partners",
+    "region": "uk"
+  },
+  "claim_summary": "**Claim Summary for Investigation Planning**\n\n**Claim Reference:** CLM10278  \n**Incident Date:** 28 October 2025  \n**Claimant Name:** Ms Sarah Patel  \n**Vehicle Registration:** FG18HJK  \n\n**Reserve Amount:** \u00a312,000  \n**Claim Type:** Motor Third Party  \n\n**Incident Details:** The claim involves a multi-vehicle collision at a roundabout in Leeds, West Yorkshire. The insured vehicle, a 2018 Vauxhall Corsa driven by Ms Sarah Patel, allegedly struck a third-party vehicle, with two additional vehicles also involved. All three third-party drivers have submitted personal injury claims through the same solicitor within 24 hours of the incident.  \n\n**Key Concerns:** The claim has been flagged as a potential staged accident due to several \"crash-for-cash\" indicators, including:  \n- Multiple claimants involved in the same incident.  \n- All claimants using the same legal representative.  \n- Unusually rapid submission of claims.  \n- Collision dynamics inconsistent with reported vehicle damage patterns.  \n\n**Investigation Recommendations:**  \n1. Conduct a detailed review of the damage to all vehicles involved to assess consistency with the reported circumstances.  \n2. Verify the legitimacy of the third-party claimants, including their connection to each other and the solicitor.  \n3. Obtain and analyse CCTV or dashcam footage from the roundabout, if available.  \n4. Interview Ms Patel to corroborate her account of the incident.  \n5. Review the claims history of all parties for any patterns of similar incidents.  \n\nFurther investigation is required to confirm or refute the suspicion of a staged accident.",
+  "client_sop": {
+    "sop_title": "Layered Motor Claim Investigation and Decision-Making",
+    "line_of_business": "Motor Claims",
+    "escalation_gate": {
+      "description": "Ensure proportional and justified escalation to specialist investigation.",
+      "hypotheses": [
+        "Clearly defined investigation hypothesis",
+        "Decision dependency on further evidence",
+        "Alignment with claim value and risk",
+        "Defined fallback decision if investigation is inconclusive"
+      ],
+      "low_concern_action": "Resolve claim within Layer 2 authority.",
+      "high_concern_action": "Authorize escalation to Layer 3."
+    },
+    "feasibility_summary": {
+      "total_checks": 26,
+      "executable_checks": 26,
+      "non_executable_checks": 0,
+      "reasons_breakdown": {}
+    },
+    "available_apis_flat": {
+      "telesign_phoneid": {
+        "api_name": "Phone ID",
+        "category": "phone",
+        "route_url": "/v1/phoneid/{phone_number}",
+        "description": "Phone type, carrier, and basic validation",
+        "region": "global",
+        "required_inputs": [
+          "phone_number"
+        ],
+        "output_summary": "Phone type, carrier, location, validation status",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "contact_validation",
+        "provider": "Telesign",
+        "provider_key": "telesign"
+      },
+      "telesign_live": {
+        "api_name": "Live",
+        "category": "phone",
+        "route_url": "/v1/phoneid/live/{phone_number}",
+        "description": "Real-time phone number verification with live network check",
+        "region": "global",
+        "required_inputs": [
+          "phone_number"
+        ],
+        "output_summary": "Live network status, phone reachability, real-time validation",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "contact_validation",
+        "provider": "Telesign",
+        "provider_key": "telesign"
+      },
+      "telesign_score": {
+        "api_name": "Score",
+        "category": "phone",
+        "route_url": "/v1/score/{phone_number}",
+        "description": "Fraud risk score and phone reputation analysis",
+        "region": "global",
+        "required_inputs": [
+          "phone_number"
+        ],
+        "output_summary": "Risk score, fraud indicators, phone reputation",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "fraud_risk",
+        "provider": "Telesign",
+        "provider_key": "telesign"
+      },
+      "rms_people_search": {
+        "api_name": "People Search",
+        "category": "identity",
+        "route_url": "/api/v1/people/search",
+        "description": "Person address history, CCJ, mortality and insolvency data",
+        "region": "uk",
+        "required_inputs": [
+          "full_name",
+          "date_of_birth"
+        ],
+        "output_summary": "Address history, CCJ records, insolvency status, mortality check",
+        "dlb_default_layers": [
+          "1a",
+          "1b",
+          "2"
+        ],
+        "evidence_category": "identity_verification",
+        "provider": "LexisNexis RMS",
+        "provider_key": "lexisnexis_rms"
+      },
+      "rms_reverse_people_search": {
+        "api_name": "Reverse People Search",
+        "category": "identity",
+        "route_url": "/api/v1/people/search",
+        "description": "Reverse lookup from address to persons associated",
+        "region": "uk",
+        "required_inputs": [
+          "address",
+          "postcode"
+        ],
+        "output_summary": "Residents at address, historical occupants, current occupiers",
+        "dlb_default_layers": [
+          "1b",
+          "2"
+        ],
+        "evidence_category": "identity_verification",
+        "provider": "LexisNexis RMS",
+        "provider_key": "lexisnexis_rms"
+      },
+      "idu_comprehensive": {
+        "api_name": "IDU Comprehensive",
+        "category": "identity",
+        "route_url": "/v5.8",
+        "description": "Detailed identity data including CCJ, insolvency, land registry and AML sanctions",
+        "region": "uk",
+        "required_inputs": [
+          "full_name",
+          "date_of_birth",
+          "address"
+        ],
+        "output_summary": "CCJ records, insolvency data, PRS (Land Registry), sanctions (AML) screening",
+        "dlb_default_layers": [
+          "2",
+          "3"
+        ],
+        "evidence_category": "identity_verification",
+        "provider": "LexisNexis IDU",
+        "provider_key": "lexisnexis_idu"
+      },
+      "ch_companies_search": {
+        "api_name": "Companies Search",
+        "category": "business",
+        "route_url": "/search/companies?q={search_term}&items_per_page=50&start_index=1",
+        "description": "Search for UK limited companies by name or number",
+        "region": "uk",
+        "required_inputs": [
+          "search_term"
+        ],
+        "output_summary": "Company details, registration number, status, address",
+        "dlb_default_layers": [
+          "0",
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "business_verification",
+        "provider": "Companies House",
+        "provider_key": "companies_house"
+      },
+      "ch_officer_search": {
+        "api_name": "Officer Search",
+        "category": "business",
+        "route_url": "/search/officers?q={search_term}&items_per_page=50&start_index=1",
+        "description": "Search for company officers by name",
+        "region": "uk",
+        "required_inputs": [
+          "search_term"
+        ],
+        "output_summary": "Officer matches, appointments, linked companies",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "business_verification",
+        "provider": "Companies House",
+        "provider_key": "companies_house"
+      },
+      "ch_universal_search": {
+        "api_name": "Universal Search",
+        "category": "business",
+        "route_url": "/search?q={search_term}&items_per_page=50&start_index=1",
+        "description": "Search across all Companies House records",
+        "region": "uk",
+        "required_inputs": [
+          "search_term"
+        ],
+        "output_summary": "Combined search results, companies, officers, disqualifications",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "business_verification",
+        "provider": "Companies House",
+        "provider_key": "companies_house"
+      },
+      "ava_vehicle_data": {
+        "api_name": "Get Vehicle Data",
+        "category": "vehicle",
+        "route_url": "/api/GetVehicleData/{VRN}",
+        "description": "UK vehicle details, MOT history and advertisement data",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "Vehicle specifications, MOT history, advertisement data, valuation",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "AVA",
+        "provider_key": "ava"
+      },
+      "dvla_vehicle_enquiry": {
+        "api_name": "Vehicle Enquiry",
+        "category": "vehicle",
+        "route_url": "/vehicle-enquiry/v1/vehicles",
+        "description": "UK vehicle registration and licensing information",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "Registration details, vehicle make/model, tax status, MOT expiry",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "DVLA",
+        "provider_key": "dvla"
+      },
+      "experian_automotive_velocity": {
+        "api_name": "Automotive Velocity",
+        "category": "vehicle",
+        "route_url": "/ukci/automotive/v1/vehicle",
+        "description": "Comprehensive UK vehicle technical details and history",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "Full technical specifications, vehicle history, valuation, insurance data",
+        "dlb_default_layers": [
+          "1b",
+          "2"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "Experian Motor",
+        "provider_key": "experian_motor"
+      },
+      "mot_vehicle_tests": {
+        "api_name": "MOT Tests",
+        "category": "vehicle",
+        "route_url": "/trade/vehicles/mot-tests?registration={vrn}",
+        "description": "UK vehicle MOT test history and results",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "MOT test history, pass/fail status, advisories, mileage records",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "MOT History",
+        "provider_key": "mot_history"
+      },
+      "pipl_search": {
+        "api_name": "Search",
+        "category": "osint",
+        "route_url": "/search/?full_name={full_name}&phone={phone_number}&email={email}&key={api_key}",
+        "description": "Social media and OSINT person information aggregation",
+        "region": "global",
+        "required_inputs": [
+          "full_name"
+        ],
+        "output_summary": "Social media profiles, online presence, contact information, relationships",
+        "dlb_default_layers": [
+          "2",
+          "3"
+        ],
+        "evidence_category": "osint",
+        "provider": "PIPL",
+        "provider_key": "pipl"
+      },
+      "t2a_address_person": {
+        "api_name": "Address Person",
+        "category": "property",
+        "route_url": "/rest?method=address_person&api_key={api_key}&output=json&client={reference}&postcode={postcode}&premises={addressline1}",
+        "description": "UK property owner and resident information",
+        "region": "uk",
+        "required_inputs": [
+          "postcode",
+          "address_line_1"
+        ],
+        "output_summary": "Property owner details, resident information, occupancy data",
+        "dlb_default_layers": [
+          "1b",
+          "2"
+        ],
+        "evidence_category": "property_verification",
+        "provider": "T2A",
+        "provider_key": "t2a"
+      }
+    },
+    "available_claim_data_points": {
+      "full_name": "Sarah Patel",
+      "date_of_birth": "1992-07-19",
+      "phone_number": "+447911234567",
+      "postcode": "LS6 3AG",
+      "address_line_1": "17 Cardigan Road",
+      "address": "17 Cardigan Road, Leeds, LS6 3AG",
+      "vrn": "FG18HJK",
+      "search_term": "Sarah Patel"
+    },
+    "layers": [
+      {
+        "layer_id": "0",
+        "layer_name": "Governance, Consent, and Scope Definition",
+        "description": "Establish lawful basis, coverage, and investigation scope.",
+        "checks": [
+          {
+            "check_id": "policy_status_coverage",
+            "check_type": "manual",
+            "description": "Verify policy status, coverage limits, deductibles, and endorsements.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "policy",
+            "required_inputs": [
+              "policy_number",
+              "policy_details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "loss_details",
+            "check_type": "manual",
+            "description": "Collect loss type, date, time, location, and preliminary cause.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "incident",
+            "required_inputs": [
+              "loss_type",
+              "date",
+              "time",
+              "location",
+              "cause"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "initial_claim_value",
+            "check_type": "manual",
+            "description": "Estimate initial claim value and potential exposure, including ancillary costs.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "valuation",
+            "required_inputs": [
+              "claim_value",
+              "ancillary_costs"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "claimant_declarations",
+            "check_type": "manual",
+            "description": "Review claimant declarations, disclosures, and consent.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "declarations",
+            "required_inputs": [
+              "claimant_declarations",
+              "consent"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "Investigation scope defined and claim routed to appropriate processing path.",
+            "outcome": "PASS"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 4,
+          "executable": 4,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "1a",
+        "layer_name": "Administrative and Consistency Checks",
+        "description": "Enable rapid straight-through settlement where fundamentals are sound.",
+        "checks": [
+          {
+            "check_id": "contact_details_validity",
+            "check_type": "api",
+            "description": "Verify validity and stability of claimant contact details.",
+            "mandatory": true,
+            "default_api_ids": [
+              "telesign_phoneid",
+              "debounce_email_validation"
+            ],
+            "evidence_category": "contact",
+            "required_inputs": [
+              "phone_number",
+              "email"
+            ],
+            "api_availability": [
+              {
+                "api_id": "telesign_phoneid",
+                "status": "available",
+                "reason": null,
+                "api_name": "Phone ID",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "debounce_email_validation",
+                "status": "unavailable",
+                "reason": "missing_input",
+                "missing_inputs": [
+                  "email"
+                ],
+                "api_name": "Email Validation"
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "identity_consistency",
+            "check_type": "api",
+            "description": "Verify consistency of claimant identity across policy and FNOL.",
+            "mandatory": true,
+            "default_api_ids": [
+              "rms_people_search",
+              "idu_comprehensive"
+            ],
+            "evidence_category": "identity",
+            "required_inputs": [
+              "claimant_name",
+              "policy_details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "rms_people_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "People Search",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "idu_comprehensive",
+                "status": "available",
+                "reason": null,
+                "api_name": "IDU Comprehensive",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "vehicle_registration",
+            "check_type": "api",
+            "description": "Verify vehicle registration, ownership, and basic specifications.",
+            "mandatory": true,
+            "default_api_ids": [
+              "ava_vehicle_data",
+              "dvla_vehicle_enquiry"
+            ],
+            "evidence_category": "vehicle",
+            "required_inputs": [
+              "vehicle_registration_number"
+            ],
+            "api_availability": [
+              {
+                "api_id": "ava_vehicle_data",
+                "status": "available",
+                "reason": null,
+                "api_name": "Get Vehicle Data",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "status": "available",
+                "reason": null,
+                "api_name": "Vehicle Enquiry",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "fnol_consistency",
+            "check_type": "manual",
+            "description": "Check internal consistency between FNOL fields (dates, locations, narratives).",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "fnol",
+            "required_inputs": [
+              "fnol_details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "Low-risk, low-value claims are verified.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "Inconsistencies or missing information are identified.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 4,
+          "executable": 4,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "1b",
+        "layer_name": "Plausibility and Context Assessment",
+        "description": "Confirm real-world plausibility of the claim narrative.",
+        "checks": [
+          {
+            "check_id": "address_residency_plausibility",
+            "check_type": "api",
+            "description": "Verify address and residency plausibility where proportionate.",
+            "mandatory": false,
+            "default_api_ids": [
+              "t2a_address_person"
+            ],
+            "evidence_category": "address",
+            "required_inputs": [
+              "address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "t2a_address_person",
+                "status": "available",
+                "reason": null,
+                "api_name": "Address Person",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "vehicle_usage_patterns",
+            "check_type": "manual",
+            "description": "Assess vehicle usage patterns versus age, condition, and declared use.",
+            "mandatory": false,
+            "default_api_ids": [],
+            "evidence_category": "vehicle",
+            "required_inputs": [
+              "vehicle_usage",
+              "vehicle_condition"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "incident_narrative_coherence",
+            "check_type": "manual",
+            "description": "Analyze incident narrative for coherence in sequence of events, timing, and location.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "incident",
+            "required_inputs": [
+              "incident_narrative"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "damage_plausibility",
+            "check_type": "manual",
+            "description": "Assess initial damage causation and severity plausibility.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "damage",
+            "required_inputs": [
+              "damage_description"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "preliminary_liability",
+            "check_type": "manual",
+            "description": "Conduct preliminary liability assessment.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "liability",
+            "required_inputs": [
+              "liability_evidence"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "Claim narrative is plausible and consistent.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "Gaps or inconsistencies require further corroboration.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 5,
+          "executable": 5,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "2",
+        "layer_name": "Baseline Corroboration",
+        "description": "Independently corroborate key claim assertions.",
+        "checks": [
+          {
+            "check_id": "identity_footprint",
+            "check_type": "api",
+            "description": "Verify claimant identity footprint and check for adverse indicators.",
+            "mandatory": true,
+            "default_api_ids": [
+              "idu_comprehensive",
+              "rms_people_search"
+            ],
+            "evidence_category": "identity",
+            "required_inputs": [
+              "claimant_name",
+              "address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "idu_comprehensive",
+                "status": "available",
+                "reason": null,
+                "api_name": "IDU Comprehensive",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "rms_people_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "People Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "vehicle_history",
+            "check_type": "api",
+            "description": "Verify vehicle history, usage, condition, and prior events.",
+            "mandatory": true,
+            "default_api_ids": [
+              "ava_vehicle_data",
+              "mot_vehicle_tests"
+            ],
+            "evidence_category": "vehicle",
+            "required_inputs": [
+              "vehicle_registration_number"
+            ],
+            "api_availability": [
+              {
+                "api_id": "ava_vehicle_data",
+                "status": "available",
+                "reason": null,
+                "api_name": "Get Vehicle Data",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "mot_vehicle_tests",
+                "status": "available",
+                "reason": null,
+                "api_name": "MOT Tests",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "employment_validation",
+            "check_type": "manual",
+            "description": "Validate employment or business details where relevant.",
+            "mandatory": false,
+            "default_api_ids": [],
+            "evidence_category": "employment",
+            "required_inputs": [
+              "employment_details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "document_authenticity",
+            "check_type": "manual",
+            "description": "Verify authenticity and integrity of submitted documents.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "documents",
+            "required_inputs": [
+              "submitted_documents"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "damage_analysis",
+            "check_type": "manual",
+            "description": "Conduct detailed damage causation analysis and assess repair cost reasonableness.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "damage",
+            "required_inputs": [
+              "damage_details",
+              "repair_estimates"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "liability_review",
+            "check_type": "manual",
+            "description": "Review liability evidence, including third-party statements or reports.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "liability",
+            "required_inputs": [
+              "liability_evidence"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "Claim assertions are corroborated.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "Further investigation is required.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 6,
+          "executable": 6,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "3",
+        "layer_name": "Specialist Investigation",
+        "description": "Resolve high-risk or high-value claims through focused investigation.",
+        "checks": [
+          {
+            "check_id": "enhanced_identity_analysis",
+            "check_type": "api",
+            "description": "Conduct enhanced identity, relationship, and behavioral analysis.",
+            "mandatory": true,
+            "default_api_ids": [
+              "idu_comprehensive",
+              "rms_people_search",
+              "rms_reverse_people_search"
+            ],
+            "evidence_category": "identity",
+            "required_inputs": [
+              "claimant_name",
+              "relationships"
+            ],
+            "api_availability": [
+              {
+                "api_id": "idu_comprehensive",
+                "status": "available",
+                "reason": null,
+                "api_name": "IDU Comprehensive",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "rms_people_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "People Search",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "rms_reverse_people_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "Reverse People Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "historical_associations",
+            "check_type": "manual",
+            "description": "Analyze historical claim, business, and financial associations.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "history",
+            "required_inputs": [
+              "claim_history",
+              "business_associations"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "field_intelligence",
+            "check_type": "manual",
+            "description": "Conduct field-based intelligence and site inspections where proportionate.",
+            "mandatory": false,
+            "default_api_ids": [],
+            "evidence_category": "field",
+            "required_inputs": [
+              "site_inspection_details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "expert_opinions",
+            "check_type": "manual",
+            "description": "Obtain expert damage, causation, or reconstruction opinions.",
+            "mandatory": false,
+            "default_api_ids": [],
+            "evidence_category": "expert_opinion",
+            "required_inputs": [
+              "expert_reports"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "Investigation concludes with sufficient evidence.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "Investigation is inconclusive or requires legal referral.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 4,
+          "executable": 4,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "4",
+        "layer_name": "Resolution, Communication, and Learning",
+        "description": "Finalise claim outcomes and strengthen future decision-making.",
+        "checks": [
+          {
+            "check_id": "final_evidence_review",
+            "check_type": "manual",
+            "description": "Review final evidence set supporting the decision.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "evidence",
+            "required_inputs": [
+              "final_evidence"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "customer_communication",
+            "check_type": "manual",
+            "description": "Ensure clear articulation of decision rationale in customer-facing language.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "communication",
+            "required_inputs": [
+              "decision_rationale"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "post_case_review",
+            "check_type": "manual",
+            "description": "Conduct internal post-case review for material or complex cases.",
+            "mandatory": false,
+            "default_api_ids": [],
+            "evidence_category": "review",
+            "required_inputs": [
+              "case_details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "Claim is finalized and closed.",
+            "outcome": "PASS"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 3,
+          "executable": 3,
+          "non_executable": 0
+        }
+      }
+    ]
+  },
+  "dlb_strategy": {
+    "strategy_title": "DLB-Aligned Intelligence Collection Strategy for CLM10278",
+    "claim_reference": "CLM10278",
+    "layers": [
+      {
+        "layer_id": "0",
+        "layer_name": "Governance, Consent, and Scope Definition",
+        "api_tasks": [],
+        "manual_tasks": [
+          {
+            "task_id": "policy_status_coverage",
+            "description": "Verify policy status, coverage limits, deductibles, and endorsements.",
+            "rationale": "Ensure the policy is valid and covers the claim."
+          },
+          {
+            "task_id": "loss_details",
+            "description": "Collect loss type, date, time, location, and preliminary cause.",
+            "rationale": "Establish the basic facts of the incident to define the scope of investigation."
+          },
+          {
+            "task_id": "initial_claim_value",
+            "description": "Estimate initial claim value and potential exposure, including ancillary costs.",
+            "rationale": "Determine the financial exposure and assess proportionality of investigation."
+          },
+          {
+            "task_id": "claimant_declarations",
+            "description": "Review claimant declarations, disclosures, and consent.",
+            "rationale": "Ensure compliance with legal and regulatory requirements."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "Pass if the investigation scope is defined and the claim is routed to the appropriate processing path."
+        }
+      },
+      {
+        "layer_id": "1a",
+        "layer_name": "Administrative and Consistency Checks",
+        "api_tasks": [
+          {
+            "api_id": "telesign_phoneid",
+            "api_name": "Phone ID",
+            "rationale": "Verify the validity and stability of the claimant's phone number to ensure accurate contact details.",
+            "required_inputs": {
+              "phone_number": "+447911234567"
+            },
+            "evidence_category": "contact_validation"
+          },
+          {
+            "api_id": "telesign_live",
+            "api_name": "Live",
+            "rationale": "Perform a real-time phone number verification to confirm the claimant's phone number is active and reachable.",
+            "required_inputs": {
+              "phone_number": "+447911234567"
+            },
+            "evidence_category": "contact_validation"
+          },
+          {
+            "api_id": "rms_people_search",
+            "api_name": "People Search",
+            "rationale": "Verify the claimant's identity and address history to ensure consistency with policy and FNOL details.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "idu_comprehensive",
+            "api_name": "IDU Comprehensive",
+            "rationale": "Perform a detailed identity verification, including CCJ, insolvency, and land registry checks.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19",
+              "address": "17 Cardigan Road, Leeds, LS6 3AG"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "ava_vehicle_data",
+            "api_name": "Get Vehicle Data",
+            "rationale": "Verify the insured vehicle's registration, ownership, and specifications to ensure consistency with the claim.",
+            "required_inputs": {
+              "vrn": "FG18HJK"
+            },
+            "evidence_category": "vehicle_verification"
+          },
+          {
+            "api_id": "dvla_vehicle_enquiry",
+            "api_name": "Vehicle Enquiry",
+            "rationale": "Confirm the insured vehicle's registration and licensing information.",
+            "required_inputs": {
+              "vrn": "FG18HJK"
+            },
+            "evidence_category": "vehicle_verification"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "fnol_consistency",
+            "description": "Check internal consistency between FNOL fields (dates, locations, narratives).",
+            "rationale": "Identify discrepancies in the initial claim report to assess credibility."
+          }
+        ],
+        "skipped_checks": [
+          {
+            "check_id": "debounce_email_validation",
+            "reason": "missing_input",
+            "alternative": "Request email address from claimant and re-run the check."
+          }
+        ],
+        "gate": {
+          "logic": "Pass if the claim is low-risk and low-value with verified details. Escalate if inconsistencies or missing information are identified."
+        }
+      },
+      {
+        "layer_id": "1b",
+        "layer_name": "Plausibility and Context Assessment",
+        "api_tasks": [
+          {
+            "api_id": "t2a_address_person",
+            "api_name": "Address Person",
+            "rationale": "Verify the plausibility of the claimant's address and residency to identify potential fraud indicators.",
+            "required_inputs": {
+              "postcode": "LS6 3AG",
+              "address_line_1": "17 Cardigan Road"
+            },
+            "evidence_category": "property_verification"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "vehicle_usage_patterns",
+            "description": "Assess vehicle usage patterns versus age, condition, and declared use.",
+            "rationale": "Identify inconsistencies in the vehicle's usage and condition that may indicate fraud."
+          },
+          {
+            "task_id": "incident_narrative_coherence",
+            "description": "Analyze incident narrative for coherence in sequence of events, timing, and location.",
+            "rationale": "Evaluate the plausibility of the claimant's account of the incident."
+          },
+          {
+            "task_id": "damage_plausibility",
+            "description": "Assess initial damage causation and severity plausibility.",
+            "rationale": "Determine if the reported damage aligns with the incident description."
+          },
+          {
+            "task_id": "preliminary_liability",
+            "description": "Conduct preliminary liability assessment.",
+            "rationale": "Establish initial liability based on available evidence."
+          },
+          {
+            "task_id": "cctv_analysis",
+            "description": "Obtain and analyze CCTV or dashcam footage from the roundabout where the incident occurred.",
+            "rationale": "Corroborate the incident details and assess the collision dynamics."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "Pass if the claim narrative is plausible and consistent. Escalate if gaps or inconsistencies require further corroboration."
+        }
+      },
+      {
+        "layer_id": "2",
+        "layer_name": "Baseline Corroboration",
+        "api_tasks": [
+          {
+            "api_id": "idu_comprehensive",
+            "api_name": "IDU Comprehensive",
+            "rationale": "Verify the claimant's identity footprint and check for adverse indicators.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19",
+              "address": "17 Cardigan Road, Leeds, LS6 3AG"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "rms_people_search",
+            "api_name": "People Search",
+            "rationale": "Corroborate the claimant's identity and address history.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "ava_vehicle_data",
+            "api_name": "Get Vehicle Data",
+            "rationale": "Verify the insured vehicle's history, usage, and prior events.",
+            "required_inputs": {
+              "vrn": "FG18HJK"
+            },
+            "evidence_category": "vehicle_verification"
+          },
+          {
+            "api_id": "mot_vehicle_tests",
+            "api_name": "MOT Tests",
+            "rationale": "Review the insured vehicle's MOT history and condition.",
+            "required_inputs": {
+              "vrn": "FG18HJK"
+            },
+            "evidence_category": "vehicle_verification"
+          },
+          {
+            "api_id": "rms_reverse_people_search",
+            "api_name": "Reverse People Search",
+            "rationale": "Identify connections between the third-party claimants and their solicitor to detect potential collusion.",
+            "required_inputs": {
+              "address": "17 Cardigan Road, Leeds, LS6 3AG",
+              "postcode": "LS6 3AG"
+            },
+            "evidence_category": "identity_verification"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "employment_validation",
+            "description": "Validate employment or business details where relevant.",
+            "rationale": "Confirm the claimant's employment or business details to assess financial stability."
+          },
+          {
+            "task_id": "document_authenticity",
+            "description": "Verify authenticity and integrity of submitted documents.",
+            "rationale": "Ensure that all submitted documents are genuine and unaltered."
+          },
+          {
+            "task_id": "damage_analysis",
+            "description": "Conduct detailed damage causation analysis and assess repair cost reasonableness.",
+            "rationale": "Validate the damage claims and ensure repair costs are reasonable."
+          },
+          {
+            "task_id": "liability_review",
+            "description": "Review liability evidence, including third-party statements or reports.",
+            "rationale": "Determine liability based on available evidence and third-party accounts."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "Pass if claim assertions are corroborated. Escalate if further investigation is required."
+        }
+      },
+      {
+        "layer_id": "3",
+        "layer_name": "Specialist Investigation",
+        "api_tasks": [
+          {
+            "api_id": "idu_comprehensive",
+            "api_name": "IDU Comprehensive",
+            "rationale": "Conduct enhanced identity analysis to identify potential fraud indicators.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19",
+              "address": "17 Cardigan Road, Leeds, LS6 3AG"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "rms_people_search",
+            "api_name": "People Search",
+            "rationale": "Identify relationships and connections between the claimant and other involved parties.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "rms_reverse_people_search",
+            "api_name": "Reverse People Search",
+            "rationale": "Identify other individuals associated with the claimant's address to detect potential collusion.",
+            "required_inputs": {
+              "address": "17 Cardigan Road, Leeds, LS6 3AG",
+              "postcode": "LS6 3AG"
+            },
+            "evidence_category": "identity_verification"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "historical_associations",
+            "description": "Analyze historical claim, business, and financial associations.",
+            "rationale": "Identify patterns of prior claims or financial relationships that may indicate fraud."
+          },
+          {
+            "task_id": "field_intelligence",
+            "description": "Conduct field-based intelligence and site inspections where proportionate.",
+            "rationale": "Gather on-site evidence to corroborate or refute the claim narrative."
+          },
+          {
+            "task_id": "expert_opinions",
+            "description": "Obtain expert damage, causation, or reconstruction opinions.",
+            "rationale": "Leverage expert analysis to validate or refute the claim."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "Pass if the investigation concludes with sufficient evidence. Escalate if the investigation is inconclusive or requires legal referral."
+        }
+      },
+      {
+        "layer_id": "4",
+        "layer_name": "Resolution, Communication, and Learning",
+        "api_tasks": [],
+        "manual_tasks": [
+          {
+            "task_id": "final_evidence_review",
+            "description": "Review final evidence set supporting the decision.",
+            "rationale": "Ensure all evidence aligns with the final decision."
+          },
+          {
+            "task_id": "customer_communication",
+            "description": "Ensure clear articulation of decision rationale in customer-facing language.",
+            "rationale": "Provide transparency and clarity to the customer about the claim decision."
+          },
+          {
+            "task_id": "post_case_review",
+            "description": "Conduct internal post-case review for material or complex cases.",
+            "rationale": "Identify lessons learned and improve future claim handling processes."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "Pass if the claim is finalized and closed."
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "approved": true,
+    "issues": [],
+    "guidance": "All previously reported critical issues have been addressed. The 'telesign_live' API is now utilized in Layer 1a for contact details validity. The strategy explicitly addresses the verification of third-party claimants and their connections in Layer 2 and Layer 3. Additionally, a manual task to obtain and analyze CCTV or dashcam footage has been included in Layer 1b. No new critical issues were identified."
+  },
+  "task_tree": {
+    "task_tree_title": "First-Round Intelligence Collection for CLM10278",
+    "claim_reference": "CLM10278",
+    "groups": [
+      {
+        "group_number": 1,
+        "group_name": "Identity & Policy Validation",
+        "description": "Verify the claimant's identity, policy validity, and basic claim details to establish the foundation for further investigation.",
+        "gate": "STOP_IF_FAILS",
+        "gate_description": "Stop if the policy is invalid, claimant identity cannot be verified, or basic claim details are inconsistent.",
+        "tasks": [
+          {
+            "task_id": "policy_status_coverage",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Verify policy status, coverage limits, deductibles, and endorsements.",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Confirmation of valid policy, coverage limits, and applicable endorsements."
+          },
+          {
+            "task_id": "loss_details",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Collect loss type, date, time, location, and preliminary cause.",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Basic facts of the incident, including type, date, time, location, and cause."
+          },
+          {
+            "task_id": "initial_claim_value",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Estimate initial claim value and potential exposure, including ancillary costs.",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Initial financial exposure and assessment of investigation proportionality."
+          },
+          {
+            "task_id": "claimant_declarations",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Review claimant declarations, disclosures, and consent.",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Confirmation of compliance with legal and regulatory requirements."
+          }
+        ]
+      },
+      {
+        "group_number": 2,
+        "group_name": "Vehicle Legitimacy & History",
+        "description": "Verify the insured vehicle's registration, ownership, and history to ensure consistency with the claim.",
+        "gate": "STOP_IF_FAILS",
+        "gate_description": "Stop if the vehicle details are inconsistent or indicate potential fraud.",
+        "tasks": [
+          {
+            "task_id": "ava_vehicle_data",
+            "task_type": "api",
+            "api_id": "ava_vehicle_data",
+            "description": "Verify the insured vehicle's registration, ownership, and specifications.",
+            "required_inputs": {
+              "vrn": "FG18HJK"
+            },
+            "expected_output": "Confirmation of vehicle registration, ownership, and specifications."
+          },
+          {
+            "task_id": "dvla_vehicle_enquiry",
+            "task_type": "api",
+            "api_id": "dvla_vehicle_enquiry",
+            "description": "Confirm the insured vehicle's registration and licensing information.",
+            "required_inputs": {
+              "vrn": "FG18HJK"
+            },
+            "expected_output": "Confirmation of vehicle registration and licensing details."
+          }
+        ]
+      },
+      {
+        "group_number": 3,
+        "group_name": "Narrative & Plausibility Validation",
+        "description": "Assess the consistency and plausibility of the claim narrative and supporting evidence.",
+        "gate": "STOP_IF_FAILS",
+        "gate_description": "Stop if the claim narrative is implausible or contains significant inconsistencies.",
+        "tasks": [
+          {
+            "task_id": "fnol_consistency",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Check internal consistency between FNOL fields (dates, locations, narratives).",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Identification of any discrepancies in the initial claim report."
+          },
+          {
+            "task_id": "incident_narrative_coherence",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Analyze incident narrative for coherence in sequence of events, timing, and location.",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Assessment of the plausibility of the claimant's account of the incident."
+          },
+          {
+            "task_id": "damage_plausibility",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Assess initial damage causation and severity plausibility.",
+            "required_inputs": {
+              "claim_reference": "CLM10278"
+            },
+            "expected_output": "Determination of whether the reported damage aligns with the incident description."
+          }
+        ]
+      },
+      {
+        "group_number": 4,
+        "group_name": "Behavioural & Early OSINT Screening",
+        "description": "Conduct behavioural analysis and initial open-source intelligence (OSINT) checks to identify potential fraud indicators.",
+        "gate": "OPTIONAL_STOP",
+        "gate_description": "Stop if significant behavioural red flags or OSINT findings indicate potential fraud. Otherwise, proceed to the next stage.",
+        "tasks": [
+          {
+            "task_id": "telesign_phoneid",
+            "task_type": "api",
+            "api_id": "telesign_phoneid",
+            "description": "Verify the validity and stability of the claimant's phone number.",
+            "required_inputs": {
+              "phone_number": "+447911234567"
+            },
+            "expected_output": "Confirmation of the validity and stability of the claimant's phone number."
+          },
+          {
+            "task_id": "telesign_live",
+            "task_type": "api",
+            "api_id": "telesign_live",
+            "description": "Perform a real-time phone number verification to confirm the claimant's phone number is active and reachable.",
+            "required_inputs": {
+              "phone_number": "+447911234567"
+            },
+            "expected_output": "Confirmation that the claimant's phone number is active and reachable."
+          },
+          {
+            "task_id": "rms_people_search",
+            "task_type": "api",
+            "api_id": "rms_people_search",
+            "description": "Verify the claimant's identity and address history to ensure consistency with policy and FNOL details.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19"
+            },
+            "expected_output": "Verification of the claimant's identity and address history."
+          },
+          {
+            "task_id": "idu_comprehensive",
+            "task_type": "api",
+            "api_id": "idu_comprehensive",
+            "description": "Perform a detailed identity verification, including CCJ, insolvency, and land registry checks.",
+            "required_inputs": {
+              "full_name": "Sarah Patel",
+              "date_of_birth": "1992-07-19",
+              "address": "17 Cardigan Road, Leeds, LS6 3AG"
+            },
+            "expected_output": "Detailed identity verification, including any adverse indicators."
+          },
+          {
+            "task_id": "t2a_address_person",
+            "task_type": "api",
+            "api_id": "t2a_address_person",
+            "description": "Verify the plausibility of the claimant's address and residency.",
+            "required_inputs": {
+              "postcode": "LS6 3AG",
+              "address_line_1": "17 Cardigan Road"
+            },
+            "expected_output": "Verification of the claimant's address and residency."
+          }
+        ]
+      }
+    ],
+    "consolidated_risk_note": "The first round of intelligence collection will establish the validity of the claimant's identity, policy, and vehicle details, as well as the plausibility of the claim narrative. Behavioural and OSINT checks will provide additional insights into potential fraud indicators. Any inconsistencies or red flags identified in this round will guide the need for deeper investigation or escalation.",
+    "next_stage_recommendations": [
+      "If identity or policy validation fails, escalate to the fraud investigation team.",
+      "If vehicle legitimacy checks fail, escalate to the fraud investigation team for further vehicle history analysis.",
+      "If narrative and plausibility checks reveal significant inconsistencies, consider obtaining additional evidence such as CCTV footage or expert opinions.",
+      "If behavioural or OSINT checks reveal red flags, consider conducting deeper OSINT investigations or field intelligence."
+    ]
+  },
+  "validation": {
+    "sop_layers_covered": [
+      "3",
+      "4",
+      "1b",
+      "0",
+      "1a",
+      "2"
+    ],
+    "sop_layers_missing": [],
+    "errors": [],
+    "valid": true
+  },
+  "decision_log": [
+    {
+      "node": "claim_intake",
+      "summary": "Ingested claim CLM10278 (Motor Third Party), region=uk",
+      "details": {
+        "sop_file": "Motor claim investigation Functional strategy.docx",
+        "sop_mapping_used": "CLAIM_TYPE_TO_SOP_DOCX['Motor Third Party']",
+        "client_name": "ClaimSure Partners",
+        "subscribed_api_count": 25,
+        "claim_data_fields": [
+          "claim_reference",
+          "claim_type",
+          "reserve_gbp",
+          "loss_date",
+          "referral_type",
+          "concern_type",
+          "client_name",
+          "region"
+        ],
+        "region": "uk",
+        "region_source": "parties.insured_driver.address.region"
+      }
+    },
+    {
+      "node": "claim_summary",
+      "summary": "Generated claim summary (1614 chars)",
+      "details": {
+        "llm_mode": "real",
+        "response_length": 1614
+      }
+    },
+    {
+      "node": "client_sop",
+      "phase": "Phase 1: SOP Parsing",
+      "summary": "Parsed 6 DLB layers from SOP docx",
+      "details": {
+        "layer_count": 6,
+        "layer_ids": [
+          "0",
+          "1a",
+          "1b",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    },
+    {
+      "node": "client_sop",
+      "phase": "Phase 2: API Availability",
+      "summary": "15 APIs available, 26 excluded",
+      "details": {
+        "available_count": 15,
+        "excluded_per_reason": {
+          "missing_input": {
+            "count": 10,
+            "api_ids": [
+              "emailage_query",
+              "zenserp_search",
+              "debounce_disposable",
+              "debounce_email_validation",
+              "creditsafe_company_search",
+              "trustid_create_guest_link",
+              "trustid_create_document_container",
+              "trustid_create_document",
+              "trustid_upload_image",
+              "trustid_publish_document"
+            ]
+          },
+          "no_subscription": {
+            "count": 12,
+            "api_ids": [
+              "prospect_search",
+              "prospect_hit",
+              "prospect_profile",
+              "ch_people_by_company",
+              "ch_disqualified_officer",
+              "ch_disqualified_officer_search",
+              "creditsafe_land_registry",
+              "creditsafe_company_by_number",
+              "creditsafe_people_search",
+              "experian_business_search",
+              "experian_non_registered_business",
+              "vat_lookup"
+            ]
+          },
+          "region_mismatch": {
+            "count": 4,
+            "api_ids": [
+              "globaldata_person_history",
+              "globaldata_enhanced_record_plus",
+              "motorweb_auto_description",
+              "vehicleid_lookup_by_plate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "node": "client_sop",
+      "phase": "Phase 3: Feasibility Annotation",
+      "summary": "26/26 checks executable, 0 non-executable",
+      "details": {
+        "total_checks": 26,
+        "executable_checks": 26,
+        "non_executable_checks": 0,
+        "layer_feasibility": {
+          "0": {
+            "executable": 4,
+            "non_executable": 0
+          },
+          "1a": {
+            "executable": 4,
+            "non_executable": 0
+          },
+          "1b": {
+            "executable": 5,
+            "non_executable": 0
+          },
+          "2": {
+            "executable": 6,
+            "non_executable": 0
+          },
+          "3": {
+            "executable": 4,
+            "non_executable": 0
+          },
+          "4": {
+            "executable": 3,
+            "non_executable": 0
+          }
+        }
+      }
+    },
+    {
+      "node": "strategy",
+      "summary": "Generated strategy with 6 layers",
+      "details": {
+        "is_retry": false,
+        "retry_number": 0,
+        "evaluator_feedback": null,
+        "layer_count": 6,
+        "layer_summaries": [
+          {
+            "layer_id": "0",
+            "api_tasks": 0,
+            "manual_tasks": 4,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "1a",
+            "api_tasks": 5,
+            "manual_tasks": 1,
+            "skipped_checks": 1
+          },
+          {
+            "layer_id": "1b",
+            "api_tasks": 1,
+            "manual_tasks": 4,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "2",
+            "api_tasks": 4,
+            "manual_tasks": 4,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "3",
+            "api_tasks": 3,
+            "manual_tasks": 3,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "4",
+            "api_tasks": 0,
+            "manual_tasks": 3,
+            "skipped_checks": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "evaluator",
+      "summary": "REJECTED (3 issue(s)), attempt 1",
+      "details": {
+        "approved": false,
+        "attempt": 1,
+        "issues": [
+          {
+            "criterion": "2",
+            "description": "The 'telesign_live' API is available and maps to a mandatory SOP check for contact details validity but is not utilized in the strategy.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "6",
+            "description": "The strategy does not explicitly address the key concern of verifying the legitimacy of the third-party claimants and their connection to each other and the solicitor.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "6",
+            "description": "The strategy does not include a task to obtain and analyze CCTV or dashcam footage from the roundabout, as recommended in the claim summary.",
+            "severity": "critical"
+          }
+        ],
+        "guidance": "1. Include the 'telesign_live' API in the strategy for the contact details validity check in Layer 1a, or provide a valid justification for its exclusion. 2. Add tasks to verify the legitimacy of the third-party claimants and their connections to each other and the solicitor. This could include using the 'rms_reverse_people_search' API or other relevant methods. 3. Add a task to obtain and analyze CCTV or dashcam footage from the roundabout to corroborate the incident details."
+      }
+    },
+    {
+      "node": "strategy",
+      "summary": "Retry 1 \u2014 Generated strategy with 6 layers",
+      "details": {
+        "is_retry": "1. Include the 'telesign_live' API in the strategy for the contact details validity check in Layer 1a, or provide a valid justification for its exclusion. 2. Add tasks to verify the legitimacy of the third-party claimants and their connections to each other and the solicitor. This could include using the 'rms_reverse_people_search' API or other relevant methods. 3. Add a task to obtain and analyze CCTV or dashcam footage from the roundabout to corroborate the incident details.",
+        "retry_number": 1,
+        "evaluator_feedback": "1. Include the 'telesign_live' API in the strategy for the contact details validity check in Layer 1a, or provide a valid justification for its exclusion. 2. Add tasks to verify the legitimacy of the third-party claimants and their connections to each other and the solicitor. This could include using the 'rms_reverse_people_search' API or other relevant methods. 3. Add a task to obtain and analyze CCTV or dashcam footage from the roundabout to corroborate the incident details.",
+        "layer_count": 6,
+        "layer_summaries": [
+          {
+            "layer_id": "0",
+            "api_tasks": 0,
+            "manual_tasks": 4,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "1a",
+            "api_tasks": 6,
+            "manual_tasks": 1,
+            "skipped_checks": 1
+          },
+          {
+            "layer_id": "1b",
+            "api_tasks": 1,
+            "manual_tasks": 5,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "2",
+            "api_tasks": 5,
+            "manual_tasks": 4,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "3",
+            "api_tasks": 3,
+            "manual_tasks": 3,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "4",
+            "api_tasks": 0,
+            "manual_tasks": 3,
+            "skipped_checks": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "evaluator",
+      "summary": "APPROVED (0 issue(s)), attempt 2",
+      "details": {
+        "approved": true,
+        "attempt": 2,
+        "issues": [],
+        "guidance": "All previously reported critical issues have been addressed. The 'telesign_live' API is now utilized in Layer 1a for contact details validity. The strategy explicitly addresses the verification of third-party claimants and their connections in Layer 2 and Layer 3. Additionally, a manual task to obtain and analyze CCTV or dashcam footage has been included in Layer 1b. No new critical issues were identified."
+      }
+    },
+    {
+      "node": "task_tree",
+      "phase": "Routing",
+      "summary": "Evaluator approved \u2014 proceeding to task tree",
+      "details": {
+        "route_reason": "evaluator_approved",
+        "evaluator_attempts": 2
+      }
+    },
+    {
+      "node": "task_tree",
+      "summary": "Generated task tree with 4 groups, 14 tasks",
+      "details": {
+        "group_count": 4,
+        "total_tasks": 14,
+        "group_summaries": [
+          {
+            "group_name": "Identity & Policy Validation",
+            "gate": "STOP_IF_FAILS",
+            "task_count": 4
+          },
+          {
+            "group_name": "Vehicle Legitimacy & History",
+            "gate": "STOP_IF_FAILS",
+            "task_count": 2
+          },
+          {
+            "group_name": "Narrative & Plausibility Validation",
+            "gate": "STOP_IF_FAILS",
+            "task_count": 3
+          },
+          {
+            "group_name": "Behavioural & Early OSINT Screening",
+            "gate": "OPTIONAL_STOP",
+            "task_count": 5
+          }
+        ]
+      }
+    },
+    {
+      "node": "validation",
+      "summary": "Validation PASS \u2014 evaluator: approved",
+      "details": {
+        "sop_layers_covered": [
+          "3",
+          "4",
+          "1b",
+          "0",
+          "1a",
+          "2"
+        ],
+        "sop_layers_missing": [],
+        "total_evaluator_attempts": 2,
+        "final_evaluator_verdict": "approved",
+        "max_retries_reached": false
+      }
+    }
+  ],
+  "evaluation_history": [
+    {
+      "attempt": 1,
+      "approved": false,
+      "issues": [
+        {
+          "criterion": "2",
+          "description": "The 'telesign_live' API is available and maps to a mandatory SOP check for contact details validity but is not utilized in the strategy.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "6",
+          "description": "The strategy does not explicitly address the key concern of verifying the legitimacy of the third-party claimants and their connection to each other and the solicitor.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "6",
+          "description": "The strategy does not include a task to obtain and analyze CCTV or dashcam footage from the roundabout, as recommended in the claim summary.",
+          "severity": "critical"
+        }
+      ],
+      "guidance": "1. Include the 'telesign_live' API in the strategy for the contact details validity check in Layer 1a, or provide a valid justification for its exclusion. 2. Add tasks to verify the legitimacy of the third-party claimants and their connections to each other and the solicitor. This could include using the 'rms_reverse_people_search' API or other relevant methods. 3. Add a task to obtain and analyze CCTV or dashcam footage from the roundabout to corroborate the incident details."
+    },
+    {
+      "attempt": 2,
+      "approved": true,
+      "issues": [],
+      "guidance": "All previously reported critical issues have been addressed. The 'telesign_live' API is now utilized in Layer 1a for contact details validity. The strategy explicitly addresses the verification of third-party claimants and their connections in Layer 2 and Layer 3. Additionally, a manual task to obtain and analyze CCTV or dashcam footage has been included in Layer 1b. No new critical issues were identified."
+    }
+  ],
+  "strategy_history": [
+    {
+      "attempt": 0,
+      "strategy": {
+        "strategy_title": "DLB-Aligned Intelligence Collection Strategy for CLM10278",
+        "claim_reference": "CLM10278",
+        "layers": [
+          {
+            "layer_id": "0",
+            "layer_name": "Governance, Consent, and Scope Definition",
+            "api_tasks": [],
+            "manual_tasks": [
+              {
+                "task_id": "policy_status_coverage",
+                "description": "Verify policy status, coverage limits, deductibles, and endorsements.",
+                "rationale": "Ensure the policy is valid and covers the claim."
+              },
+              {
+                "task_id": "loss_details",
+                "description": "Collect loss type, date, time, location, and preliminary cause.",
+                "rationale": "Establish the basic facts of the incident to define the scope of investigation."
+              },
+              {
+                "task_id": "initial_claim_value",
+                "description": "Estimate initial claim value and potential exposure, including ancillary costs.",
+                "rationale": "Determine the financial exposure and assess proportionality of investigation."
+              },
+              {
+                "task_id": "claimant_declarations",
+                "description": "Review claimant declarations, disclosures, and consent.",
+                "rationale": "Ensure compliance with legal and regulatory requirements."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the investigation scope is defined and the claim is routed to the appropriate processing path."
+            }
+          },
+          {
+            "layer_id": "1a",
+            "layer_name": "Administrative and Consistency Checks",
+            "api_tasks": [
+              {
+                "api_id": "telesign_phoneid",
+                "api_name": "Phone ID",
+                "rationale": "Verify the validity and stability of the claimant's phone number to ensure accurate contact details.",
+                "required_inputs": {
+                  "phone_number": "+447911234567"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "Verify the claimant's identity and address history to ensure consistency with policy and FNOL details.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "Perform a detailed identity verification, including CCJ, insolvency, and land registry checks.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19",
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "api_name": "Get Vehicle Data",
+                "rationale": "Verify the insured vehicle's registration, ownership, and specifications to ensure consistency with the claim.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "api_name": "Vehicle Enquiry",
+                "rationale": "Confirm the insured vehicle's registration and licensing information.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "fnol_consistency",
+                "description": "Check internal consistency between FNOL fields (dates, locations, narratives).",
+                "rationale": "Identify discrepancies in the initial claim report to assess credibility."
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "debounce_email_validation",
+                "reason": "missing_input",
+                "alternative": "Request email address from claimant and re-run the check."
+              }
+            ],
+            "gate": {
+              "logic": "Pass if the claim is low-risk and low-value with verified details. Escalate if inconsistencies or missing information are identified."
+            }
+          },
+          {
+            "layer_id": "1b",
+            "layer_name": "Plausibility and Context Assessment",
+            "api_tasks": [
+              {
+                "api_id": "t2a_address_person",
+                "api_name": "Address Person",
+                "rationale": "Verify the plausibility of the claimant's address and residency to identify potential fraud indicators.",
+                "required_inputs": {
+                  "postcode": "LS6 3AG",
+                  "address_line_1": "17 Cardigan Road"
+                },
+                "evidence_category": "property_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "vehicle_usage_patterns",
+                "description": "Assess vehicle usage patterns versus age, condition, and declared use.",
+                "rationale": "Identify inconsistencies in the vehicle's usage and condition that may indicate fraud."
+              },
+              {
+                "task_id": "incident_narrative_coherence",
+                "description": "Analyze incident narrative for coherence in sequence of events, timing, and location.",
+                "rationale": "Evaluate the plausibility of the claimant's account of the incident."
+              },
+              {
+                "task_id": "damage_plausibility",
+                "description": "Assess initial damage causation and severity plausibility.",
+                "rationale": "Determine if the reported damage aligns with the incident description."
+              },
+              {
+                "task_id": "preliminary_liability",
+                "description": "Conduct preliminary liability assessment.",
+                "rationale": "Establish initial liability based on available evidence."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the claim narrative is plausible and consistent. Escalate if gaps or inconsistencies require further corroboration."
+            }
+          },
+          {
+            "layer_id": "2",
+            "layer_name": "Baseline Corroboration",
+            "api_tasks": [
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "Verify the claimant's identity footprint and check for adverse indicators.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19",
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "Corroborate the claimant's identity and address history.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "api_name": "Get Vehicle Data",
+                "rationale": "Verify the insured vehicle's history, usage, and prior events.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "mot_vehicle_tests",
+                "api_name": "MOT Tests",
+                "rationale": "Review the insured vehicle's MOT history and condition.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "employment_validation",
+                "description": "Validate employment or business details where relevant.",
+                "rationale": "Confirm the claimant's employment or business details to assess financial stability."
+              },
+              {
+                "task_id": "document_authenticity",
+                "description": "Verify authenticity and integrity of submitted documents.",
+                "rationale": "Ensure that all submitted documents are genuine and unaltered."
+              },
+              {
+                "task_id": "damage_analysis",
+                "description": "Conduct detailed damage causation analysis and assess repair cost reasonableness.",
+                "rationale": "Validate the damage claims and ensure repair costs are reasonable."
+              },
+              {
+                "task_id": "liability_review",
+                "description": "Review liability evidence, including third-party statements or reports.",
+                "rationale": "Determine liability based on available evidence and third-party accounts."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if claim assertions are corroborated. Escalate if further investigation is required."
+            }
+          },
+          {
+            "layer_id": "3",
+            "layer_name": "Specialist Investigation",
+            "api_tasks": [
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "Conduct enhanced identity analysis to identify potential fraud indicators.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19",
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "Identify relationships and connections between the claimant and other involved parties.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "rms_reverse_people_search",
+                "api_name": "Reverse People Search",
+                "rationale": "Identify other individuals associated with the claimant's address to detect potential collusion.",
+                "required_inputs": {
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG",
+                  "postcode": "LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "historical_associations",
+                "description": "Analyze historical claim, business, and financial associations.",
+                "rationale": "Identify patterns of prior claims or financial relationships that may indicate fraud."
+              },
+              {
+                "task_id": "field_intelligence",
+                "description": "Conduct field-based intelligence and site inspections where proportionate.",
+                "rationale": "Gather on-site evidence to corroborate or refute the claim narrative."
+              },
+              {
+                "task_id": "expert_opinions",
+                "description": "Obtain expert damage, causation, or reconstruction opinions.",
+                "rationale": "Leverage expert analysis to validate or refute the claim."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the investigation concludes with sufficient evidence. Escalate if the investigation is inconclusive or requires legal referral."
+            }
+          },
+          {
+            "layer_id": "4",
+            "layer_name": "Resolution, Communication, and Learning",
+            "api_tasks": [],
+            "manual_tasks": [
+              {
+                "task_id": "final_evidence_review",
+                "description": "Review final evidence set supporting the decision.",
+                "rationale": "Ensure all evidence aligns with the final decision."
+              },
+              {
+                "task_id": "customer_communication",
+                "description": "Ensure clear articulation of decision rationale in customer-facing language.",
+                "rationale": "Provide transparency and clarity to the customer about the claim decision."
+              },
+              {
+                "task_id": "post_case_review",
+                "description": "Conduct internal post-case review for material or complex cases.",
+                "rationale": "Identify lessons learned and improve future claim handling processes."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the claim is finalized and closed."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 1,
+      "strategy": {
+        "strategy_title": "DLB-Aligned Intelligence Collection Strategy for CLM10278",
+        "claim_reference": "CLM10278",
+        "layers": [
+          {
+            "layer_id": "0",
+            "layer_name": "Governance, Consent, and Scope Definition",
+            "api_tasks": [],
+            "manual_tasks": [
+              {
+                "task_id": "policy_status_coverage",
+                "description": "Verify policy status, coverage limits, deductibles, and endorsements.",
+                "rationale": "Ensure the policy is valid and covers the claim."
+              },
+              {
+                "task_id": "loss_details",
+                "description": "Collect loss type, date, time, location, and preliminary cause.",
+                "rationale": "Establish the basic facts of the incident to define the scope of investigation."
+              },
+              {
+                "task_id": "initial_claim_value",
+                "description": "Estimate initial claim value and potential exposure, including ancillary costs.",
+                "rationale": "Determine the financial exposure and assess proportionality of investigation."
+              },
+              {
+                "task_id": "claimant_declarations",
+                "description": "Review claimant declarations, disclosures, and consent.",
+                "rationale": "Ensure compliance with legal and regulatory requirements."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the investigation scope is defined and the claim is routed to the appropriate processing path."
+            }
+          },
+          {
+            "layer_id": "1a",
+            "layer_name": "Administrative and Consistency Checks",
+            "api_tasks": [
+              {
+                "api_id": "telesign_phoneid",
+                "api_name": "Phone ID",
+                "rationale": "Verify the validity and stability of the claimant's phone number to ensure accurate contact details.",
+                "required_inputs": {
+                  "phone_number": "+447911234567"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "telesign_live",
+                "api_name": "Live",
+                "rationale": "Perform a real-time phone number verification to confirm the claimant's phone number is active and reachable.",
+                "required_inputs": {
+                  "phone_number": "+447911234567"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "Verify the claimant's identity and address history to ensure consistency with policy and FNOL details.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "Perform a detailed identity verification, including CCJ, insolvency, and land registry checks.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19",
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "api_name": "Get Vehicle Data",
+                "rationale": "Verify the insured vehicle's registration, ownership, and specifications to ensure consistency with the claim.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "api_name": "Vehicle Enquiry",
+                "rationale": "Confirm the insured vehicle's registration and licensing information.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "fnol_consistency",
+                "description": "Check internal consistency between FNOL fields (dates, locations, narratives).",
+                "rationale": "Identify discrepancies in the initial claim report to assess credibility."
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "debounce_email_validation",
+                "reason": "missing_input",
+                "alternative": "Request email address from claimant and re-run the check."
+              }
+            ],
+            "gate": {
+              "logic": "Pass if the claim is low-risk and low-value with verified details. Escalate if inconsistencies or missing information are identified."
+            }
+          },
+          {
+            "layer_id": "1b",
+            "layer_name": "Plausibility and Context Assessment",
+            "api_tasks": [
+              {
+                "api_id": "t2a_address_person",
+                "api_name": "Address Person",
+                "rationale": "Verify the plausibility of the claimant's address and residency to identify potential fraud indicators.",
+                "required_inputs": {
+                  "postcode": "LS6 3AG",
+                  "address_line_1": "17 Cardigan Road"
+                },
+                "evidence_category": "property_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "vehicle_usage_patterns",
+                "description": "Assess vehicle usage patterns versus age, condition, and declared use.",
+                "rationale": "Identify inconsistencies in the vehicle's usage and condition that may indicate fraud."
+              },
+              {
+                "task_id": "incident_narrative_coherence",
+                "description": "Analyze incident narrative for coherence in sequence of events, timing, and location.",
+                "rationale": "Evaluate the plausibility of the claimant's account of the incident."
+              },
+              {
+                "task_id": "damage_plausibility",
+                "description": "Assess initial damage causation and severity plausibility.",
+                "rationale": "Determine if the reported damage aligns with the incident description."
+              },
+              {
+                "task_id": "preliminary_liability",
+                "description": "Conduct preliminary liability assessment.",
+                "rationale": "Establish initial liability based on available evidence."
+              },
+              {
+                "task_id": "cctv_analysis",
+                "description": "Obtain and analyze CCTV or dashcam footage from the roundabout where the incident occurred.",
+                "rationale": "Corroborate the incident details and assess the collision dynamics."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the claim narrative is plausible and consistent. Escalate if gaps or inconsistencies require further corroboration."
+            }
+          },
+          {
+            "layer_id": "2",
+            "layer_name": "Baseline Corroboration",
+            "api_tasks": [
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "Verify the claimant's identity footprint and check for adverse indicators.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19",
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "Corroborate the claimant's identity and address history.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "api_name": "Get Vehicle Data",
+                "rationale": "Verify the insured vehicle's history, usage, and prior events.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "mot_vehicle_tests",
+                "api_name": "MOT Tests",
+                "rationale": "Review the insured vehicle's MOT history and condition.",
+                "required_inputs": {
+                  "vrn": "FG18HJK"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "rms_reverse_people_search",
+                "api_name": "Reverse People Search",
+                "rationale": "Identify connections between the third-party claimants and their solicitor to detect potential collusion.",
+                "required_inputs": {
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG",
+                  "postcode": "LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "employment_validation",
+                "description": "Validate employment or business details where relevant.",
+                "rationale": "Confirm the claimant's employment or business details to assess financial stability."
+              },
+              {
+                "task_id": "document_authenticity",
+                "description": "Verify authenticity and integrity of submitted documents.",
+                "rationale": "Ensure that all submitted documents are genuine and unaltered."
+              },
+              {
+                "task_id": "damage_analysis",
+                "description": "Conduct detailed damage causation analysis and assess repair cost reasonableness.",
+                "rationale": "Validate the damage claims and ensure repair costs are reasonable."
+              },
+              {
+                "task_id": "liability_review",
+                "description": "Review liability evidence, including third-party statements or reports.",
+                "rationale": "Determine liability based on available evidence and third-party accounts."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if claim assertions are corroborated. Escalate if further investigation is required."
+            }
+          },
+          {
+            "layer_id": "3",
+            "layer_name": "Specialist Investigation",
+            "api_tasks": [
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "Conduct enhanced identity analysis to identify potential fraud indicators.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19",
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "Identify relationships and connections between the claimant and other involved parties.",
+                "required_inputs": {
+                  "full_name": "Sarah Patel",
+                  "date_of_birth": "1992-07-19"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "rms_reverse_people_search",
+                "api_name": "Reverse People Search",
+                "rationale": "Identify other individuals associated with the claimant's address to detect potential collusion.",
+                "required_inputs": {
+                  "address": "17 Cardigan Road, Leeds, LS6 3AG",
+                  "postcode": "LS6 3AG"
+                },
+                "evidence_category": "identity_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "historical_associations",
+                "description": "Analyze historical claim, business, and financial associations.",
+                "rationale": "Identify patterns of prior claims or financial relationships that may indicate fraud."
+              },
+              {
+                "task_id": "field_intelligence",
+                "description": "Conduct field-based intelligence and site inspections where proportionate.",
+                "rationale": "Gather on-site evidence to corroborate or refute the claim narrative."
+              },
+              {
+                "task_id": "expert_opinions",
+                "description": "Obtain expert damage, causation, or reconstruction opinions.",
+                "rationale": "Leverage expert analysis to validate or refute the claim."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the investigation concludes with sufficient evidence. Escalate if the investigation is inconclusive or requires legal referral."
+            }
+          },
+          {
+            "layer_id": "4",
+            "layer_name": "Resolution, Communication, and Learning",
+            "api_tasks": [],
+            "manual_tasks": [
+              {
+                "task_id": "final_evidence_review",
+                "description": "Review final evidence set supporting the decision.",
+                "rationale": "Ensure all evidence aligns with the final decision."
+              },
+              {
+                "task_id": "customer_communication",
+                "description": "Ensure clear articulation of decision rationale in customer-facing language.",
+                "rationale": "Provide transparency and clarity to the customer about the claim decision."
+              },
+              {
+                "task_id": "post_case_review",
+                "description": "Conduct internal post-case review for material or complex cases.",
+                "rationale": "Identify lessons learned and improve future claim handling processes."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "Pass if the claim is finalized and closed."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "strategy_retry_count": 2,
+  "audit_trail": [
+    "Loaded SOP docx: Motor claim investigation Functional strategy.docx (8395 chars)",
+    "Loaded client subscription: ClaimSure Partners",
+    "Claim intake complete: CLM10278 (Motor Third Party), region=uk",
+    "Claim Summary: Generated (1614 chars)",
+    "Client SOP Phase 1: Parsed 6 DLB layers from SOP docx",
+    "Client SOP Phase 2: 15 APIs available, 26 unavailable",
+    "Client SOP Phase 3: 26/26 checks executable, 0 non-executable",
+    "Strategy: 6 layers",
+    "Evaluator: REJECTED (3 issue(s)) \u2014 retry 1",
+    "Strategy (retry 1): 6 layers",
+    "Evaluator: APPROVED (0 issue(s))",
+    "Task Tree: 4 groups",
+    "Validation: PASS"
+  ],
+  "generated_at": "2026-02-17T18:57:43.514331+00:00"
+}

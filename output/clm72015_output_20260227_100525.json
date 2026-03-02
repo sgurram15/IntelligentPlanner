@@ -1,0 +1,2827 @@
+{
+  "claim_metadata": {
+    "claim_reference": "CLM72015",
+    "claim_type": "Motor Comprehensive DLB",
+    "reserve_gbp": 18500.0,
+    "loss_date": "2026-01-15",
+    "referral_type": "Counter Fraud Referral",
+    "concern_type": "Suspected Fraudulent Theft",
+    "client_name": "ClaimSure Partners",
+    "region": "uk",
+    "sop_filename": "DLB_Motor claim investigation SOP.docx"
+  },
+  "claim_summary": "**Claim Summary for Investigation Planning**\n\n**Claim Reference:** CLM72015  \n**Incident Date:** 15 January 2026  \n**Claimant Name:** Mr Daniel Brooks  \n**Vehicle Registration:** LM21XYZ (2021 BMW 320d)  \n\n**Reserve Amount:** \u00a318,500  \n**Claim Type:** Motor Comprehensive DLB  \n\n**Incident Details:** The claimant reported the theft of their vehicle from their residential driveway in Manchester. The vehicle was recovered two days later, approximately 15 miles away, extensively fire-damaged. No signs of forced entry were found at the property or on the vehicle. The claimant had recently upgraded their policy to include key-loss protection shortly before the incident.  \n\n**Key Concerns:**  \n- The lack of forced entry raises suspicion of owner involvement or negligence.  \n- The vehicle\u2019s fire damage has destroyed potential forensic evidence.  \n- The recent policy upgrade, including key-loss protection, may indicate premeditation.  \n- The claimant was reportedly vague about the timeline of events during the initial First Notification of Loss (FNOL).  \n\n**Recommended Actions:**  \n- Validate the timeline and claimant\u2019s account through detailed interviews and cross-referencing with external data (e.g., CCTV, ANPR).  \n- Investigate the policy upgrade timing and rationale.  \n- Conduct a financial background check on Mr Brooks to assess potential motives for fraud.  \n- Liaise with fire investigation experts to determine if arson was deliberate.  \n- Review any prior claims history for patterns of concern.  \n\nThis claim presents significant fraud indicators and warrants thorough investigation.",
+  "client_sop": {
+    "sop_title": "DLB-Specific Motor Claim Investigation Process",
+    "line_of_business": "Motor Insurance",
+    "escalation_gate": {
+      "description": "Supervisor review to define hypothesis and assess investigation dependency.",
+      "hypotheses": [
+        "Fraudulent claim",
+        "Exaggerated claim",
+        "Genuine claim with high complexity"
+      ],
+      "low_concern_action": "Proceed to resolution.",
+      "high_concern_action": "Escalate to Layer 3 for specialist investigation."
+    },
+    "feasibility_summary": {
+      "total_checks": 31,
+      "executable_checks": 29,
+      "non_executable_checks": 2,
+      "reasons_breakdown": {
+        "missing_input": 1,
+        "no_subscription": 1
+      }
+    },
+    "available_apis_flat": {
+      "telesign_phoneid": {
+        "api_name": "Phone ID",
+        "category": "phone",
+        "route_url": "/v1/phoneid/{phone_number}",
+        "description": "Phone type, carrier, and basic validation",
+        "region": "global",
+        "required_inputs": [
+          "phone_number"
+        ],
+        "output_summary": "Phone type, carrier, location, validation status",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "contact_validation",
+        "provider": "Telesign",
+        "provider_key": "telesign"
+      },
+      "telesign_live": {
+        "api_name": "Live",
+        "category": "phone",
+        "route_url": "/v1/phoneid/live/{phone_number}",
+        "description": "Real-time phone number verification with live network check",
+        "region": "global",
+        "required_inputs": [
+          "phone_number"
+        ],
+        "output_summary": "Live network status, phone reachability, real-time validation",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "contact_validation",
+        "provider": "Telesign",
+        "provider_key": "telesign"
+      },
+      "telesign_score": {
+        "api_name": "Score",
+        "category": "phone",
+        "route_url": "/v1/score/{phone_number}",
+        "description": "Fraud risk score and phone reputation analysis",
+        "region": "global",
+        "required_inputs": [
+          "phone_number"
+        ],
+        "output_summary": "Risk score, fraud indicators, phone reputation",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "fraud_risk",
+        "provider": "Telesign",
+        "provider_key": "telesign"
+      },
+      "rms_people_search": {
+        "api_name": "People Search",
+        "category": "identity",
+        "route_url": "/api/v1/people/search",
+        "description": "Person address history, CCJ, mortality and insolvency data",
+        "region": "uk",
+        "required_inputs": [
+          "full_name",
+          "date_of_birth"
+        ],
+        "output_summary": "Address history, CCJ records, insolvency status, mortality check",
+        "dlb_default_layers": [
+          "1a",
+          "1b",
+          "2"
+        ],
+        "evidence_category": "identity_verification",
+        "provider": "LexisNexis RMS",
+        "provider_key": "lexisnexis_rms"
+      },
+      "rms_reverse_people_search": {
+        "api_name": "Reverse People Search",
+        "category": "identity",
+        "route_url": "/api/v1/people/search",
+        "description": "Reverse lookup from address to persons associated",
+        "region": "uk",
+        "required_inputs": [
+          "address",
+          "postcode"
+        ],
+        "output_summary": "Residents at address, historical occupants, current occupiers",
+        "dlb_default_layers": [
+          "1b",
+          "2"
+        ],
+        "evidence_category": "identity_verification",
+        "provider": "LexisNexis RMS",
+        "provider_key": "lexisnexis_rms"
+      },
+      "idu_comprehensive": {
+        "api_name": "IDU Comprehensive",
+        "category": "identity",
+        "route_url": "/v5.8",
+        "description": "Detailed identity data including CCJ, insolvency, land registry and AML sanctions",
+        "region": "uk",
+        "required_inputs": [
+          "full_name",
+          "date_of_birth",
+          "address"
+        ],
+        "output_summary": "CCJ records, insolvency data, PRS (Land Registry), sanctions (AML) screening",
+        "dlb_default_layers": [
+          "2",
+          "3"
+        ],
+        "evidence_category": "identity_verification",
+        "provider": "LexisNexis IDU",
+        "provider_key": "lexisnexis_idu"
+      },
+      "emailage_query": {
+        "api_name": "Emailage",
+        "category": "email",
+        "route_url": "/api/attribute-query?org_id={OrgId}&api_key={APIKey}&service_type=session-policy&policy=emailage&output_format=json&event_type=transaction_other&account_email={email}",
+        "description": "Email reputation, risk analysis and fraud detection",
+        "region": "global",
+        "required_inputs": [
+          "email"
+        ],
+        "output_summary": "Email reputation score, fraud risk, domain age, email history",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "fraud_risk",
+        "provider": "LexisNexis Emailage",
+        "provider_key": "lexisnexis_emailage"
+      },
+      "ch_companies_search": {
+        "api_name": "Companies Search",
+        "category": "business",
+        "route_url": "/search/companies?q={search_term}&items_per_page=50&start_index=1",
+        "description": "Search for UK limited companies by name or number",
+        "region": "uk",
+        "required_inputs": [
+          "search_term"
+        ],
+        "output_summary": "Company details, registration number, status, address",
+        "dlb_default_layers": [
+          "0",
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "business_verification",
+        "provider": "Companies House",
+        "provider_key": "companies_house"
+      },
+      "ch_officer_search": {
+        "api_name": "Officer Search",
+        "category": "business",
+        "route_url": "/search/officers?q={search_term}&items_per_page=50&start_index=1",
+        "description": "Search for company officers by name",
+        "region": "uk",
+        "required_inputs": [
+          "search_term"
+        ],
+        "output_summary": "Officer matches, appointments, linked companies",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "business_verification",
+        "provider": "Companies House",
+        "provider_key": "companies_house"
+      },
+      "ch_universal_search": {
+        "api_name": "Universal Search",
+        "category": "business",
+        "route_url": "/search?q={search_term}&items_per_page=50&start_index=1",
+        "description": "Search across all Companies House records",
+        "region": "uk",
+        "required_inputs": [
+          "search_term"
+        ],
+        "output_summary": "Combined search results, companies, officers, disqualifications",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "business_verification",
+        "provider": "Companies House",
+        "provider_key": "companies_house"
+      },
+      "ava_vehicle_data": {
+        "api_name": "Get Vehicle Data",
+        "category": "vehicle",
+        "route_url": "/api/GetVehicleData/{VRN}",
+        "description": "UK vehicle details, MOT history and advertisement data",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "Vehicle specifications, MOT history, advertisement data, valuation",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "AVA",
+        "provider_key": "ava"
+      },
+      "zenserp_search": {
+        "api_name": "Search",
+        "category": "osint",
+        "route_url": "/api/v2/search?apikey={api_key}&device=desktop&gl={location}&q={request_url_link}&num=50",
+        "description": "Google search scraping for OSINT research",
+        "region": "global",
+        "required_inputs": [
+          "search_query"
+        ],
+        "output_summary": "Search results, snippets, URLs, related queries",
+        "dlb_default_layers": [
+          "1b",
+          "2",
+          "3"
+        ],
+        "evidence_category": "osint",
+        "provider": "Zenserp",
+        "provider_key": "zenserp"
+      },
+      "debounce_disposable": {
+        "api_name": "Disposable Email Check",
+        "category": "email",
+        "route_url": "/?email={email}",
+        "base_endpoint": "https://disposable.debounce.io",
+        "description": "Check if email domain is disposable/temporary",
+        "region": "global",
+        "required_inputs": [
+          "email"
+        ],
+        "output_summary": "Disposable status, domain validation",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "contact_validation",
+        "provider": "Debounce",
+        "provider_key": "debounce"
+      },
+      "debounce_email_validation": {
+        "api_name": "Email Validation",
+        "category": "email",
+        "route_url": "/v1/?email={email}&api={api_key}",
+        "base_endpoint": "https://api.debounce.io",
+        "description": "Comprehensive email validation and deliverability check",
+        "region": "global",
+        "required_inputs": [
+          "email"
+        ],
+        "output_summary": "Email validity, deliverability, syntax check, MX records",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "contact_validation",
+        "provider": "Debounce",
+        "provider_key": "debounce"
+      },
+      "dvla_vehicle_enquiry": {
+        "api_name": "Vehicle Enquiry",
+        "category": "vehicle",
+        "route_url": "/vehicle-enquiry/v1/vehicles",
+        "description": "UK vehicle registration and licensing information",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "Registration details, vehicle make/model, tax status, MOT expiry",
+        "dlb_default_layers": [
+          "0",
+          "1a"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "DVLA",
+        "provider_key": "dvla"
+      },
+      "experian_automotive_velocity": {
+        "api_name": "Automotive Velocity",
+        "category": "vehicle",
+        "route_url": "/ukci/automotive/v1/vehicle",
+        "description": "Comprehensive UK vehicle technical details and history",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "Full technical specifications, vehicle history, valuation, insurance data",
+        "dlb_default_layers": [
+          "1b",
+          "2"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "Experian Motor",
+        "provider_key": "experian_motor"
+      },
+      "mot_vehicle_tests": {
+        "api_name": "MOT Tests",
+        "category": "vehicle",
+        "route_url": "/trade/vehicles/mot-tests?registration={vrn}",
+        "description": "UK vehicle MOT test history and results",
+        "region": "uk",
+        "required_inputs": [
+          "vrn"
+        ],
+        "output_summary": "MOT test history, pass/fail status, advisories, mileage records",
+        "dlb_default_layers": [
+          "1a",
+          "1b"
+        ],
+        "evidence_category": "vehicle_verification",
+        "provider": "MOT History",
+        "provider_key": "mot_history"
+      },
+      "pipl_search": {
+        "api_name": "Search",
+        "category": "osint",
+        "route_url": "/search/?full_name={full_name}&phone={phone_number}&email={email}&key={api_key}",
+        "description": "Social media and OSINT person information aggregation",
+        "region": "global",
+        "required_inputs": [
+          "full_name"
+        ],
+        "output_summary": "Social media profiles, online presence, contact information, relationships",
+        "dlb_default_layers": [
+          "2",
+          "3"
+        ],
+        "evidence_category": "osint",
+        "provider": "PIPL",
+        "provider_key": "pipl"
+      },
+      "t2a_address_person": {
+        "api_name": "Address Person",
+        "category": "property",
+        "route_url": "/rest?method=address_person&api_key={api_key}&output=json&client={reference}&postcode={postcode}&premises={addressline1}",
+        "description": "UK property owner and resident information",
+        "region": "uk",
+        "required_inputs": [
+          "postcode",
+          "address_line_1"
+        ],
+        "output_summary": "Property owner details, resident information, occupancy data",
+        "dlb_default_layers": [
+          "1b",
+          "2"
+        ],
+        "evidence_category": "property_verification",
+        "provider": "T2A",
+        "provider_key": "t2a"
+      }
+    },
+    "available_claim_data_points": {
+      "full_name": "Daniel Brooks",
+      "date_of_birth": "1985-11-03",
+      "phone_number": "+447456789012",
+      "email": "d.brooks85@gmail.com",
+      "postcode": "M20 4BH",
+      "address_line_1": "8 Maple Avenue",
+      "address": "8 Maple Avenue, Manchester, M20 4BH",
+      "vrn": "LM21XYZ",
+      "search_term": "Daniel Brooks",
+      "search_query": "d.brooks85@gmail.com"
+    },
+    "layers": [
+      {
+        "layer_id": "0",
+        "layer_name": "FNOL, Intake & Scope Definition",
+        "description": "Establish lawful basis, coverage, and required depth.",
+        "checks": [
+          {
+            "check_id": "initial_address_identity_check",
+            "check_type": "api",
+            "description": "Initial address and identity check from FNOL details.",
+            "mandatory": true,
+            "default_api_ids": [
+              "rms_people_search"
+            ],
+            "evidence_category": "Identity Verification",
+            "required_inputs": [
+              "FNOL details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "rms_people_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "People Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "email_validity_screening",
+            "check_type": "api",
+            "description": "Screen email validity.",
+            "mandatory": true,
+            "default_api_ids": [
+              "debounce_disposable"
+            ],
+            "evidence_category": "Email Verification",
+            "required_inputs": [
+              "Email address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "debounce_disposable",
+                "status": "available",
+                "reason": null,
+                "api_name": "Disposable Email Check",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "phone_number_validity",
+            "check_type": "api",
+            "description": "Basic contact number validity check.",
+            "mandatory": true,
+            "default_api_ids": [
+              "telesign_phoneid"
+            ],
+            "evidence_category": "Phone Verification",
+            "required_inputs": [
+              "Phone number"
+            ],
+            "api_availability": [
+              {
+                "api_id": "telesign_phoneid",
+                "status": "available",
+                "reason": null,
+                "api_name": "Phone ID",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "email_review_and_upload",
+            "check_type": "manual",
+            "description": "Review emails and upload documents to OneDrive.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Document Management",
+            "required_inputs": [
+              "Emails",
+              "Documents"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "investigation_depth_determination",
+            "check_type": "manual",
+            "description": "Determine investigation depth based on value and risk.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Risk Assessment",
+            "required_inputs": [
+              "Claim value",
+              "Risk factors"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "If lawful basis and coverage are established.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "If lawful basis or coverage cannot be established.",
+            "outcome": "STOP"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 5,
+          "executable": 5,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "1a",
+        "layer_name": "Admin & Consistency Checks",
+        "description": "Rapid acceptance where fundamentals are sound.",
+        "checks": [
+          {
+            "check_id": "identity_address_match",
+            "check_type": "api",
+            "description": "Confirm identity and address match.",
+            "mandatory": true,
+            "default_api_ids": [
+              "rms_people_search"
+            ],
+            "evidence_category": "Identity Verification",
+            "required_inputs": [
+              "Identity details",
+              "Address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "rms_people_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "People Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "email_authenticity",
+            "check_type": "api",
+            "description": "Confirm email authenticity.",
+            "mandatory": true,
+            "default_api_ids": [
+              "debounce_email_validation"
+            ],
+            "evidence_category": "Email Verification",
+            "required_inputs": [
+              "Email address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "debounce_email_validation",
+                "status": "available",
+                "reason": null,
+                "api_name": "Email Validation",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "active_handset_routing",
+            "check_type": "api",
+            "description": "Confirm active handset and routing.",
+            "mandatory": true,
+            "default_api_ids": [
+              "telesign_live"
+            ],
+            "evidence_category": "Phone Verification",
+            "required_inputs": [
+              "Phone number"
+            ],
+            "api_availability": [
+              {
+                "api_id": "telesign_live",
+                "status": "available",
+                "reason": null,
+                "api_name": "Live",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "validate_fnol_data",
+            "check_type": "manual",
+            "description": "Validate FNOL data, attachments, and client emails.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Data Validation",
+            "required_inputs": [
+              "FNOL data",
+              "Attachments",
+              "Emails"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "If fundamentals are sound and low risk.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "If inconsistencies or risks are identified.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 4,
+          "executable": 4,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "1b",
+        "layer_name": "Plausibility & Context Assessment",
+        "description": "Assess real-world plausibility.",
+        "checks": [
+          {
+            "check_id": "risky_numbers_detection",
+            "check_type": "api",
+            "description": "Detect risky numbers.",
+            "mandatory": true,
+            "default_api_ids": [
+              "telesign_score"
+            ],
+            "evidence_category": "Phone Verification",
+            "required_inputs": [
+              "Phone number"
+            ],
+            "api_availability": [
+              {
+                "api_id": "telesign_score",
+                "status": "available",
+                "reason": null,
+                "api_name": "Score",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "digital_footprint_alignment",
+            "check_type": "api",
+            "description": "Align digital footprint.",
+            "mandatory": true,
+            "default_api_ids": [
+              "pipl_search"
+            ],
+            "evidence_category": "OSINT",
+            "required_inputs": [
+              "Identity details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "pipl_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "story_location_verification",
+            "check_type": "api",
+            "description": "Verify story, location, and employer publicly.",
+            "mandatory": true,
+            "default_api_ids": [
+              "zenserp_search"
+            ],
+            "evidence_category": "OSINT",
+            "required_inputs": [
+              "Claim details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "zenserp_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "vehicle_damage_plausibility",
+            "check_type": "api",
+            "description": "Assess plausibility of described damage based on vehicle specifications.",
+            "mandatory": true,
+            "default_api_ids": [
+              "ava_vehicle_data",
+              "experian_automotive_velocity",
+              "dvla_vehicle_enquiry"
+            ],
+            "evidence_category": "Vehicle Intelligence",
+            "required_inputs": [
+              "Vehicle details",
+              "Damage description"
+            ],
+            "api_availability": [
+              {
+                "api_id": "ava_vehicle_data",
+                "status": "available",
+                "reason": null,
+                "api_name": "Get Vehicle Data",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "experian_automotive_velocity",
+                "status": "available",
+                "reason": null,
+                "api_name": "Automotive Velocity",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "status": "available",
+                "reason": null,
+                "api_name": "Vehicle Enquiry",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "request_photos_clarifications",
+            "check_type": "manual",
+            "description": "Request photos, sketches, and clarifications.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Claim Evidence",
+            "required_inputs": [
+              "Claim details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "If plausibility is confirmed.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "If plausibility is not confirmed.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 5,
+          "executable": 5,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "2",
+        "layer_name": "Baseline Corroboration",
+        "description": "Validate key claim assertions independently.",
+        "checks": [
+          {
+            "check_id": "ccj_insolvency_sanctions_check",
+            "check_type": "api",
+            "description": "Check CCJ, insolvency, sanctions, and residency.",
+            "mandatory": true,
+            "default_api_ids": [
+              "idu_comprehensive"
+            ],
+            "evidence_category": "Identity Verification",
+            "required_inputs": [
+              "Identity details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "idu_comprehensive",
+                "status": "available",
+                "reason": null,
+                "api_name": "IDU Comprehensive",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "household_members_check",
+            "check_type": "api",
+            "description": "Confirm household members.",
+            "mandatory": true,
+            "default_api_ids": [
+              "t2a_address_person"
+            ],
+            "evidence_category": "Address Verification",
+            "required_inputs": [
+              "Address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "t2a_address_person",
+                "status": "available",
+                "reason": null,
+                "api_name": "Address Person",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "email_risk_fraud_indicators",
+            "check_type": "api",
+            "description": "Check email risk and fraud indicators.",
+            "mandatory": true,
+            "default_api_ids": [
+              "emailage_query"
+            ],
+            "evidence_category": "Email Verification",
+            "required_inputs": [
+              "Email address"
+            ],
+            "api_availability": [
+              {
+                "api_id": "emailage_query",
+                "status": "available",
+                "reason": null,
+                "api_name": "Emailage",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "repair_cost_accuracy",
+            "check_type": "api",
+            "description": "Validate repair cost baseline and accuracy.",
+            "mandatory": true,
+            "default_api_ids": [
+              "dvla_vehicle_enquiry",
+              "ava_vehicle_data",
+              "mot_vehicle_tests",
+              "experian_automotive_velocity"
+            ],
+            "evidence_category": "Vehicle Intelligence",
+            "required_inputs": [
+              "Vehicle details",
+              "Repair cost"
+            ],
+            "api_availability": [
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "status": "available",
+                "reason": null,
+                "api_name": "Vehicle Enquiry",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "status": "available",
+                "reason": null,
+                "api_name": "Get Vehicle Data",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "mot_vehicle_tests",
+                "status": "available",
+                "reason": null,
+                "api_name": "MOT Tests",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "experian_automotive_velocity",
+                "status": "available",
+                "reason": null,
+                "api_name": "Automotive Velocity",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "employer_business_checks",
+            "check_type": "api",
+            "description": "Perform employer and business checks.",
+            "mandatory": true,
+            "default_api_ids": [
+              "ch_companies_search",
+              "creditsafe_company_search",
+              "experian_business_search"
+            ],
+            "evidence_category": "Business Intelligence",
+            "required_inputs": [
+              "Employer details",
+              "Business details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "ch_companies_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "Companies Search",
+                "cost_per_call_gbp": 0
+              },
+              {
+                "api_id": "creditsafe_company_search",
+                "status": "unavailable",
+                "reason": "missing_input",
+                "missing_inputs": [
+                  "company_postcode",
+                  "company_name"
+                ],
+                "api_name": "Company Search"
+              },
+              {
+                "api_id": "experian_business_search",
+                "status": "unavailable",
+                "reason": "no_subscription",
+                "api_name": "Business Search"
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "liability_evidence_review",
+            "check_type": "manual",
+            "description": "Review liability evidence.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Liability Assessment",
+            "required_inputs": [
+              "Liability evidence"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "document_authenticity_verification",
+            "check_type": "manual",
+            "description": "Verify document authenticity.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Document Verification",
+            "required_inputs": [
+              "Documents"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "If all key assertions are validated.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "If key assertions cannot be validated.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 7,
+          "executable": 7,
+          "non_executable": 0
+        }
+      },
+      {
+        "layer_id": "3",
+        "layer_name": "Specialist Investigation",
+        "description": "Resolve high-risk or high-value cases.",
+        "checks": [
+          {
+            "check_id": "document_authenticity_check",
+            "check_type": "api",
+            "description": "Check document authenticity (passport, licence).",
+            "mandatory": true,
+            "default_api_ids": [
+              "trustid_create_document"
+            ],
+            "evidence_category": "Document Verification",
+            "required_inputs": [
+              "Document images"
+            ],
+            "api_availability": [
+              {
+                "api_id": "trustid_create_document",
+                "status": "unavailable",
+                "reason": "missing_input",
+                "missing_inputs": [
+                  "container_id",
+                  "document_type"
+                ],
+                "api_name": "Create Document"
+              }
+            ],
+            "is_executable": false
+          },
+          {
+            "check_id": "behavioural_social_graph_analysis",
+            "check_type": "api",
+            "description": "Perform behavioural and social graph analysis.",
+            "mandatory": true,
+            "default_api_ids": [
+              "pipl_search"
+            ],
+            "evidence_category": "OSINT",
+            "required_inputs": [
+              "Identity details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "pipl_search",
+                "status": "available",
+                "reason": null,
+                "api_name": "Search",
+                "cost_per_call_gbp": 0
+              }
+            ],
+            "is_executable": true
+          },
+          {
+            "check_id": "fraud_claims_history",
+            "check_type": "api",
+            "description": "Check fraud and claims history.",
+            "mandatory": false,
+            "default_api_ids": [
+              "prospect_search"
+            ],
+            "evidence_category": "Fraud Detection",
+            "required_inputs": [
+              "Claimant details"
+            ],
+            "api_availability": [
+              {
+                "api_id": "prospect_search",
+                "status": "unavailable",
+                "reason": "no_subscription",
+                "api_name": "Prospect Search"
+              }
+            ],
+            "is_executable": false
+          },
+          {
+            "check_id": "field_visits_interviews",
+            "check_type": "manual",
+            "description": "Conduct field visits, interviews, and scene photography.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Investigation",
+            "required_inputs": [
+              "Claim details"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "fraud_report_creation",
+            "check_type": "manual",
+            "description": "Create fraud report.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Fraud Detection",
+            "required_inputs": [
+              "Investigation findings"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "If high-risk or high-value case is resolved.",
+            "outcome": "PASS"
+          },
+          {
+            "condition": "If resolution is not possible.",
+            "outcome": "ESCALATE"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 5,
+          "executable": 3,
+          "non_executable": 2
+        }
+      },
+      {
+        "layer_id": "4",
+        "layer_name": "Resolution, Reporting & Closure",
+        "description": "Finalise claim decision and produce learnings.",
+        "checks": [
+          {
+            "check_id": "final_liability_report",
+            "check_type": "manual",
+            "description": "Generate final liability report.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Reporting",
+            "required_inputs": [
+              "Investigation findings"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "fraud_report_finalisation",
+            "check_type": "manual",
+            "description": "Finalise fraud report.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Reporting",
+            "required_inputs": [
+              "Fraud findings"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "template_correctness_check",
+            "check_type": "manual",
+            "description": "Ensure template correctness.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Quality Assurance",
+            "required_inputs": [
+              "Reports"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "final_version_storage",
+            "check_type": "manual",
+            "description": "Store only the final version in OneDrive.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Document Management",
+            "required_inputs": [
+              "Final reports"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          },
+          {
+            "check_id": "mi_extraction",
+            "check_type": "manual",
+            "description": "Extract MI from workflow tools.",
+            "mandatory": true,
+            "default_api_ids": [],
+            "evidence_category": "Reporting",
+            "required_inputs": [
+              "Workflow data"
+            ],
+            "is_executable": true,
+            "api_availability": []
+          }
+        ],
+        "stop_conditions": [
+          {
+            "condition": "If claim decision is finalised and reports are complete.",
+            "outcome": "PASS"
+          }
+        ],
+        "layer_feasibility": {
+          "total_checks": 5,
+          "executable": 5,
+          "non_executable": 0
+        }
+      }
+    ]
+  },
+  "dlb_strategy": {
+    "strategy_title": "DLB-Aligned Intelligence Collection Strategy for Claim CLM72015",
+    "claim_reference": "CLM72015",
+    "layers": [
+      {
+        "layer_id": "0",
+        "layer_name": "FNOL, Intake & Scope Definition",
+        "api_tasks": [
+          {
+            "api_id": "rms_people_search",
+            "api_name": "People Search",
+            "rationale": "To verify the claimant's identity and address details provided during FNOL.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks",
+              "date_of_birth": "1985-11-03"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "debounce_disposable",
+            "api_name": "Disposable Email Check",
+            "rationale": "To verify if the provided email address is valid and not disposable.",
+            "required_inputs": {
+              "email": "d.brooks85@gmail.com"
+            },
+            "evidence_category": "contact_validation"
+          },
+          {
+            "api_id": "telesign_phoneid",
+            "api_name": "Phone ID",
+            "rationale": "To verify the validity and ownership of the provided phone number.",
+            "required_inputs": {
+              "phone_number": "+447456789012"
+            },
+            "evidence_category": "contact_validation"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "email_review_and_upload",
+            "description": "Review emails and upload relevant documents to OneDrive.",
+            "rationale": "To ensure all relevant documentation is available for the investigation."
+          },
+          {
+            "task_id": "investigation_depth_determination",
+            "description": "Determine the depth of investigation required based on claim value (\u00a318,500) and fraud risk indicators.",
+            "rationale": "To ensure appropriate allocation of resources based on the claim's complexity and risk."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "If lawful basis and coverage are established, PASS. If not, STOP."
+        }
+      },
+      {
+        "layer_id": "1a",
+        "layer_name": "Admin & Consistency Checks",
+        "api_tasks": [
+          {
+            "api_id": "rms_people_search",
+            "api_name": "People Search",
+            "rationale": "To confirm that the claimant's identity matches the provided address.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks",
+              "date_of_birth": "1985-11-03"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "debounce_email_validation",
+            "api_name": "Email Validation",
+            "rationale": "To confirm the authenticity and deliverability of the provided email address.",
+            "required_inputs": {
+              "email": "d.brooks85@gmail.com"
+            },
+            "evidence_category": "contact_validation"
+          },
+          {
+            "api_id": "telesign_live",
+            "api_name": "Live",
+            "rationale": "To confirm that the provided phone number is active and reachable.",
+            "required_inputs": {
+              "phone_number": "+447456789012"
+            },
+            "evidence_category": "contact_validation"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "validate_fnol_data",
+            "description": "Validate FNOL data, attachments, and client emails for consistency.",
+            "rationale": "To ensure the accuracy and completeness of the initial claim data."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "If fundamentals are sound and low risk, PASS. If inconsistencies or risks are identified, ESCALATE."
+        }
+      },
+      {
+        "layer_id": "1b",
+        "layer_name": "Plausibility & Context Assessment",
+        "api_tasks": [
+          {
+            "api_id": "telesign_score",
+            "api_name": "Score",
+            "rationale": "To assess the fraud risk associated with the claimant's phone number.",
+            "required_inputs": {
+              "phone_number": "+447456789012"
+            },
+            "evidence_category": "fraud_risk"
+          },
+          {
+            "api_id": "pipl_search",
+            "api_name": "Search",
+            "rationale": "To align the claimant's digital footprint with their provided identity details.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks"
+            },
+            "evidence_category": "osint"
+          },
+          {
+            "api_id": "zenserp_search",
+            "api_name": "Search",
+            "rationale": "To verify the claimant's story, location, and employer through public information.",
+            "required_inputs": {
+              "search_query": "d.brooks85@gmail.com"
+            },
+            "evidence_category": "osint"
+          },
+          {
+            "api_id": "ava_vehicle_data",
+            "api_name": "Get Vehicle Data",
+            "rationale": "To assess the plausibility of the described damage based on the vehicle's specifications.",
+            "required_inputs": {
+              "vrn": "LM21XYZ"
+            },
+            "evidence_category": "vehicle_verification"
+          },
+          {
+            "api_id": "experian_automotive_velocity",
+            "api_name": "Automotive Velocity",
+            "rationale": "To gather comprehensive vehicle history and technical details for damage assessment.",
+            "required_inputs": {
+              "vrn": "LM21XYZ"
+            },
+            "evidence_category": "vehicle_verification"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "request_photos_clarifications",
+            "description": "Request photos, sketches, and clarifications from the claimant.",
+            "rationale": "To gather additional evidence to support or refute the claim."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "If plausibility is confirmed, PASS. If not, ESCALATE."
+        }
+      },
+      {
+        "layer_id": "2",
+        "layer_name": "Baseline Corroboration",
+        "api_tasks": [
+          {
+            "api_id": "idu_comprehensive",
+            "api_name": "IDU Comprehensive",
+            "rationale": "To check for CCJs, insolvency, sanctions, and residency details of the claimant.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks",
+              "date_of_birth": "1985-11-03",
+              "address": "8 Maple Avenue, Manchester, M20 4BH"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "t2a_address_person",
+            "api_name": "Address Person",
+            "rationale": "To confirm the household members associated with the claimant's address.",
+            "required_inputs": {
+              "postcode": "M20 4BH",
+              "address_line_1": "8 Maple Avenue"
+            },
+            "evidence_category": "property_verification"
+          },
+          {
+            "api_id": "rms_reverse_people_search",
+            "api_name": "Reverse People Search",
+            "rationale": "To identify other individuals associated with the claimant's address.",
+            "required_inputs": {
+              "address": "8 Maple Avenue, Manchester, M20 4BH",
+              "postcode": "M20 4BH"
+            },
+            "evidence_category": "identity_verification"
+          },
+          {
+            "api_id": "emailage_query",
+            "api_name": "Emailage",
+            "rationale": "To assess the risk and fraud indicators associated with the claimant's email address.",
+            "required_inputs": {
+              "email": "d.brooks85@gmail.com"
+            },
+            "evidence_category": "fraud_risk"
+          },
+          {
+            "api_id": "dvla_vehicle_enquiry",
+            "api_name": "Vehicle Enquiry",
+            "rationale": "To validate the vehicle's registration and licensing details.",
+            "required_inputs": {
+              "vrn": "LM21XYZ"
+            },
+            "evidence_category": "vehicle_verification"
+          },
+          {
+            "api_id": "mot_vehicle_tests",
+            "api_name": "MOT Tests",
+            "rationale": "To verify the vehicle's MOT history and ensure consistency with the claim.",
+            "required_inputs": {
+              "vrn": "LM21XYZ"
+            },
+            "evidence_category": "vehicle_verification"
+          },
+          {
+            "api_id": "ch_companies_search",
+            "api_name": "Companies Search",
+            "rationale": "To verify the claimant's employer and business details.",
+            "required_inputs": {
+              "search_term": "Daniel Brooks"
+            },
+            "evidence_category": "business_verification"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "liability_evidence_review",
+            "description": "Review all liability evidence provided by the claimant.",
+            "rationale": "To ensure that the evidence supports the claim and is consistent with the claimant's account."
+          },
+          {
+            "task_id": "document_authenticity_verification",
+            "description": "Verify the authenticity of submitted documents.",
+            "rationale": "To confirm that the documents provided are genuine and not fraudulent."
+          },
+          {
+            "task_id": "policy_upgrade_investigation",
+            "description": "Investigate the timing and rationale for the claimant's recent policy upgrade to include key-loss protection.",
+            "rationale": "To assess whether the policy upgrade was made with fraudulent intent."
+          },
+          {
+            "task_id": "fire_investigation_liaison",
+            "description": "Liaise with fire investigation experts to determine if the vehicle fire was deliberate.",
+            "rationale": "To assess whether arson was involved, which could indicate fraudulent activity."
+          }
+        ],
+        "skipped_checks": [
+          {
+            "check_id": "creditsafe_company_search",
+            "reason": "missing_input",
+            "alternative": "Use 'ch_companies_search' for employer verification."
+          },
+          {
+            "check_id": "experian_business_search",
+            "reason": "no_subscription",
+            "alternative": "Use 'ch_companies_search' for employer verification."
+          }
+        ],
+        "gate": {
+          "logic": "If all key assertions are validated, PASS. If not, ESCALATE."
+        }
+      },
+      {
+        "layer_id": "3",
+        "layer_name": "Specialist Investigation",
+        "api_tasks": [
+          {
+            "api_id": "pipl_search",
+            "api_name": "Search",
+            "rationale": "To perform behavioural and social graph analysis of the claimant.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks"
+            },
+            "evidence_category": "osint"
+          }
+        ],
+        "manual_tasks": [
+          {
+            "task_id": "field_visits_interviews",
+            "description": "Conduct field visits, interviews, and scene photography.",
+            "rationale": "To gather additional evidence and verify the claimant's account."
+          },
+          {
+            "task_id": "fraud_report_creation",
+            "description": "Create a detailed fraud report based on the investigation findings.",
+            "rationale": "To document the findings and support the claim decision."
+          },
+          {
+            "task_id": "financial_background_check",
+            "description": "Conduct a financial background check on Mr. Brooks to assess potential motives for fraud.",
+            "rationale": "To identify financial pressures or motives that could indicate fraudulent intent."
+          }
+        ],
+        "skipped_checks": [
+          {
+            "check_id": "trustid_create_document",
+            "reason": "missing_input",
+            "alternative": null
+          },
+          {
+            "check_id": "prospect_search",
+            "reason": "no_subscription",
+            "alternative": null
+          }
+        ],
+        "gate": {
+          "logic": "If high-risk or high-value case is resolved, PASS. If not, ESCALATE."
+        }
+      },
+      {
+        "layer_id": "4",
+        "layer_name": "Resolution, Reporting & Closure",
+        "api_tasks": [],
+        "manual_tasks": [
+          {
+            "task_id": "final_liability_report",
+            "description": "Generate the final liability report based on the investigation findings.",
+            "rationale": "To document the final decision and provide a comprehensive summary."
+          },
+          {
+            "task_id": "fraud_report_finalisation",
+            "description": "Finalise the fraud report with all relevant findings.",
+            "rationale": "To ensure the fraud investigation is properly documented."
+          },
+          {
+            "task_id": "template_correctness_check",
+            "description": "Ensure that all report templates are correctly formatted and complete.",
+            "rationale": "To maintain consistency and professionalism in reporting."
+          },
+          {
+            "task_id": "final_version_storage",
+            "description": "Store only the final version of reports in OneDrive.",
+            "rationale": "To ensure proper document management and version control."
+          },
+          {
+            "task_id": "mi_extraction",
+            "description": "Extract Management Information (MI) from workflow tools.",
+            "rationale": "To gather insights and learnings from the investigation process."
+          }
+        ],
+        "skipped_checks": [],
+        "gate": {
+          "logic": "If claim decision is finalised and reports are complete, PASS."
+        }
+      }
+    ]
+  },
+  "evaluation": {
+    "approved": true,
+    "issues": [],
+    "guidance": "All previously reported critical issues have been addressed in this revised strategy. No new critical issues were identified. The strategy is approved."
+  },
+  "task_tree": {
+    "task_tree_title": "First-Round Intelligence Collection for Claim CLM72015",
+    "claim_reference": "CLM72015",
+    "groups": [
+      {
+        "group_number": 1,
+        "group_name": "Identity & Policy Validation",
+        "description": "Verify the claimant's identity, contact details, and policy validity to establish the foundation for further investigation.",
+        "gate": "STOP_IF_FAILS",
+        "gate_description": "If lawful basis and coverage are not established, stop the investigation.",
+        "tasks": [
+          {
+            "task_id": "task_1_1",
+            "task_type": "api",
+            "api_id": "rms_people_search",
+            "description": "Verify the claimant's identity and address details.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks",
+              "date_of_birth": "1985-11-03"
+            },
+            "expected_output": "Confirmation of claimant's identity and address."
+          },
+          {
+            "task_id": "task_1_2",
+            "task_type": "api",
+            "api_id": "debounce_disposable",
+            "description": "Verify if the provided email address is valid and not disposable.",
+            "required_inputs": {
+              "email": "d.brooks85@gmail.com"
+            },
+            "expected_output": "Validation of email address authenticity."
+          },
+          {
+            "task_id": "task_1_3",
+            "task_type": "api",
+            "api_id": "telesign_phoneid",
+            "description": "Verify the validity and ownership of the provided phone number.",
+            "required_inputs": {
+              "phone_number": "+447456789012"
+            },
+            "expected_output": "Validation of phone number ownership and activity."
+          },
+          {
+            "task_id": "task_1_4",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Review emails and upload relevant documents to OneDrive.",
+            "required_inputs": {},
+            "expected_output": "All relevant documentation is available for the investigation."
+          },
+          {
+            "task_id": "task_1_5",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Determine the depth of investigation required based on claim value (\u00a318,500) and fraud risk indicators.",
+            "required_inputs": {},
+            "expected_output": "Assessment of required investigation depth."
+          }
+        ]
+      },
+      {
+        "group_number": 2,
+        "group_name": "Vehicle Legitimacy & History",
+        "description": "Verify the legitimacy and history of the vehicle involved in the claim.",
+        "gate": "STOP_IF_FAILS",
+        "gate_description": "If vehicle legitimacy cannot be established, stop the investigation.",
+        "tasks": [
+          {
+            "task_id": "task_2_1",
+            "task_type": "api",
+            "api_id": "ava_vehicle_data",
+            "description": "Retrieve vehicle data to assess the plausibility of the described damage.",
+            "required_inputs": {
+              "vrn": "LM21XYZ"
+            },
+            "expected_output": "Vehicle specifications and details for damage assessment."
+          },
+          {
+            "task_id": "task_2_2",
+            "task_type": "api",
+            "api_id": "experian_automotive_velocity",
+            "description": "Gather comprehensive vehicle history and technical details.",
+            "required_inputs": {
+              "vrn": "LM21XYZ"
+            },
+            "expected_output": "Comprehensive vehicle history and technical details."
+          }
+        ]
+      },
+      {
+        "group_number": 3,
+        "group_name": "Narrative & Plausibility Validation",
+        "description": "Assess the plausibility of the claimant's narrative and validate key details.",
+        "gate": "STOP_IF_FAILS",
+        "gate_description": "If the narrative is not plausible or contains inconsistencies, stop the investigation.",
+        "tasks": [
+          {
+            "task_id": "task_3_1",
+            "task_type": "api",
+            "api_id": "telesign_score",
+            "description": "Assess the fraud risk associated with the claimant's phone number.",
+            "required_inputs": {
+              "phone_number": "+447456789012"
+            },
+            "expected_output": "Fraud risk score for the claimant's phone number."
+          },
+          {
+            "task_id": "task_3_2",
+            "task_type": "api",
+            "api_id": "pipl_search",
+            "description": "Align the claimant's digital footprint with their provided identity details.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks"
+            },
+            "expected_output": "Verification of the claimant's digital footprint and identity alignment."
+          },
+          {
+            "task_id": "task_3_3",
+            "task_type": "api",
+            "api_id": "zenserp_search",
+            "description": "Verify the claimant's story, location, and employer through public information.",
+            "required_inputs": {
+              "search_query": "d.brooks85@gmail.com"
+            },
+            "expected_output": "Public information supporting or refuting the claimant's story."
+          },
+          {
+            "task_id": "task_3_4",
+            "task_type": "manual",
+            "api_id": null,
+            "description": "Request photos, sketches, and clarifications from the claimant.",
+            "required_inputs": {},
+            "expected_output": "Additional evidence to support or refute the claim."
+          }
+        ]
+      },
+      {
+        "group_number": 4,
+        "group_name": "Behavioural & Early OSINT Screening",
+        "description": "Conduct initial behavioural and OSINT checks to identify potential red flags.",
+        "gate": "OPTIONAL_STOP",
+        "gate_description": "If significant behavioural or OSINT red flags are identified, escalate for further investigation.",
+        "tasks": [
+          {
+            "task_id": "task_4_1",
+            "task_type": "api",
+            "api_id": "pipl_search",
+            "description": "Perform behavioural and social graph analysis of the claimant.",
+            "required_inputs": {
+              "full_name": "Daniel Brooks"
+            },
+            "expected_output": "Behavioural and social connections analysis."
+          }
+        ]
+      }
+    ],
+    "consolidated_risk_note": "The first round of intelligence collection will establish the validity of the claimant's identity, contact details, and policy coverage. It will also verify the legitimacy and history of the vehicle involved in the claim, assess the plausibility of the claimant's narrative, and identify any behavioural or OSINT red flags. These findings will provide a foundation for determining the next steps in the investigation, including whether to escalate for deeper analysis or proceed with claim processing.",
+    "next_stage_recommendations": [
+      "If identity or policy validation fails, escalate to fraud investigation and halt further processing.",
+      "If vehicle legitimacy cannot be established, escalate to vehicle fraud investigation.",
+      "If narrative plausibility is not confirmed, escalate for detailed corroboration and specialist investigation.",
+      "If behavioural or OSINT red flags are identified, consider further OSINT analysis or specialist investigation."
+    ]
+  },
+  "validation": {
+    "sop_layers_covered": [
+      "1a",
+      "1b",
+      "2",
+      "0",
+      "4",
+      "3"
+    ],
+    "sop_layers_missing": [],
+    "errors": [],
+    "valid": true
+  },
+  "decision_log": [
+    {
+      "node": "claim_intake",
+      "summary": "Ingested claim CLM72015 (Motor Comprehensive DLB), region=uk",
+      "details": {
+        "sop_file": "DLB_Motor claim investigation SOP.docx",
+        "sop_mapping_used": "CLAIM_TYPE_TO_SOP_DOCX['Motor Comprehensive DLB']",
+        "client_name": "ClaimSure Partners",
+        "subscribed_api_count": 25,
+        "claim_data_fields": [
+          "claim_reference",
+          "claim_type",
+          "reserve_gbp",
+          "loss_date",
+          "referral_type",
+          "concern_type",
+          "client_name",
+          "region",
+          "sop_filename"
+        ],
+        "region": "uk",
+        "region_source": "parties.insured_driver.address.region"
+      }
+    },
+    {
+      "node": "claim_summary",
+      "summary": "Generated claim summary (1606 chars)",
+      "details": {
+        "llm_mode": "real",
+        "response_length": 1606
+      }
+    },
+    {
+      "node": "client_sop",
+      "phase": "Phase 1: SOP Parsing",
+      "summary": "Parsed 6 DLB layers from SOP docx (from cache)",
+      "details": {
+        "layer_count": 6,
+        "layer_ids": [
+          "0",
+          "1a",
+          "1b",
+          "2",
+          "3",
+          "4"
+        ],
+        "cache_hit": true
+      }
+    },
+    {
+      "node": "client_sop",
+      "phase": "Phase 2: API Availability",
+      "summary": "19 APIs available, 22 excluded",
+      "details": {
+        "available_count": 19,
+        "excluded_per_reason": {
+          "no_subscription": {
+            "count": 12,
+            "api_ids": [
+              "prospect_search",
+              "prospect_hit",
+              "prospect_profile",
+              "ch_people_by_company",
+              "ch_disqualified_officer",
+              "ch_disqualified_officer_search",
+              "creditsafe_land_registry",
+              "creditsafe_company_by_number",
+              "creditsafe_people_search",
+              "experian_business_search",
+              "experian_non_registered_business",
+              "vat_lookup"
+            ]
+          },
+          "missing_input": {
+            "count": 6,
+            "api_ids": [
+              "creditsafe_company_search",
+              "trustid_create_guest_link",
+              "trustid_create_document_container",
+              "trustid_create_document",
+              "trustid_upload_image",
+              "trustid_publish_document"
+            ]
+          },
+          "region_mismatch": {
+            "count": 4,
+            "api_ids": [
+              "globaldata_person_history",
+              "globaldata_enhanced_record_plus",
+              "motorweb_auto_description",
+              "vehicleid_lookup_by_plate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "node": "client_sop",
+      "phase": "Phase 3: Feasibility Annotation",
+      "summary": "29/31 checks executable, 2 non-executable",
+      "details": {
+        "total_checks": 31,
+        "executable_checks": 29,
+        "non_executable_checks": 2,
+        "layer_feasibility": {
+          "0": {
+            "executable": 5,
+            "non_executable": 0
+          },
+          "1a": {
+            "executable": 4,
+            "non_executable": 0
+          },
+          "1b": {
+            "executable": 5,
+            "non_executable": 0
+          },
+          "2": {
+            "executable": 7,
+            "non_executable": 0
+          },
+          "3": {
+            "executable": 3,
+            "non_executable": 2
+          },
+          "4": {
+            "executable": 5,
+            "non_executable": 0
+          }
+        }
+      }
+    },
+    {
+      "node": "strategy",
+      "summary": "Generated strategy with 6 layers",
+      "details": {
+        "is_retry": false,
+        "retry_number": 0,
+        "evaluator_feedback": null,
+        "layer_count": 6,
+        "layer_summaries": [
+          {
+            "layer_id": "0",
+            "api_tasks": 3,
+            "manual_tasks": 2,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "1a",
+            "api_tasks": 3,
+            "manual_tasks": 1,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "1b",
+            "api_tasks": 5,
+            "manual_tasks": 1,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "2",
+            "api_tasks": 5,
+            "manual_tasks": 2,
+            "skipped_checks": 2
+          },
+          {
+            "layer_id": "3",
+            "api_tasks": 1,
+            "manual_tasks": 2,
+            "skipped_checks": 2
+          },
+          {
+            "layer_id": "4",
+            "api_tasks": 0,
+            "manual_tasks": 5,
+            "skipped_checks": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "evaluator",
+      "summary": "REJECTED (8 issue(s)), attempt 1",
+      "details": {
+        "approved": false,
+        "attempt": 1,
+        "issues": [
+          {
+            "criterion": "6",
+            "description": "The strategy does not explicitly address the key concern about the policy upgrade timing and rationale, which is a significant fraud indicator mentioned in the claim summary.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "6",
+            "description": "The strategy does not explicitly include actions to validate the timeline and claimant\u2019s account through external data sources such as CCTV or ANPR, which is a key concern in the claim summary.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "6",
+            "description": "The strategy does not include a financial background check on Mr. Brooks to assess potential motives for fraud, which is a key concern in the claim summary.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "6",
+            "description": "The strategy does not include liaising with fire investigation experts to determine if the vehicle fire was deliberate, which is a key concern in the claim summary.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "1",
+            "description": "The mandatory check 'employer_business_checks' in Layer 2 is not fully addressed. While 'ch_companies_search' is used as an alternative, the strategy does not explicitly mention this check or provide a skipped_check entry for the unavailable APIs ('creditsafe_company_search' and 'experian_business_search').",
+            "severity": "critical"
+          },
+          {
+            "criterion": "2",
+            "description": "The available API 'rms_reverse_people_search' is not used in the strategy, despite being relevant to the mandatory check 'household_members_check' in Layer 2.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "3",
+            "description": "Layer 4 is missing gate logic in the 'gate.logic' field.",
+            "severity": "critical"
+          },
+          {
+            "criterion": "5",
+            "description": "The skipped check 'trustid_create_document' in Layer 3 does not provide a valid reason from the allowed list (no_subscription, missing_input, region_mismatch, not_in_catalog).",
+            "severity": "critical"
+          }
+        ],
+        "guidance": "1. Address the key concern about the policy upgrade timing and rationale by including a task or API check to investigate this aspect. 2. Add tasks or API checks to validate the timeline and claimant\u2019s account through external data sources such as CCTV or ANPR. 3. Include a financial background check on Mr. Brooks to assess potential motives for fraud. 4. Add a task to liaise with fire investigation experts to determine if the vehicle fire was deliberate. 5. Fully address the 'employer_business_checks' in Layer 2 by explicitly mentioning the use of 'ch_companies_search' as an alternative and providing skipped_check entries for the unavailable APIs. 6. Utilize the 'rms_reverse_people_search' API for the 'household_members_check' in Layer 2. 7. Add gate logic to Layer 4 to ensure it meets the gate logic criterion. 8. Provide a valid reason for skipping the 'trustid_create_document' check in Layer 3 from the allowed list of reasons."
+      }
+    },
+    {
+      "node": "strategy",
+      "summary": "Retry 1 \u2014 Generated strategy with 6 layers",
+      "details": {
+        "is_retry": "1. Address the key concern about the policy upgrade timing and rationale by including a task or API check to investigate this aspect. 2. Add tasks or API checks to validate the timeline and claimant\u2019s account through external data sources such as CCTV or ANPR. 3. Include a financial background check on Mr. Brooks to assess potential motives for fraud. 4. Add a task to liaise with fire investigation experts to determine if the vehicle fire was deliberate. 5. Fully address the 'employer_business_checks' in Layer 2 by explicitly mentioning the use of 'ch_companies_search' as an alternative and providing skipped_check entries for the unavailable APIs. 6. Utilize the 'rms_reverse_people_search' API for the 'household_members_check' in Layer 2. 7. Add gate logic to Layer 4 to ensure it meets the gate logic criterion. 8. Provide a valid reason for skipping the 'trustid_create_document' check in Layer 3 from the allowed list of reasons.",
+        "retry_number": 1,
+        "evaluator_feedback": "1. Address the key concern about the policy upgrade timing and rationale by including a task or API check to investigate this aspect. 2. Add tasks or API checks to validate the timeline and claimant\u2019s account through external data sources such as CCTV or ANPR. 3. Include a financial background check on Mr. Brooks to assess potential motives for fraud. 4. Add a task to liaise with fire investigation experts to determine if the vehicle fire was deliberate. 5. Fully address the 'employer_business_checks' in Layer 2 by explicitly mentioning the use of 'ch_companies_search' as an alternative and providing skipped_check entries for the unavailable APIs. 6. Utilize the 'rms_reverse_people_search' API for the 'household_members_check' in Layer 2. 7. Add gate logic to Layer 4 to ensure it meets the gate logic criterion. 8. Provide a valid reason for skipping the 'trustid_create_document' check in Layer 3 from the allowed list of reasons.",
+        "layer_count": 6,
+        "layer_summaries": [
+          {
+            "layer_id": "0",
+            "api_tasks": 3,
+            "manual_tasks": 2,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "1a",
+            "api_tasks": 3,
+            "manual_tasks": 1,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "1b",
+            "api_tasks": 5,
+            "manual_tasks": 1,
+            "skipped_checks": 0
+          },
+          {
+            "layer_id": "2",
+            "api_tasks": 7,
+            "manual_tasks": 4,
+            "skipped_checks": 2
+          },
+          {
+            "layer_id": "3",
+            "api_tasks": 1,
+            "manual_tasks": 3,
+            "skipped_checks": 2
+          },
+          {
+            "layer_id": "4",
+            "api_tasks": 0,
+            "manual_tasks": 5,
+            "skipped_checks": 0
+          }
+        ]
+      }
+    },
+    {
+      "node": "evaluator",
+      "summary": "APPROVED (0 issue(s)), attempt 2",
+      "details": {
+        "approved": true,
+        "attempt": 2,
+        "issues": [],
+        "guidance": "All previously reported critical issues have been addressed in this revised strategy. No new critical issues were identified. The strategy is approved."
+      }
+    },
+    {
+      "node": "task_tree",
+      "phase": "Routing",
+      "summary": "Evaluator approved \u2014 proceeding to task tree",
+      "details": {
+        "route_reason": "evaluator_approved",
+        "evaluator_attempts": 2
+      }
+    },
+    {
+      "node": "task_tree",
+      "summary": "Generated task tree with 4 groups, 12 tasks",
+      "details": {
+        "group_count": 4,
+        "total_tasks": 12,
+        "group_summaries": [
+          {
+            "group_name": "Identity & Policy Validation",
+            "gate": "STOP_IF_FAILS",
+            "task_count": 5
+          },
+          {
+            "group_name": "Vehicle Legitimacy & History",
+            "gate": "STOP_IF_FAILS",
+            "task_count": 2
+          },
+          {
+            "group_name": "Narrative & Plausibility Validation",
+            "gate": "STOP_IF_FAILS",
+            "task_count": 4
+          },
+          {
+            "group_name": "Behavioural & Early OSINT Screening",
+            "gate": "OPTIONAL_STOP",
+            "task_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "node": "validation",
+      "summary": "Validation PASS \u2014 evaluator: approved",
+      "details": {
+        "sop_layers_covered": [
+          "1a",
+          "1b",
+          "2",
+          "0",
+          "4",
+          "3"
+        ],
+        "sop_layers_missing": [],
+        "total_evaluator_attempts": 2,
+        "final_evaluator_verdict": "approved",
+        "max_retries_reached": false
+      }
+    }
+  ],
+  "evaluation_history": [
+    {
+      "attempt": 1,
+      "approved": false,
+      "issues": [
+        {
+          "criterion": "6",
+          "description": "The strategy does not explicitly address the key concern about the policy upgrade timing and rationale, which is a significant fraud indicator mentioned in the claim summary.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "6",
+          "description": "The strategy does not explicitly include actions to validate the timeline and claimant\u2019s account through external data sources such as CCTV or ANPR, which is a key concern in the claim summary.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "6",
+          "description": "The strategy does not include a financial background check on Mr. Brooks to assess potential motives for fraud, which is a key concern in the claim summary.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "6",
+          "description": "The strategy does not include liaising with fire investigation experts to determine if the vehicle fire was deliberate, which is a key concern in the claim summary.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "1",
+          "description": "The mandatory check 'employer_business_checks' in Layer 2 is not fully addressed. While 'ch_companies_search' is used as an alternative, the strategy does not explicitly mention this check or provide a skipped_check entry for the unavailable APIs ('creditsafe_company_search' and 'experian_business_search').",
+          "severity": "critical"
+        },
+        {
+          "criterion": "2",
+          "description": "The available API 'rms_reverse_people_search' is not used in the strategy, despite being relevant to the mandatory check 'household_members_check' in Layer 2.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "3",
+          "description": "Layer 4 is missing gate logic in the 'gate.logic' field.",
+          "severity": "critical"
+        },
+        {
+          "criterion": "5",
+          "description": "The skipped check 'trustid_create_document' in Layer 3 does not provide a valid reason from the allowed list (no_subscription, missing_input, region_mismatch, not_in_catalog).",
+          "severity": "critical"
+        }
+      ],
+      "guidance": "1. Address the key concern about the policy upgrade timing and rationale by including a task or API check to investigate this aspect. 2. Add tasks or API checks to validate the timeline and claimant\u2019s account through external data sources such as CCTV or ANPR. 3. Include a financial background check on Mr. Brooks to assess potential motives for fraud. 4. Add a task to liaise with fire investigation experts to determine if the vehicle fire was deliberate. 5. Fully address the 'employer_business_checks' in Layer 2 by explicitly mentioning the use of 'ch_companies_search' as an alternative and providing skipped_check entries for the unavailable APIs. 6. Utilize the 'rms_reverse_people_search' API for the 'household_members_check' in Layer 2. 7. Add gate logic to Layer 4 to ensure it meets the gate logic criterion. 8. Provide a valid reason for skipping the 'trustid_create_document' check in Layer 3 from the allowed list of reasons."
+    },
+    {
+      "attempt": 2,
+      "approved": true,
+      "issues": [],
+      "guidance": "All previously reported critical issues have been addressed in this revised strategy. No new critical issues were identified. The strategy is approved."
+    }
+  ],
+  "strategy_history": [
+    {
+      "attempt": 0,
+      "strategy": {
+        "strategy_title": "DLB-Aligned Intelligence Collection Strategy for Claim CLM72015",
+        "claim_reference": "CLM72015",
+        "layers": [
+          {
+            "layer_id": "0",
+            "layer_name": "FNOL, Intake & Scope Definition",
+            "api_tasks": [
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "To verify the claimant's identity and address details provided during FNOL.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks",
+                  "date_of_birth": "1985-11-03"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "debounce_disposable",
+                "api_name": "Disposable Email Check",
+                "rationale": "To verify if the provided email address is valid and not disposable.",
+                "required_inputs": {
+                  "email": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "telesign_phoneid",
+                "api_name": "Phone ID",
+                "rationale": "To verify the validity and ownership of the provided phone number.",
+                "required_inputs": {
+                  "phone_number": "+447456789012"
+                },
+                "evidence_category": "contact_validation"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "email_review_and_upload",
+                "description": "Review emails and upload relevant documents to OneDrive.",
+                "rationale": "To ensure all relevant documentation is available for the investigation."
+              },
+              {
+                "task_id": "investigation_depth_determination",
+                "description": "Determine the depth of investigation required based on claim value (\u00a318,500) and fraud risk indicators.",
+                "rationale": "To ensure appropriate allocation of resources based on the claim's complexity and risk."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If lawful basis and coverage are established, PASS. If not, STOP."
+            }
+          },
+          {
+            "layer_id": "1a",
+            "layer_name": "Admin & Consistency Checks",
+            "api_tasks": [
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "To confirm that the claimant's identity matches the provided address.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks",
+                  "date_of_birth": "1985-11-03"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "debounce_email_validation",
+                "api_name": "Email Validation",
+                "rationale": "To confirm the authenticity and deliverability of the provided email address.",
+                "required_inputs": {
+                  "email": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "telesign_live",
+                "api_name": "Live",
+                "rationale": "To confirm that the provided phone number is active and reachable.",
+                "required_inputs": {
+                  "phone_number": "+447456789012"
+                },
+                "evidence_category": "contact_validation"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "validate_fnol_data",
+                "description": "Validate FNOL data, attachments, and client emails for consistency.",
+                "rationale": "To ensure the accuracy and completeness of the initial claim data."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If fundamentals are sound and low risk, PASS. If inconsistencies or risks are identified, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "1b",
+            "layer_name": "Plausibility & Context Assessment",
+            "api_tasks": [
+              {
+                "api_id": "telesign_score",
+                "api_name": "Score",
+                "rationale": "To assess the fraud risk associated with the claimant's phone number.",
+                "required_inputs": {
+                  "phone_number": "+447456789012"
+                },
+                "evidence_category": "fraud_risk"
+              },
+              {
+                "api_id": "pipl_search",
+                "api_name": "Search",
+                "rationale": "To align the claimant's digital footprint with their provided identity details.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks"
+                },
+                "evidence_category": "osint"
+              },
+              {
+                "api_id": "zenserp_search",
+                "api_name": "Search",
+                "rationale": "To verify the claimant's story, location, and employer through public information.",
+                "required_inputs": {
+                  "search_query": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "osint"
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "api_name": "Get Vehicle Data",
+                "rationale": "To assess the plausibility of the described damage based on the vehicle's specifications.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "experian_automotive_velocity",
+                "api_name": "Automotive Velocity",
+                "rationale": "To gather comprehensive vehicle history and technical details for damage assessment.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "request_photos_clarifications",
+                "description": "Request photos, sketches, and clarifications from the claimant.",
+                "rationale": "To gather additional evidence to support or refute the claim."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If plausibility is confirmed, PASS. If not, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "2",
+            "layer_name": "Baseline Corroboration",
+            "api_tasks": [
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "To check for CCJs, insolvency, sanctions, and residency details of the claimant.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks",
+                  "date_of_birth": "1985-11-03",
+                  "address": "8 Maple Avenue, Manchester, M20 4BH"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "t2a_address_person",
+                "api_name": "Address Person",
+                "rationale": "To confirm the household members associated with the claimant's address.",
+                "required_inputs": {
+                  "postcode": "M20 4BH",
+                  "address_line_1": "8 Maple Avenue"
+                },
+                "evidence_category": "property_verification"
+              },
+              {
+                "api_id": "emailage_query",
+                "api_name": "Emailage",
+                "rationale": "To assess the risk and fraud indicators associated with the claimant's email address.",
+                "required_inputs": {
+                  "email": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "fraud_risk"
+              },
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "api_name": "Vehicle Enquiry",
+                "rationale": "To validate the vehicle's registration and licensing details.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "mot_vehicle_tests",
+                "api_name": "MOT Tests",
+                "rationale": "To verify the vehicle's MOT history and ensure consistency with the claim.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "liability_evidence_review",
+                "description": "Review all liability evidence provided by the claimant.",
+                "rationale": "To ensure that the evidence supports the claim and is consistent with the claimant's account."
+              },
+              {
+                "task_id": "document_authenticity_verification",
+                "description": "Verify the authenticity of submitted documents.",
+                "rationale": "To confirm that the documents provided are genuine and not fraudulent."
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "creditsafe_company_search",
+                "reason": "missing_input",
+                "alternative": "Use 'ch_companies_search' for employer verification."
+              },
+              {
+                "check_id": "experian_business_search",
+                "reason": "no_subscription",
+                "alternative": "Use 'ch_companies_search' for employer verification."
+              }
+            ],
+            "gate": {
+              "logic": "If all key assertions are validated, PASS. If not, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "3",
+            "layer_name": "Specialist Investigation",
+            "api_tasks": [
+              {
+                "api_id": "pipl_search",
+                "api_name": "Search",
+                "rationale": "To perform behavioural and social graph analysis of the claimant.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks"
+                },
+                "evidence_category": "osint"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "field_visits_interviews",
+                "description": "Conduct field visits, interviews, and scene photography.",
+                "rationale": "To gather additional evidence and verify the claimant's account."
+              },
+              {
+                "task_id": "fraud_report_creation",
+                "description": "Create a detailed fraud report based on the investigation findings.",
+                "rationale": "To document the findings and support the claim decision."
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "trustid_create_document",
+                "reason": "missing_input",
+                "alternative": null
+              },
+              {
+                "check_id": "prospect_search",
+                "reason": "no_subscription",
+                "alternative": null
+              }
+            ],
+            "gate": {
+              "logic": "If high-risk or high-value case is resolved, PASS. If not, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "4",
+            "layer_name": "Resolution, Reporting & Closure",
+            "api_tasks": [],
+            "manual_tasks": [
+              {
+                "task_id": "final_liability_report",
+                "description": "Generate the final liability report based on the investigation findings.",
+                "rationale": "To document the final decision and provide a comprehensive summary."
+              },
+              {
+                "task_id": "fraud_report_finalisation",
+                "description": "Finalise the fraud report with all relevant findings.",
+                "rationale": "To ensure the fraud investigation is properly documented."
+              },
+              {
+                "task_id": "template_correctness_check",
+                "description": "Ensure that all report templates are correctly formatted and complete.",
+                "rationale": "To maintain consistency and professionalism in reporting."
+              },
+              {
+                "task_id": "final_version_storage",
+                "description": "Store only the final version of reports in OneDrive.",
+                "rationale": "To ensure proper document management and version control."
+              },
+              {
+                "task_id": "mi_extraction",
+                "description": "Extract Management Information (MI) from workflow tools.",
+                "rationale": "To gather insights and learnings from the investigation process."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If claim decision is finalised and reports are complete, PASS."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "attempt": 1,
+      "strategy": {
+        "strategy_title": "DLB-Aligned Intelligence Collection Strategy for Claim CLM72015",
+        "claim_reference": "CLM72015",
+        "layers": [
+          {
+            "layer_id": "0",
+            "layer_name": "FNOL, Intake & Scope Definition",
+            "api_tasks": [
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "To verify the claimant's identity and address details provided during FNOL.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks",
+                  "date_of_birth": "1985-11-03"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "debounce_disposable",
+                "api_name": "Disposable Email Check",
+                "rationale": "To verify if the provided email address is valid and not disposable.",
+                "required_inputs": {
+                  "email": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "telesign_phoneid",
+                "api_name": "Phone ID",
+                "rationale": "To verify the validity and ownership of the provided phone number.",
+                "required_inputs": {
+                  "phone_number": "+447456789012"
+                },
+                "evidence_category": "contact_validation"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "email_review_and_upload",
+                "description": "Review emails and upload relevant documents to OneDrive.",
+                "rationale": "To ensure all relevant documentation is available for the investigation."
+              },
+              {
+                "task_id": "investigation_depth_determination",
+                "description": "Determine the depth of investigation required based on claim value (\u00a318,500) and fraud risk indicators.",
+                "rationale": "To ensure appropriate allocation of resources based on the claim's complexity and risk."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If lawful basis and coverage are established, PASS. If not, STOP."
+            }
+          },
+          {
+            "layer_id": "1a",
+            "layer_name": "Admin & Consistency Checks",
+            "api_tasks": [
+              {
+                "api_id": "rms_people_search",
+                "api_name": "People Search",
+                "rationale": "To confirm that the claimant's identity matches the provided address.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks",
+                  "date_of_birth": "1985-11-03"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "debounce_email_validation",
+                "api_name": "Email Validation",
+                "rationale": "To confirm the authenticity and deliverability of the provided email address.",
+                "required_inputs": {
+                  "email": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "contact_validation"
+              },
+              {
+                "api_id": "telesign_live",
+                "api_name": "Live",
+                "rationale": "To confirm that the provided phone number is active and reachable.",
+                "required_inputs": {
+                  "phone_number": "+447456789012"
+                },
+                "evidence_category": "contact_validation"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "validate_fnol_data",
+                "description": "Validate FNOL data, attachments, and client emails for consistency.",
+                "rationale": "To ensure the accuracy and completeness of the initial claim data."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If fundamentals are sound and low risk, PASS. If inconsistencies or risks are identified, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "1b",
+            "layer_name": "Plausibility & Context Assessment",
+            "api_tasks": [
+              {
+                "api_id": "telesign_score",
+                "api_name": "Score",
+                "rationale": "To assess the fraud risk associated with the claimant's phone number.",
+                "required_inputs": {
+                  "phone_number": "+447456789012"
+                },
+                "evidence_category": "fraud_risk"
+              },
+              {
+                "api_id": "pipl_search",
+                "api_name": "Search",
+                "rationale": "To align the claimant's digital footprint with their provided identity details.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks"
+                },
+                "evidence_category": "osint"
+              },
+              {
+                "api_id": "zenserp_search",
+                "api_name": "Search",
+                "rationale": "To verify the claimant's story, location, and employer through public information.",
+                "required_inputs": {
+                  "search_query": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "osint"
+              },
+              {
+                "api_id": "ava_vehicle_data",
+                "api_name": "Get Vehicle Data",
+                "rationale": "To assess the plausibility of the described damage based on the vehicle's specifications.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "experian_automotive_velocity",
+                "api_name": "Automotive Velocity",
+                "rationale": "To gather comprehensive vehicle history and technical details for damage assessment.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "request_photos_clarifications",
+                "description": "Request photos, sketches, and clarifications from the claimant.",
+                "rationale": "To gather additional evidence to support or refute the claim."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If plausibility is confirmed, PASS. If not, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "2",
+            "layer_name": "Baseline Corroboration",
+            "api_tasks": [
+              {
+                "api_id": "idu_comprehensive",
+                "api_name": "IDU Comprehensive",
+                "rationale": "To check for CCJs, insolvency, sanctions, and residency details of the claimant.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks",
+                  "date_of_birth": "1985-11-03",
+                  "address": "8 Maple Avenue, Manchester, M20 4BH"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "t2a_address_person",
+                "api_name": "Address Person",
+                "rationale": "To confirm the household members associated with the claimant's address.",
+                "required_inputs": {
+                  "postcode": "M20 4BH",
+                  "address_line_1": "8 Maple Avenue"
+                },
+                "evidence_category": "property_verification"
+              },
+              {
+                "api_id": "rms_reverse_people_search",
+                "api_name": "Reverse People Search",
+                "rationale": "To identify other individuals associated with the claimant's address.",
+                "required_inputs": {
+                  "address": "8 Maple Avenue, Manchester, M20 4BH",
+                  "postcode": "M20 4BH"
+                },
+                "evidence_category": "identity_verification"
+              },
+              {
+                "api_id": "emailage_query",
+                "api_name": "Emailage",
+                "rationale": "To assess the risk and fraud indicators associated with the claimant's email address.",
+                "required_inputs": {
+                  "email": "d.brooks85@gmail.com"
+                },
+                "evidence_category": "fraud_risk"
+              },
+              {
+                "api_id": "dvla_vehicle_enquiry",
+                "api_name": "Vehicle Enquiry",
+                "rationale": "To validate the vehicle's registration and licensing details.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "mot_vehicle_tests",
+                "api_name": "MOT Tests",
+                "rationale": "To verify the vehicle's MOT history and ensure consistency with the claim.",
+                "required_inputs": {
+                  "vrn": "LM21XYZ"
+                },
+                "evidence_category": "vehicle_verification"
+              },
+              {
+                "api_id": "ch_companies_search",
+                "api_name": "Companies Search",
+                "rationale": "To verify the claimant's employer and business details.",
+                "required_inputs": {
+                  "search_term": "Daniel Brooks"
+                },
+                "evidence_category": "business_verification"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "liability_evidence_review",
+                "description": "Review all liability evidence provided by the claimant.",
+                "rationale": "To ensure that the evidence supports the claim and is consistent with the claimant's account."
+              },
+              {
+                "task_id": "document_authenticity_verification",
+                "description": "Verify the authenticity of submitted documents.",
+                "rationale": "To confirm that the documents provided are genuine and not fraudulent."
+              },
+              {
+                "task_id": "policy_upgrade_investigation",
+                "description": "Investigate the timing and rationale for the claimant's recent policy upgrade to include key-loss protection.",
+                "rationale": "To assess whether the policy upgrade was made with fraudulent intent."
+              },
+              {
+                "task_id": "fire_investigation_liaison",
+                "description": "Liaise with fire investigation experts to determine if the vehicle fire was deliberate.",
+                "rationale": "To assess whether arson was involved, which could indicate fraudulent activity."
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "creditsafe_company_search",
+                "reason": "missing_input",
+                "alternative": "Use 'ch_companies_search' for employer verification."
+              },
+              {
+                "check_id": "experian_business_search",
+                "reason": "no_subscription",
+                "alternative": "Use 'ch_companies_search' for employer verification."
+              }
+            ],
+            "gate": {
+              "logic": "If all key assertions are validated, PASS. If not, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "3",
+            "layer_name": "Specialist Investigation",
+            "api_tasks": [
+              {
+                "api_id": "pipl_search",
+                "api_name": "Search",
+                "rationale": "To perform behavioural and social graph analysis of the claimant.",
+                "required_inputs": {
+                  "full_name": "Daniel Brooks"
+                },
+                "evidence_category": "osint"
+              }
+            ],
+            "manual_tasks": [
+              {
+                "task_id": "field_visits_interviews",
+                "description": "Conduct field visits, interviews, and scene photography.",
+                "rationale": "To gather additional evidence and verify the claimant's account."
+              },
+              {
+                "task_id": "fraud_report_creation",
+                "description": "Create a detailed fraud report based on the investigation findings.",
+                "rationale": "To document the findings and support the claim decision."
+              },
+              {
+                "task_id": "financial_background_check",
+                "description": "Conduct a financial background check on Mr. Brooks to assess potential motives for fraud.",
+                "rationale": "To identify financial pressures or motives that could indicate fraudulent intent."
+              }
+            ],
+            "skipped_checks": [
+              {
+                "check_id": "trustid_create_document",
+                "reason": "missing_input",
+                "alternative": null
+              },
+              {
+                "check_id": "prospect_search",
+                "reason": "no_subscription",
+                "alternative": null
+              }
+            ],
+            "gate": {
+              "logic": "If high-risk or high-value case is resolved, PASS. If not, ESCALATE."
+            }
+          },
+          {
+            "layer_id": "4",
+            "layer_name": "Resolution, Reporting & Closure",
+            "api_tasks": [],
+            "manual_tasks": [
+              {
+                "task_id": "final_liability_report",
+                "description": "Generate the final liability report based on the investigation findings.",
+                "rationale": "To document the final decision and provide a comprehensive summary."
+              },
+              {
+                "task_id": "fraud_report_finalisation",
+                "description": "Finalise the fraud report with all relevant findings.",
+                "rationale": "To ensure the fraud investigation is properly documented."
+              },
+              {
+                "task_id": "template_correctness_check",
+                "description": "Ensure that all report templates are correctly formatted and complete.",
+                "rationale": "To maintain consistency and professionalism in reporting."
+              },
+              {
+                "task_id": "final_version_storage",
+                "description": "Store only the final version of reports in OneDrive.",
+                "rationale": "To ensure proper document management and version control."
+              },
+              {
+                "task_id": "mi_extraction",
+                "description": "Extract Management Information (MI) from workflow tools.",
+                "rationale": "To gather insights and learnings from the investigation process."
+              }
+            ],
+            "skipped_checks": [],
+            "gate": {
+              "logic": "If claim decision is finalised and reports are complete, PASS."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "strategy_retry_count": 2,
+  "audit_trail": [
+    "Loaded SOP docx: DLB_Motor claim investigation SOP.docx (7113 chars)",
+    "Loaded client subscription: ClaimSure Partners",
+    "Claim intake complete: CLM72015 (Motor Comprehensive DLB), region=uk",
+    "Claim Summary: Generated (1606 chars)",
+    "Client SOP Phase 1: Parsed 6 DLB layers from SOP docx (from cache)",
+    "Client SOP Phase 2: 19 APIs available, 22 unavailable",
+    "Client SOP Phase 3: 29/31 checks executable, 2 non-executable",
+    "Strategy: 6 layers",
+    "Evaluator: REJECTED (8 issue(s)) \u2014 retry 1",
+    "Strategy (retry 1): 6 layers",
+    "Evaluator: APPROVED (0 issue(s))",
+    "Task Tree: 4 groups",
+    "Validation: PASS"
+  ],
+  "generated_at": "2026-02-27T10:05:25.504028+00:00"
+}

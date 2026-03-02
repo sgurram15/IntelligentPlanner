@@ -16,3 +16,11 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Microsoft Office temp files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Pipeline cache
+input/sop_cache/

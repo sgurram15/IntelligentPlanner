@@ -1,0 +1,32 @@
+{
+  "claim_reference": "CLM55100",
+  "created_date": "2025-12-01",
+  "loss_date": "2025-11-20",
+  "referral_type": "Handler Referral",
+  "business_area": "Motor",
+  "claim_type": "Motor Comprehensive",
+  "reserve_gbp": 18500.00,
+  "incident": {
+    "location": "Liverpool, Merseyside",
+    "details": "Vehicle fire in a commercial car park overnight",
+    "concern_type": "Suspicious Loss",
+    "circumstances": "The insured's vehicle was found destroyed by fire in an unattended commercial car park. The fire service report indicates the fire originated in the passenger compartment rather than the engine bay. The policyholder has provided minimal personal information and is difficult to contact.",
+    "concerns": "Possible arson to destroy a vehicle for insurance payout. The fire origin is inconsistent with accidental causes. The policyholder's lack of contactability and sparse personal details raise additional concerns."
+  },
+  "parties": {
+    "insured_driver": {
+      "title": "Mr",
+      "first_name": "Kevin",
+      "last_name": "Brennan",
+      "full_name": "Kevin Brennan",
+      "address": {
+        "city": "Liverpool",
+        "region": "uk"
+      }
+    }
+  },
+  "client": {
+    "client_id": "2",
+    "client_name": "ClaimSure Partners"
+  }
+}

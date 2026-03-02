@@ -1,0 +1,43 @@
+{
+  "claim_reference": "CLM72015",
+  "created_date": "2026-01-22",
+  "loss_date": "2026-01-15",
+  "referral_type": "Counter Fraud Referral",
+  "business_area": "Motor",
+  "claim_type": "Motor Comprehensive DLB",
+  "reserve_gbp": 18500.00,
+  "incident": {
+    "location": "Manchester, Greater Manchester",
+    "details": "Vehicle reported stolen from residential driveway and later recovered fire-damaged",
+    "concern_type": "Suspected Fraudulent Theft",
+    "circumstances": "The insured reports their 2021 BMW 3 Series was stolen overnight from their home address. The vehicle was recovered two days later approximately 15 miles away, extensively fire-damaged. The insured had recently increased their cover level and added key-loss protection. No signs of forced entry to the property or the vehicle.",
+    "concerns": "Potential owner-complicit theft or arson-for-profit. Recent policy upgrade shortly before the loss, vehicle recovered fire-damaged which destroys forensic evidence, no forced entry indicators, and the insured was vague on the timeline of events during initial FNOL."
+  },
+  "parties": {
+    "insured_driver": {
+      "title": "Mr",
+      "first_name": "Daniel",
+      "last_name": "Brooks",
+      "full_name": "Daniel Brooks",
+      "date_of_birth": "1985-11-03",
+      "address": {
+        "line_1": "8 Maple Avenue",
+        "city": "Manchester",
+        "postcode": "M20 4BH",
+        "region": "uk"
+      },
+      "phone_number": "+447456789012",
+      "email": "d.brooks85@gmail.com",
+      "vehicle": {
+        "vrn": "LM21XYZ",
+        "make": "BMW",
+        "model": "320d",
+        "year": 2021
+      }
+    }
+  },
+  "client": {
+    "client_id": "2",
+    "client_name": "ClaimSure Partners"
+  }
+}

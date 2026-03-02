@@ -52,7 +52,7 @@ def call_llm(system_prompt: str, user_prompt: str) -> str:
 
     response = client.chat.completions.create(
         model=config.AZURE_OPENAI_MODEL,
-        max_tokens=config.MAX_TOKENS,
+        # max_tokens=config.MAX_TOKENS,  # removed limit for now
         temperature=config.LLM_TEMPERATURE,
         messages=[
             {"role": "system", "content": system_prompt},
@@ -216,21 +216,19 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
         return json.dumps({
             "strategy_title": "Intelligence Collection Strategy (DLB-Aligned) \u2014 CLM90452 \u2014 Suspected Inflated Repair Estimate",
             "claim_reference": "CLM90452",
-            "total_estimated_cost_gbp": 24.60,
-            "budget_gbp": 50.0,
             "layers": [
                 {
                     "layer_id": "0",
                     "layer_name": "FNOL Intake, Identity, Coverage & Scope",
                     "api_tasks": [
-                        {"api_id": "rms_people_search", "api_name": "People Search", "cost_gbp": 2.50, "rationale": "Confirm insured driver identity, basic address data, historical matches", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12"}, "evidence_category": "identity_verification"},
-                        {"api_id": "debounce_disposable", "api_name": "Disposable Email Check", "cost_gbp": 0.10, "rationale": "Validate email authenticity \u2014 check for disposable address", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "contact_validation"},
-                        {"api_id": "debounce_email_validation", "api_name": "Email Validation", "cost_gbp": 0.25, "rationale": "Validate email deliverability and domain legitimacy", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "contact_validation"},
-                        {"api_id": "telesign_phoneid", "api_name": "Phone ID", "cost_gbp": 0.50, "rationale": "Validate phone number existence and basic routing status", "required_inputs": {"phone_number": "+447700900123"}, "evidence_category": "contact_validation"}
+                        {"api_id": "rms_people_search", "api_name": "People Search", "rationale": "Confirm insured driver identity, basic address data, historical matches", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12"}, "evidence_category": "identity_verification"},
+                        {"api_id": "debounce_disposable", "api_name": "Disposable Email Check", "rationale": "Validate email authenticity \u2014 check for disposable address", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "contact_validation"},
+                        {"api_id": "debounce_email_validation", "api_name": "Email Validation", "rationale": "Validate email deliverability and domain legitimacy", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "contact_validation"},
+                        {"api_id": "telesign_phoneid", "api_name": "Phone ID", "rationale": "Validate phone number existence and basic routing status", "required_inputs": {"phone_number": "+447700900123"}, "evidence_category": "contact_validation"}
                     ],
                     "manual_tasks": [
                         {"task_id": "manual_fnol_review", "description": "Review FNOL narrative vs claim form for consistency", "rationale": "Establish baseline narrative before intelligence collection"},
-                        {"task_id": "manual_coverage_check", "description": "Confirm coverage applies for rear-end collision; validate 3-day reporting delay", "rationale": "Ensure claim is within policy scope before committing investigation budget"}
+                        {"task_id": "manual_coverage_check", "description": "Confirm coverage applies for rear-end collision; validate 3-day reporting delay", "rationale": "Ensure claim is within policy scope"}
                     ],
                     "skipped_checks": [],
                     "gate": {"logic": "If any identity/contact mismatch, escalate directly to Layer 1b. Otherwise PASS to Layer 1a."}
@@ -239,9 +237,9 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "layer_id": "1a",
                     "layer_name": "Administrative & Consistency Checks",
                     "api_tasks": [
-                        {"api_id": "rms_people_search", "api_name": "People Search", "cost_gbp": 2.50, "rationale": "Reconfirm identity/address alignment with driver record", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12"}, "evidence_category": "identity_verification"},
-                        {"api_id": "telesign_live", "api_name": "Live", "cost_gbp": 0.75, "rationale": "Verify phone device is active and reachable", "required_inputs": {"phone_number": "+447700900123"}, "evidence_category": "contact_validation"},
-                        {"api_id": "debounce_email_validation", "api_name": "Email Validation", "cost_gbp": 0.25, "rationale": "Re-validate email deliverability", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "contact_validation"}
+                        {"api_id": "rms_people_search", "api_name": "People Search", "rationale": "Reconfirm identity/address alignment with driver record", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12"}, "evidence_category": "identity_verification"},
+                        {"api_id": "telesign_live", "api_name": "Live", "rationale": "Verify phone device is active and reachable", "required_inputs": {"phone_number": "+447700900123"}, "evidence_category": "contact_validation"},
+                        {"api_id": "debounce_email_validation", "api_name": "Email Validation", "rationale": "Re-validate email deliverability", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "contact_validation"}
                     ],
                     "manual_tasks": [
                         {"task_id": "manual_doc_completeness", "description": "Check completeness of documents; request repair estimate details if missing; review VRN data from policy structure", "rationale": "Ensure all required documents are available before deeper investigation"}
@@ -253,9 +251,9 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "layer_id": "1b",
                     "layer_name": "Plausibility & Context Assessment",
                     "api_tasks": [
-                        {"api_id": "telesign_score", "api_name": "Score", "cost_gbp": 1.00, "rationale": "Phone risk score for fraud risk indicators", "required_inputs": {"phone_number": "+447700900123"}, "evidence_category": "fraud_risk"},
-                        {"api_id": "pipl_search", "api_name": "Search", "cost_gbp": 2.00, "rationale": "Driver digital footprint validation for identity consistency", "required_inputs": {"full_name": "James Walker"}, "evidence_category": "osint"},
-                        {"api_id": "zenserp_search", "api_name": "Search", "cost_gbp": 0.25, "rationale": "OSINT for prior vehicle damage postings, local accident news, garage/repairer reviews", "required_inputs": {"search_query": "j.walker88@email.co.uk"}, "evidence_category": "osint"}
+                        {"api_id": "telesign_score", "api_name": "Score", "rationale": "Phone risk score for fraud risk indicators", "required_inputs": {"phone_number": "+447700900123"}, "evidence_category": "fraud_risk"},
+                        {"api_id": "pipl_search", "api_name": "Search", "rationale": "Driver digital footprint validation for identity consistency", "required_inputs": {"full_name": "James Walker"}, "evidence_category": "osint"},
+                        {"api_id": "zenserp_search", "api_name": "Search", "rationale": "OSINT for prior vehicle damage postings, local accident news, garage/repairer reviews", "required_inputs": {"search_query": "j.walker88@email.co.uk"}, "evidence_category": "osint"}
                     ],
                     "manual_tasks": [
                         {"task_id": "manual_plausibility", "description": "Evaluate plausibility of low-speed rear-end collision vs structural damage claims; red flag check for pre-existing or unrelated damage being claimed; assess 3-day reporting delay for behavioural red flags", "rationale": "Core assessment of whether the damage narrative is credible"}
@@ -267,12 +265,12 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "layer_id": "2",
                     "layer_name": "Baseline Corroboration & Independent Verification",
                     "api_tasks": [
-                        {"api_id": "dvla_vehicle_enquiry", "api_name": "Vehicle Enquiry", "cost_gbp": 0.00, "rationale": "Confirm VRN details, MOT status, write-off history", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
-                        {"api_id": "ava_vehicle_data", "api_name": "Get Vehicle Data", "cost_gbp": 1.50, "rationale": "Full MOT/specs/history for rear structural vulnerability assessment", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
-                        {"api_id": "experian_automotive_velocity", "api_name": "Automotive Velocity", "cost_gbp": 2.50, "rationale": "Technical damage propensity and historical damage markers", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
-                        {"api_id": "mot_vehicle_tests", "api_name": "MOT Tests", "cost_gbp": 0.00, "rationale": "Cross-check prior structural advisories from MOT history", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
-                        {"api_id": "emailage_query", "api_name": "Emailage", "cost_gbp": 0.75, "rationale": "Email risk assessment for fraud indicators", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "fraud_risk"},
-                        {"api_id": "idu_comprehensive", "api_name": "IDU Comprehensive", "cost_gbp": 5.00, "rationale": "CCJ/insolvency checks to identify potential financial motive", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12", "address": "24 High Street, Birmingham, B12 8AA"}, "evidence_category": "identity_verification"}
+                        {"api_id": "dvla_vehicle_enquiry", "api_name": "Vehicle Enquiry", "rationale": "Confirm VRN details, MOT status, write-off history", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
+                        {"api_id": "ava_vehicle_data", "api_name": "Get Vehicle Data", "rationale": "Full MOT/specs/history for rear structural vulnerability assessment", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
+                        {"api_id": "experian_automotive_velocity", "api_name": "Automotive Velocity", "rationale": "Technical damage propensity and historical damage markers", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
+                        {"api_id": "mot_vehicle_tests", "api_name": "MOT Tests", "rationale": "Cross-check prior structural advisories from MOT history", "required_inputs": {"vrn": "AB12CDE"}, "evidence_category": "vehicle_verification"},
+                        {"api_id": "emailage_query", "api_name": "Emailage", "rationale": "Email risk assessment for fraud indicators", "required_inputs": {"email": "j.walker88@email.co.uk"}, "evidence_category": "fraud_risk"},
+                        {"api_id": "idu_comprehensive", "api_name": "IDU Comprehensive", "rationale": "CCJ/insolvency checks to identify potential financial motive", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12", "address": "24 High Street, Birmingham, B12 8AA"}, "evidence_category": "identity_verification"}
                     ],
                     "manual_tasks": [
                         {"task_id": "manual_estimate_benchmark", "description": "Compare claimed repair cost to typical rear-end repairs for similar vehicles (Ford Focus 2019)", "rationale": "Central to the inflated estimate concern"},
@@ -286,7 +284,7 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "layer_id": "3",
                     "layer_name": "Specialist Investigation (High Suspicion)",
                     "api_tasks": [
-                        {"api_id": "trustid_create_guest_link", "api_name": "Create Guest Link", "cost_gbp": 0.50, "rationale": "Document authenticity check for ID and any provided documents", "required_inputs": {"user_reference": "CLM90452"}, "evidence_category": "document_validation"}
+                        {"api_id": "trustid_create_guest_link", "api_name": "Create Guest Link", "rationale": "Document authenticity check for ID and any provided documents", "required_inputs": {"user_reference": "CLM90452"}, "evidence_category": "document_validation"}
                     ],
                     "manual_tasks": [
                         {"task_id": "manual_vehicle_inspection", "description": "Full vehicle inspection via independent engineer report", "rationale": "Definitive assessment of actual damage vs claimed damage"},
@@ -316,7 +314,6 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
         return json.dumps({
             "task_tree_title": "First-Round Intelligence Collection \u2014 CLM90452",
             "claim_reference": "CLM90452",
-            "total_first_round_cost_gbp": 7.85,
             "groups": [
                 {
                     "group_number": 1,
@@ -325,11 +322,11 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "gate": "STOP_IF_FAILS",
                     "gate_description": "If identity OR coverage invalid, STOP INVESTIGATION. If clean, proceed.",
                     "tasks": [
-                        {"task_id": "T001", "task_type": "manual", "api_id": None, "description": "Confirm policy active at date of loss; verify Motor Comprehensive covers rear-end collisions; check for exclusions relevant to pre-existing damage", "cost_gbp": 0, "required_inputs": {}, "expected_output": "Policy and coverage eligibility confirmation"},
-                        {"task_id": "T002", "task_type": "api", "api_id": "rms_people_search", "description": "Verify insured driver identity \u2014 James Walker, DOB 1988-04-12", "cost_gbp": 2.50, "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12"}, "expected_output": "Identity confirmation, address history, historical matches"},
-                        {"task_id": "T003", "task_type": "api", "api_id": "telesign_phoneid", "description": "Validate phone number +447700900123 \u2014 existence and routing status", "cost_gbp": 0.50, "required_inputs": {"phone_number": "+447700900123"}, "expected_output": "Phone type, carrier, validation status"},
-                        {"task_id": "T004", "task_type": "api", "api_id": "debounce_disposable", "description": "Check if j.walker88@email.co.uk is a disposable email", "cost_gbp": 0.10, "required_inputs": {"email": "j.walker88@email.co.uk"}, "expected_output": "Disposable status"},
-                        {"task_id": "T005", "task_type": "api", "api_id": "debounce_email_validation", "description": "Validate email deliverability and domain", "cost_gbp": 0.25, "required_inputs": {"email": "j.walker88@email.co.uk"}, "expected_output": "Email validity, MX records, deliverability"}
+                        {"task_id": "T001", "task_type": "manual", "api_id": None, "description": "Confirm policy active at date of loss; verify Motor Comprehensive covers rear-end collisions; check for exclusions relevant to pre-existing damage", "required_inputs": {}, "expected_output": "Policy and coverage eligibility confirmation"},
+                        {"task_id": "T002", "task_type": "api", "api_id": "rms_people_search", "description": "Verify insured driver identity \u2014 James Walker, DOB 1988-04-12", "required_inputs": {"full_name": "James Walker", "date_of_birth": "1988-04-12"}, "expected_output": "Identity confirmation, address history, historical matches"},
+                        {"task_id": "T003", "task_type": "api", "api_id": "telesign_phoneid", "description": "Validate phone number +447700900123 \u2014 existence and routing status", "required_inputs": {"phone_number": "+447700900123"}, "expected_output": "Phone type, carrier, validation status"},
+                        {"task_id": "T004", "task_type": "api", "api_id": "debounce_disposable", "description": "Check if j.walker88@email.co.uk is a disposable email", "required_inputs": {"email": "j.walker88@email.co.uk"}, "expected_output": "Disposable status"},
+                        {"task_id": "T005", "task_type": "api", "api_id": "debounce_email_validation", "description": "Validate email deliverability and domain", "required_inputs": {"email": "j.walker88@email.co.uk"}, "expected_output": "Email validity, MX records, deliverability"}
                     ]
                 },
                 {
@@ -339,9 +336,9 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "gate": "STOP_IF_FAILS",
                     "gate_description": "If VRN invalid or prior structural damage found, STOP or escalate. If clean, proceed.",
                     "tasks": [
-                        {"task_id": "T006", "task_type": "api", "api_id": "dvla_vehicle_enquiry", "description": "Verify vehicle registration and MOT legitimacy for VRN AB12CDE", "cost_gbp": 0.00, "required_inputs": {"vrn": "AB12CDE"}, "expected_output": "Registration details, make/model, tax/MOT status, write-off history"},
-                        {"task_id": "T007", "task_type": "api", "api_id": "ava_vehicle_data", "description": "Retrieve MOT history and structural advisories for AB12CDE", "cost_gbp": 1.50, "required_inputs": {"vrn": "AB12CDE"}, "expected_output": "Full MOT/specs/history, rear structural vulnerability assessment"},
-                        {"task_id": "T008", "task_type": "api", "api_id": "experian_automotive_velocity", "description": "Retrieve deep vehicle damage/history profile for AB12CDE", "cost_gbp": 2.50, "required_inputs": {"vrn": "AB12CDE"}, "expected_output": "Technical damage propensity, historical damage markers, valuation"}
+                        {"task_id": "T006", "task_type": "api", "api_id": "dvla_vehicle_enquiry", "description": "Verify vehicle registration and MOT legitimacy for VRN AB12CDE", "required_inputs": {"vrn": "AB12CDE"}, "expected_output": "Registration details, make/model, tax/MOT status, write-off history"},
+                        {"task_id": "T007", "task_type": "api", "api_id": "ava_vehicle_data", "description": "Retrieve MOT history and structural advisories for AB12CDE", "required_inputs": {"vrn": "AB12CDE"}, "expected_output": "Full MOT/specs/history, rear structural vulnerability assessment"},
+                        {"task_id": "T008", "task_type": "api", "api_id": "experian_automotive_velocity", "description": "Retrieve deep vehicle damage/history profile for AB12CDE", "required_inputs": {"vrn": "AB12CDE"}, "expected_output": "Technical damage propensity, historical damage markers, valuation"}
                     ]
                 },
                 {
@@ -351,9 +348,9 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "gate": "STOP_IF_FAILS",
                     "gate_description": "If narrative inconsistent OR early damage mismatch, STOP or escalate. If plausible, proceed.",
                     "tasks": [
-                        {"task_id": "T009", "task_type": "manual", "api_id": None, "description": "FNOL vs claim narrative check \u2014 validate accident description, confirm rear-end dynamics are plausible, assess 3-day reporting delay", "cost_gbp": 0, "required_inputs": {}, "expected_output": "Narrative consistency assessment"},
-                        {"task_id": "T010", "task_type": "manual", "api_id": None, "description": "Early damage logic check \u2014 compare claimed parts vs typical rear-end impact damage, identify any obviously unrelated items", "cost_gbp": 0, "required_inputs": {}, "expected_output": "Damage plausibility assessment"},
-                        {"task_id": "T011", "task_type": "manual", "api_id": None, "description": "Basic document sufficiency check \u2014 request itemised repair estimate, pre-repair photos, and garage details", "cost_gbp": 0, "required_inputs": {}, "expected_output": "Document completeness confirmation"}
+                        {"task_id": "T009", "task_type": "manual", "api_id": None, "description": "FNOL vs claim narrative check \u2014 validate accident description, confirm rear-end dynamics are plausible, assess 3-day reporting delay", "required_inputs": {}, "expected_output": "Narrative consistency assessment"},
+                        {"task_id": "T010", "task_type": "manual", "api_id": None, "description": "Early damage logic check \u2014 compare claimed parts vs typical rear-end impact damage, identify any obviously unrelated items", "required_inputs": {}, "expected_output": "Damage plausibility assessment"},
+                        {"task_id": "T011", "task_type": "manual", "api_id": None, "description": "Basic document sufficiency check \u2014 request itemised repair estimate, pre-repair photos, and garage details", "required_inputs": {}, "expected_output": "Document completeness confirmation"}
                     ]
                 },
                 {
@@ -363,19 +360,59 @@ def _mock_llm_response(system_prompt: str, user_prompt: str) -> str:
                     "gate": "OPTIONAL_STOP",
                     "gate_description": "If behavioural anomalies or high online risk, escalate early. If clean, proceed to next stage.",
                     "tasks": [
-                        {"task_id": "T012", "task_type": "api", "api_id": "pipl_search", "description": "Behavioural indicators \u2014 driver digital footprint validation", "cost_gbp": 2.00, "required_inputs": {"full_name": "James Walker"}, "expected_output": "Social media profiles, online presence, identity consistency"},
-                        {"task_id": "T013", "task_type": "api", "api_id": "zenserp_search", "description": "Open-source event/vehicle screening \u2014 prior damage postings, local accident news, garage reviews", "cost_gbp": 0.25, "required_inputs": {"search_query": "j.walker88@email.co.uk"}, "expected_output": "Online mentions, vehicle history postings, repairer reviews"}
+                        {"task_id": "T012", "task_type": "api", "api_id": "pipl_search", "description": "Behavioural indicators \u2014 driver digital footprint validation", "required_inputs": {"full_name": "James Walker"}, "expected_output": "Social media profiles, online presence, identity consistency"},
+                        {"task_id": "T013", "task_type": "api", "api_id": "zenserp_search", "description": "Open-source event/vehicle screening \u2014 prior damage postings, local accident news, garage reviews", "required_inputs": {"search_query": "j.walker88@email.co.uk"}, "expected_output": "Online mentions, vehicle history postings, repairer reviews"}
                     ]
                 }
             ],
             "consolidated_risk_note": "This first-round investigation will establish: Identity risk (PASS/FAIL via RMS + Telesign + Debounce), Vehicle legitimacy (PASS/FAIL via DVLA + AVA + Experian Automotive), Narrative plausibility (PASS/FAIL via FNOL review + damage logic check), Damage plausibility (PASS/FAIL via engineering assessment of low-speed impact vs structural claims), and Behavioural indicators (PASS/FAIL via PIPL + Zenserp OSINT). The consolidated risk profile will determine whether to proceed to deeper investigation (Layer 1b/2), early escalation for suspected exaggeration, or halt if the claim fails on coverage or identity grounds.",
             "next_stage_recommendations": [
                 "If all groups pass cleanly, proceed to Layer 1b/2 for baseline corroboration including repair estimate benchmarking, vehicle technical assessment, and financial motive checks",
-                "If fraud indicators emerge (identity mismatch, behavioural anomalies, prior damage history), escalate to Escalation Gate for supervisor review before committing Layer 2 budget",
-                "If vehicle history reveals prior structural damage or write-off status, request independent engineer inspection and halt further API spend until inspection complete",
+                "If fraud indicators emerge (identity mismatch, behavioural anomalies, prior damage history), escalate to Escalation Gate for supervisor review",
+                "If vehicle history reveals prior structural damage or write-off status, request independent engineer inspection",
                 "If narrative is inconsistent or damage pattern misaligned, escalate for suspected exaggeration and request independent engineering assessment"
             ]
         }, indent=2)
+
+    elif "quality-assurance evaluator" in system_prompt:
+        # Attempt-aware mock: reject on attempt 1, approve on attempt 2+
+        is_retry = "PRIOR EVALUATION ISSUES" in user_prompt and "N/A" not in user_prompt.split("PRIOR EVALUATION ISSUES")[1][:30]
+        if not is_retry:
+            # First attempt: REJECT with 2 critical issues
+            return json.dumps({
+                "approved": False,
+                "issues": [
+                    {
+                        "criterion": "SOP coverage",
+                        "description": "Mandatory SOP check 'mot_history' in Layer 2 has a corresponding api_task using mot_vehicle_tests, but Layer 1a mandatory check 'document_completeness' is missing a manual_task entry in the strategy for Layer 1a",
+                        "severity": "critical"
+                    },
+                    {
+                        "criterion": "Claim relevance",
+                        "description": "The claim summary highlights 'inflated repair estimate' as the primary concern, but no api_task or manual_task in Layers 0-1b explicitly addresses repair cost benchmarking or estimate validation — this is deferred entirely to Layer 2",
+                        "severity": "critical"
+                    },
+                    {
+                        "criterion": "API utilisation",
+                        "description": "Layer 1a re-uses rms_people_search which was already called in Layer 0 — consider whether the duplicate call adds value or could be replaced with a different check",
+                        "severity": "minor"
+                    }
+                ],
+                "guidance": "1. Add a manual_task in Layer 1a for document completeness review (check completeness of documents, request repair estimate details if missing, review VRN data from policy). 2. Add an early manual_task in Layer 1b to flag repair estimate concerns and begin preliminary cost benchmarking, rather than deferring all estimate validation to Layer 2."
+            }, indent=2)
+        else:
+            # Retry attempt: APPROVE with 1 minor issue (acknowledging fixes)
+            return json.dumps({
+                "approved": True,
+                "issues": [
+                    {
+                        "criterion": "API utilisation",
+                        "description": "Layer 1a re-uses rms_people_search which was already called in Layer 0 — consider whether the duplicate call adds value",
+                        "severity": "minor"
+                    }
+                ],
+                "guidance": ""
+            }, indent=2)
 
     else:
         return '{"error": "Unknown prompt type \u2014 no mock response available"}'
@@ -437,7 +474,7 @@ def load_sop_docx(filepath: str) -> str:
 
 
 def load_client_subscription(client_id: str) -> dict:
-    """Load a client subscription profile from data/clients/."""
+    """Load a client subscription profile from input/clients/."""
     clients_dir = config.CLIENTS_DIR
     for filename in os.listdir(clients_dir):
         if filename.endswith(".json"):

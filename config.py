@@ -33,26 +33,30 @@ MAX_TOKENS = 4096
 
 API_CATALOG_PATH = "input/api_catalog.json"
 SOP_DOCX_DIR = "input"
-CLIENTS_DIR = "data/clients"
+CLIENTS_DIR = "input/clients"
+SOP_CACHE_DIR = "input/sop_cache"
 
 # Maps claim type to SOP docx filename within SOP_DOCX_DIR
 CLAIM_TYPE_TO_SOP_DOCX = {
     "Motor Comprehensive": "Motor claim investigation Functional strategy.docx",
     "Motor Third Party": "Motor claim investigation Functional strategy.docx",
+    "Motor Comprehensive DLB": "DLB_Motor claim investigation SOP.docx",
+    "Motor Third Party DLB": "DLB_Motor claim investigation SOP.docx",
 }
 
 # =============================================================================
-# BUDGET & THRESHOLDS
+# STRATEGY EVALUATOR SETTINGS
 # =============================================================================
 
-# Default budget limit for investigations
-DEFAULT_BUDGET_LIMIT = 500
+# Maximum number of strategy retries before accepting the best-effort strategy
+MAX_STRATEGY_RETRIES = 2
+
+# =============================================================================
+# THRESHOLDS
+# =============================================================================
 
 # Fraud score threshold for SIU escalation
 FRAUD_ESCALATION_THRESHOLD = 0.8
-
-# Cost ratio threshold for optional checks (cost/claim_amount)
-COST_RATIO_THRESHOLD = 0.05
 
 # Fraud score threshold for including optional checks
 FRAUD_SCORE_THRESHOLD = 0.7

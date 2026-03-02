@@ -1,0 +1,37 @@
+{
+  "claim_reference": "CLM33891",
+  "created_date": "2025-10-22",
+  "loss_date": "2025-10-15",
+  "referral_type": "Identity Alert",
+  "business_area": "Motor",
+  "claim_type": "Motor Comprehensive",
+  "reserve_gbp": 4200.00,
+  "incident": {
+    "location": "Manchester, Greater Manchester",
+    "details": "Theft of vehicle reported from residential driveway",
+    "concern_type": "Identity Fraud",
+    "circumstances": "The claimant reported their vehicle stolen from outside their home address overnight. During the claim process, the claimant's identity documentation raised concerns — the driving licence photo appears inconsistent with the person who attended the interview, and the address on file does not match electoral roll records.",
+    "concerns": "Suspected impersonation or fabricated identity. The claimant may not be the genuine policyholder. Identity documents may be forged or belong to another individual."
+  },
+  "parties": {
+    "insured_driver": {
+      "title": "Mr",
+      "first_name": "Daniel",
+      "last_name": "Morgan",
+      "full_name": "Daniel Morgan",
+      "date_of_birth": "1985-11-03",
+      "address": {
+        "line_1": "9 Wilmslow Road",
+        "city": "Manchester",
+        "postcode": "M14 5TQ",
+        "region": "uk"
+      },
+      "phone_number": "+447855098765",
+      "email": "d.morgan85@outlook.com"
+    }
+  },
+  "client": {
+    "client_id": "2",
+    "client_name": "ClaimSure Partners"
+  }
+}

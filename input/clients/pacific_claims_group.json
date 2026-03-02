@@ -1,0 +1,23 @@
+{
+  "client_id": "3",
+  "client_name": "Pacific Claims Group",
+  "subscribed_apis": [
+    "globaldata_person_history",
+    "globaldata_enhanced_record_plus",
+    "motorweb_auto_description",
+    "vehicleid_lookup_by_plate",
+    "telesign_phoneid",
+    "telesign_live",
+    "telesign_score",
+    "debounce_disposable",
+    "debounce_email_validation",
+    "emailage_query",
+    "zenserp_search",
+    "pipl_search",
+    "trustid_create_guest_link",
+    "trustid_create_document_container",
+    "trustid_create_document",
+    "trustid_upload_image",
+    "trustid_publish_document"
+  ]
+}
