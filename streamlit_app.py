@@ -256,8 +256,8 @@ for _aid, _api in _apis_flat_raw.items():
 # ---------------------------------------------------------------------------
 # Tabs
 # ---------------------------------------------------------------------------
-tab1, tab2, tab3, tab4 = st.tabs(
-    ["📋 Claim Brief", "🗂 Investigation Plan", "✅ First Round Tasks", "📊 Outcome"]
+tab1, tab2 = st.tabs(
+    ["📋 Claim Brief", "🗂 Investigation Plan"]
 )
 
 # ===========================================================================
@@ -400,8 +400,9 @@ with tab2:
                 st.markdown(f"**Gate:** *{gate_display}*")
 
 # ===========================================================================
-# TAB 3 — First Round Task Plan
+# TAB 3 — First Round Task Plan (disabled — restore tab3 in st.tabs() to re-enable)
 # ===========================================================================
+'''
 with tab3:
     st.markdown(
         "*The following tasks form the first round of investigation. "
@@ -651,10 +652,12 @@ with tab3:
         st.markdown("#### Next Stage Recommendations")
         for rec in next_stage:
             st.markdown(f"- {rec}")
+'''
 
 # ===========================================================================
-# TAB 4 — Outcome
+# TAB 4 — Outcome (disabled — restore tab4 in st.tabs() to re-enable)
 # ===========================================================================
+'''
 with tab4:
     validation = claim.get("validation", {})
     evaluation = claim.get("evaluation", {})
@@ -739,3 +742,4 @@ with tab4:
         st.markdown("#### Next Stage Recommendations")
         for i, rec in enumerate(next_stage, 1):
             st.markdown(f"{i}. {rec}")
+'''
