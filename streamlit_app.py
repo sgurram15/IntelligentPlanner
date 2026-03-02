@@ -402,344 +402,344 @@ with tab2:
 # ===========================================================================
 # TAB 3 — First Round Task Plan (disabled — restore tab3 in st.tabs() to re-enable)
 # ===========================================================================
-'''
-with tab3:
-    st.markdown(
-        "*The following tasks form the first round of investigation. "
-        "Each group has a gate condition that determines whether to proceed.*"
-    )
-    st.markdown("")
-
-    task_tree = claim.get("task_tree", {})
-    groups = task_tree.get("groups", [])
-
-    # -----------------------------------------------------------------------
-    # Execution Dispatch Summary
-    # -----------------------------------------------------------------------
-    all_api_tasks: list[tuple[str, dict]] = []  # (group_name, task)
-    total_manual = 0
-    for g in groups:
-        for t in g.get("tasks", []):
-            if t.get("task_type") == "api":
-                all_api_tasks.append((g.get("group_name", ""), t))
-            else:
-                total_manual += 1
-
-    total_tasks = len(all_api_tasks) + total_manual
-
-    # Stat bar
-    st.markdown(
-        f'<div style="display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap;">'
-        f'<div style="background:#eef2ff; border-radius:6px; padding:8px 16px; text-align:center;">'
-        f'<div style="font-size:1.4em; font-weight:700; color:#1565C0;">{total_tasks}</div>'
-        f'<div style="font-size:0.75em; color:#666; text-transform:uppercase;">Total Tasks</div>'
-        f'</div>'
-        f'<div style="background:#e8f5e9; border-radius:6px; padding:8px 16px; text-align:center;">'
-        f'<div style="font-size:1.4em; font-weight:700; color:#2e7d32;">{len(all_api_tasks)}</div>'
-        f'<div style="font-size:0.75em; color:#666; text-transform:uppercase;">API Calls</div>'
-        f'</div>'
-        f'<div style="background:#f3e5f5; border-radius:6px; padding:8px 16px; text-align:center;">'
-        f'<div style="font-size:1.4em; font-weight:700; color:#7B1FA2;">{total_manual}</div>'
-        f'<div style="font-size:0.75em; color:#666; text-transform:uppercase;">Manual Actions</div>'
-        f'</div>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-
-    # Dispatch table — what the execution agent will actually fire
-    if all_api_tasks:
-        with st.expander("📡 API Execution Dispatch Table — exact payloads that will be sent", expanded=True):
-            st.markdown(
-                "<div style='font-size:0.85em; color:#555; margin-bottom:10px;'>"
-                "These are the pre-populated API calls ready for the execution agent. "
-                "Each row shows the exact input data that will be submitted."
-                "</div>",
-                unsafe_allow_html=True,
-            )
-
-            header = (
-                "<table style='width:100%; border-collapse:collapse; font-size:0.88em;'>"
-                "<thead><tr style='background:#eef2ff; text-align:left;'>"
-                "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>API</th>"
-                "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Provider</th>"
-                "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Group</th>"
-                "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Input Data</th>"
-                "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Returns</th>"
-                "</tr></thead><tbody>"
-            )
-
-            rows_html = ""
-            for i, (group_name, t) in enumerate(all_api_tasks):
-                api_id = t.get("api_id", "")
-                details = api_details_map.get(api_id, {})
-                api_name = details.get("api_name", api_id)
-                provider = details.get("provider", "—")
-                category = details.get("category", "")
-                output_summary = details.get("output_summary", "—")
-                inputs = t.get("required_inputs", {})
-
-                cat_badge = get_category_badge(category) if category else ""
-                inputs_html = (
-                    " &nbsp;·&nbsp; ".join(
-                        f'<code style="background:#f0f0f0; padding:1px 5px; border-radius:3px;">'
-                        f'{k}: {v}</code>'
-                        for k, v in inputs.items()
-                    )
-                    if inputs else "<em>none</em>"
-                )
-
-                row_bg = "#ffffff" if i % 2 == 0 else "#fafafa"
-                rows_html += (
-                    f'<tr style="background:{row_bg}; vertical-align:top;">'
-                    f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; font-weight:600;">'
-                    f'{api_name}&nbsp;{cat_badge}</td>'
-                    f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; color:#555;">'
-                    f'{provider}</td>'
-                    f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; color:#555; font-size:0.9em;">'
-                    f'{group_name}</td>'
-                    f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0;">'
-                    f'{inputs_html}</td>'
-                    f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; color:#444; font-size:0.9em;">'
-                    f'{output_summary}</td>'
-                    f'</tr>'
-                )
-
-            st.markdown(
-                header + rows_html + "</tbody></table>",
-                unsafe_allow_html=True,
-            )
-
-    st.markdown("---")
-
-    # -----------------------------------------------------------------------
-    # Task Groups
-    # -----------------------------------------------------------------------
-    if not groups:
-        st.info("No task groups found for this claim.")
-    else:
-        for group in groups:
-            gate_type = group.get("gate", "")
-            gate_desc = group.get("gate_description", "")
-            group_name = group.get("group_name", "")
-            group_num = group.get("group_number", "")
-            tasks = group.get("tasks", [])
-
-            manual_list = [t for t in tasks if t.get("task_type") != "api"]
-            api_list    = [t for t in tasks if t.get("task_type") == "api"]
-
-            gs = GATE_STYLES.get(gate_type, DEFAULT_GATE_STYLE)
-
-            # --- Group header ---
-            st.markdown(
-                f'<div style="background:{gs["bg"]}; border:1px solid {gs["border"]};'
-                f' border-radius:8px; padding:16px; margin-bottom:6px;">'
-                f'<div style="display:flex; justify-content:space-between; align-items:center;'
-                f' flex-wrap:wrap; gap:6px; margin-bottom:6px;">'
-                f'<strong style="font-size:1.05em;">Group {group_num}: {group_name}</strong>'
-                f'<span style="background:{gs["badge_bg"]}; color:white; padding:3px 12px;'
-                f' border-radius:12px; font-size:0.8em; font-weight:600; white-space:nowrap;">'
-                f'{gs["badge_label"]}</span>'
-                f'</div>'
-                f'<div style="font-size:0.9em; color:#555; font-style:italic;">{gate_desc}</div>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-
-            # --- Manual actions ---
-            if manual_list:
-                manual_html = (
-                    '<div style="background:#fafafa; border:1px solid #e0e0e0;'
-                    ' border-radius:6px; padding:12px 14px; margin-bottom:6px;">'
-                    '<div style="font-size:0.8em; text-transform:uppercase; letter-spacing:0.05em;'
-                    ' color:#888; font-weight:600; margin-bottom:8px;">👤 Manual Actions</div>'
-                )
-                for t in manual_list:
-                    expected = t.get("expected_output", "")
-                    expected_html = (
-                        f'<div style="font-size:0.8em; color:#888; margin-top:2px; margin-left:14px;">'
-                        f'↳ {expected}</div>'
-                    ) if expected else ""
-                    manual_html += (
-                        f'<div style="padding:5px 0; border-bottom:1px solid #eeeeee;">'
-                        f'{t.get("description", "")}'
-                        f'{expected_html}'
-                        f'</div>'
-                    )
-                manual_html += "</div>"
-                st.markdown(manual_html, unsafe_allow_html=True)
-
-            # --- API calls ---
-            if api_list:
-                api_section_html = (
-                    '<div style="background:#f0f8ff; border:1px solid #bbdefb;'
-                    ' border-radius:6px; padding:12px 14px; margin-bottom:6px;">'
-                    '<div style="font-size:0.8em; text-transform:uppercase; letter-spacing:0.05em;'
-                    ' color:#1565C0; font-weight:600; margin-bottom:8px;">🤖 API Calls</div>'
-                )
-                for t in api_list:
-                    api_id = t.get("api_id", "")
-                    details = api_details_map.get(api_id, {})
-                    api_name = details.get("api_name", api_id)
-                    provider = details.get("provider", "")
-                    category = details.get("category", "")
-                    output_summary = details.get("output_summary", "")
-                    inputs = t.get("required_inputs", {})
-                    description = t.get("description", "")
-
-                    cat_badge = get_category_badge(category) if category else ""
-                    provider_span = (
-                        f'<span style="color:#888; font-size:0.8em; margin-left:4px;">'
-                        f'{provider}</span>'
-                    ) if provider else ""
-
-                    if inputs:
-                        inputs_html = " &nbsp;·&nbsp; ".join(
-                            f'<code style="background:#dbeafe; color:#1e3a5f; padding:1px 6px;'
-                            f' border-radius:3px; font-size:0.9em;">{k}: {v}</code>'
-                            for k, v in inputs.items()
-                        )
-                        sending_html = (
-                            f'<div style="font-size:0.82em; margin-top:4px;">'
-                            f'📥 <strong>Sending:</strong> {inputs_html}</div>'
-                        )
-                    else:
-                        sending_html = ""
-
-                    returns_html = (
-                        f'<div style="font-size:0.82em; color:#2e7d32; margin-top:3px;">'
-                        f'📤 <strong>Returns:</strong> {output_summary}</div>'
-                    ) if output_summary else ""
-
-                    api_section_html += (
-                        f'<div style="padding:8px 0; border-bottom:1px solid #bbdefb;">'
-                        f'<div style="display:flex; align-items:center; gap:6px;'
-                        f' flex-wrap:wrap; margin-bottom:3px;">'
-                        f'<span style="font-weight:600; color:#1565C0;">{api_name}</span>'
-                        f'{cat_badge}'
-                        f'{provider_span}'
-                        f'</div>'
-                        f'<div style="font-size:0.85em; color:#444;">{description}</div>'
-                        f'{sending_html}'
-                        f'{returns_html}'
-                        f'</div>'
-                    )
-                api_section_html += "</div>"
-                st.markdown(api_section_html, unsafe_allow_html=True)
-
-            st.markdown("")  # spacing between groups
-
-    # -----------------------------------------------------------------------
-    # Consolidated Risk Note
-    # -----------------------------------------------------------------------
-    risk_note = task_tree.get("consolidated_risk_note", "")
-    if risk_note:
-        st.markdown("---")
-        st.markdown(
-            f'<div style="background:#f5f5f5; border-left:4px solid #9e9e9e;'
-            f' border-radius:4px; padding:14px 16px;">'
-            f'<div style="font-weight:700; margin-bottom:6px; color:#333;">Risk Note</div>'
-            f'<div style="color:#444; font-size:0.9em; line-height:1.6;">{risk_note}</div>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
-
-    # -----------------------------------------------------------------------
-    # Next Stage Recommendations
-    # -----------------------------------------------------------------------
-    next_stage = task_tree.get("next_stage_recommendations", [])
-    if next_stage:
-        st.markdown("---")
-        st.markdown("#### Next Stage Recommendations")
-        for rec in next_stage:
-            st.markdown(f"- {rec}")
-'''
+# (disabled block below)
+# with tab3:
+#     st.markdown(
+#         "*The following tasks form the first round of investigation. "
+#         "Each group has a gate condition that determines whether to proceed.*"
+#     )
+#     st.markdown("")
+#
+#     task_tree = claim.get("task_tree", {})
+#     groups = task_tree.get("groups", [])
+#
+#     # -----------------------------------------------------------------------
+#     # Execution Dispatch Summary
+#     # -----------------------------------------------------------------------
+#     all_api_tasks: list[tuple[str, dict]] = []  # (group_name, task)
+#     total_manual = 0
+#     for g in groups:
+#         for t in g.get("tasks", []):
+#             if t.get("task_type") == "api":
+#                 all_api_tasks.append((g.get("group_name", ""), t))
+#             else:
+#                 total_manual += 1
+#
+#     total_tasks = len(all_api_tasks) + total_manual
+#
+#     # Stat bar
+#     st.markdown(
+#         f'<div style="display:flex; gap:16px; margin-bottom:16px; flex-wrap:wrap;">'
+#         f'<div style="background:#eef2ff; border-radius:6px; padding:8px 16px; text-align:center;">'
+#         f'<div style="font-size:1.4em; font-weight:700; color:#1565C0;">{total_tasks}</div>'
+#         f'<div style="font-size:0.75em; color:#666; text-transform:uppercase;">Total Tasks</div>'
+#         f'</div>'
+#         f'<div style="background:#e8f5e9; border-radius:6px; padding:8px 16px; text-align:center;">'
+#         f'<div style="font-size:1.4em; font-weight:700; color:#2e7d32;">{len(all_api_tasks)}</div>'
+#         f'<div style="font-size:0.75em; color:#666; text-transform:uppercase;">API Calls</div>'
+#         f'</div>'
+#         f'<div style="background:#f3e5f5; border-radius:6px; padding:8px 16px; text-align:center;">'
+#         f'<div style="font-size:1.4em; font-weight:700; color:#7B1FA2;">{total_manual}</div>'
+#         f'<div style="font-size:0.75em; color:#666; text-transform:uppercase;">Manual Actions</div>'
+#         f'</div>'
+#         f'</div>',
+#         unsafe_allow_html=True,
+#     )
+#
+#     # Dispatch table — what the execution agent will actually fire
+#     if all_api_tasks:
+#         with st.expander("📡 API Execution Dispatch Table — exact payloads that will be sent", expanded=True):
+#             st.markdown(
+#                 "<div style='font-size:0.85em; color:#555; margin-bottom:10px;'>"
+#                 "These are the pre-populated API calls ready for the execution agent. "
+#                 "Each row shows the exact input data that will be submitted."
+#                 "</div>",
+#                 unsafe_allow_html=True,
+#             )
+#
+#             header = (
+#                 "<table style='width:100%; border-collapse:collapse; font-size:0.88em;'>"
+#                 "<thead><tr style='background:#eef2ff; text-align:left;'>"
+#                 "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>API</th>"
+#                 "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Provider</th>"
+#                 "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Group</th>"
+#                 "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Input Data</th>"
+#                 "<th style='padding:8px 10px; border-bottom:2px solid #c5cae9;'>Returns</th>"
+#                 "</tr></thead><tbody>"
+#             )
+#
+#             rows_html = ""
+#             for i, (group_name, t) in enumerate(all_api_tasks):
+#                 api_id = t.get("api_id", "")
+#                 details = api_details_map.get(api_id, {})
+#                 api_name = details.get("api_name", api_id)
+#                 provider = details.get("provider", "—")
+#                 category = details.get("category", "")
+#                 output_summary = details.get("output_summary", "—")
+#                 inputs = t.get("required_inputs", {})
+#
+#                 cat_badge = get_category_badge(category) if category else ""
+#                 inputs_html = (
+#                     " &nbsp;·&nbsp; ".join(
+#                         f'<code style="background:#f0f0f0; padding:1px 5px; border-radius:3px;">'
+#                         f'{k}: {v}</code>'
+#                         for k, v in inputs.items()
+#                     )
+#                     if inputs else "<em>none</em>"
+#                 )
+#
+#                 row_bg = "#ffffff" if i % 2 == 0 else "#fafafa"
+#                 rows_html += (
+#                     f'<tr style="background:{row_bg}; vertical-align:top;">'
+#                     f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; font-weight:600;">'
+#                     f'{api_name}&nbsp;{cat_badge}</td>'
+#                     f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; color:#555;">'
+#                     f'{provider}</td>'
+#                     f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; color:#555; font-size:0.9em;">'
+#                     f'{group_name}</td>'
+#                     f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0;">'
+#                     f'{inputs_html}</td>'
+#                     f'<td style="padding:8px 10px; border-bottom:1px solid #e0e0e0; color:#444; font-size:0.9em;">'
+#                     f'{output_summary}</td>'
+#                     f'</tr>'
+#                 )
+#
+#             st.markdown(
+#                 header + rows_html + "</tbody></table>",
+#                 unsafe_allow_html=True,
+#             )
+#
+#     st.markdown("---")
+#
+#     # -----------------------------------------------------------------------
+#     # Task Groups
+#     # -----------------------------------------------------------------------
+#     if not groups:
+#         st.info("No task groups found for this claim.")
+#     else:
+#         for group in groups:
+#             gate_type = group.get("gate", "")
+#             gate_desc = group.get("gate_description", "")
+#             group_name = group.get("group_name", "")
+#             group_num = group.get("group_number", "")
+#             tasks = group.get("tasks", [])
+#
+#             manual_list = [t for t in tasks if t.get("task_type") != "api"]
+#             api_list    = [t for t in tasks if t.get("task_type") == "api"]
+#
+#             gs = GATE_STYLES.get(gate_type, DEFAULT_GATE_STYLE)
+#
+#             # --- Group header ---
+#             st.markdown(
+#                 f'<div style="background:{gs["bg"]}; border:1px solid {gs["border"]};'
+#                 f' border-radius:8px; padding:16px; margin-bottom:6px;">'
+#                 f'<div style="display:flex; justify-content:space-between; align-items:center;'
+#                 f' flex-wrap:wrap; gap:6px; margin-bottom:6px;">'
+#                 f'<strong style="font-size:1.05em;">Group {group_num}: {group_name}</strong>'
+#                 f'<span style="background:{gs["badge_bg"]}; color:white; padding:3px 12px;'
+#                 f' border-radius:12px; font-size:0.8em; font-weight:600; white-space:nowrap;">'
+#                 f'{gs["badge_label"]}</span>'
+#                 f'</div>'
+#                 f'<div style="font-size:0.9em; color:#555; font-style:italic;">{gate_desc}</div>'
+#                 f'</div>',
+#                 unsafe_allow_html=True,
+#             )
+#
+#             # --- Manual actions ---
+#             if manual_list:
+#                 manual_html = (
+#                     '<div style="background:#fafafa; border:1px solid #e0e0e0;'
+#                     ' border-radius:6px; padding:12px 14px; margin-bottom:6px;">'
+#                     '<div style="font-size:0.8em; text-transform:uppercase; letter-spacing:0.05em;'
+#                     ' color:#888; font-weight:600; margin-bottom:8px;">👤 Manual Actions</div>'
+#                 )
+#                 for t in manual_list:
+#                     expected = t.get("expected_output", "")
+#                     expected_html = (
+#                         f'<div style="font-size:0.8em; color:#888; margin-top:2px; margin-left:14px;">'
+#                         f'↳ {expected}</div>'
+#                     ) if expected else ""
+#                     manual_html += (
+#                         f'<div style="padding:5px 0; border-bottom:1px solid #eeeeee;">'
+#                         f'{t.get("description", "")}'
+#                         f'{expected_html}'
+#                         f'</div>'
+#                     )
+#                 manual_html += "</div>"
+#                 st.markdown(manual_html, unsafe_allow_html=True)
+#
+#             # --- API calls ---
+#             if api_list:
+#                 api_section_html = (
+#                     '<div style="background:#f0f8ff; border:1px solid #bbdefb;'
+#                     ' border-radius:6px; padding:12px 14px; margin-bottom:6px;">'
+#                     '<div style="font-size:0.8em; text-transform:uppercase; letter-spacing:0.05em;'
+#                     ' color:#1565C0; font-weight:600; margin-bottom:8px;">🤖 API Calls</div>'
+#                 )
+#                 for t in api_list:
+#                     api_id = t.get("api_id", "")
+#                     details = api_details_map.get(api_id, {})
+#                     api_name = details.get("api_name", api_id)
+#                     provider = details.get("provider", "")
+#                     category = details.get("category", "")
+#                     output_summary = details.get("output_summary", "")
+#                     inputs = t.get("required_inputs", {})
+#                     description = t.get("description", "")
+#
+#                     cat_badge = get_category_badge(category) if category else ""
+#                     provider_span = (
+#                         f'<span style="color:#888; font-size:0.8em; margin-left:4px;">'
+#                         f'{provider}</span>'
+#                     ) if provider else ""
+#
+#                     if inputs:
+#                         inputs_html = " &nbsp;·&nbsp; ".join(
+#                             f'<code style="background:#dbeafe; color:#1e3a5f; padding:1px 6px;'
+#                             f' border-radius:3px; font-size:0.9em;">{k}: {v}</code>'
+#                             for k, v in inputs.items()
+#                         )
+#                         sending_html = (
+#                             f'<div style="font-size:0.82em; margin-top:4px;">'
+#                             f'📥 <strong>Sending:</strong> {inputs_html}</div>'
+#                         )
+#                     else:
+#                         sending_html = ""
+#
+#                     returns_html = (
+#                         f'<div style="font-size:0.82em; color:#2e7d32; margin-top:3px;">'
+#                         f'📤 <strong>Returns:</strong> {output_summary}</div>'
+#                     ) if output_summary else ""
+#
+#                     api_section_html += (
+#                         f'<div style="padding:8px 0; border-bottom:1px solid #bbdefb;">'
+#                         f'<div style="display:flex; align-items:center; gap:6px;'
+#                         f' flex-wrap:wrap; margin-bottom:3px;">'
+#                         f'<span style="font-weight:600; color:#1565C0;">{api_name}</span>'
+#                         f'{cat_badge}'
+#                         f'{provider_span}'
+#                         f'</div>'
+#                         f'<div style="font-size:0.85em; color:#444;">{description}</div>'
+#                         f'{sending_html}'
+#                         f'{returns_html}'
+#                         f'</div>'
+#                     )
+#                 api_section_html += "</div>"
+#                 st.markdown(api_section_html, unsafe_allow_html=True)
+#
+#             st.markdown("")  # spacing between groups
+#
+#     # -----------------------------------------------------------------------
+#     # Consolidated Risk Note
+#     # -----------------------------------------------------------------------
+#     risk_note = task_tree.get("consolidated_risk_note", "")
+#     if risk_note:
+#         st.markdown("---")
+#         st.markdown(
+#             f'<div style="background:#f5f5f5; border-left:4px solid #9e9e9e;'
+#             f' border-radius:4px; padding:14px 16px;">'
+#             f'<div style="font-weight:700; margin-bottom:6px; color:#333;">Risk Note</div>'
+#             f'<div style="color:#444; font-size:0.9em; line-height:1.6;">{risk_note}</div>'
+#             f'</div>',
+#             unsafe_allow_html=True,
+#         )
+#
+#     # -----------------------------------------------------------------------
+#     # Next Stage Recommendations
+#     # -----------------------------------------------------------------------
+#     next_stage = task_tree.get("next_stage_recommendations", [])
+#     if next_stage:
+#         st.markdown("---")
+#         st.markdown("#### Next Stage Recommendations")
+#         for rec in next_stage:
+#             st.markdown(f"- {rec}")
+# (end disabled block)
 
 # ===========================================================================
 # TAB 4 — Outcome (disabled — restore tab4 in st.tabs() to re-enable)
 # ===========================================================================
-'''
-with tab4:
-    validation = claim.get("validation", {})
-    evaluation = claim.get("evaluation", {})
-    is_valid = validation.get("valid", False)
-    eval_approved = evaluation.get("approved", False)
-
-    if is_valid and eval_approved:
-        badge_bg, badge_border = "#e8f5e9", "#2e7d32"
-        badge_icon = "✅"
-        badge_title = "INVESTIGATION PLAN: VALID"
-        badge_sub = "All SOP layers covered · Budget compliant · Evaluator approved"
-    elif is_valid:
-        badge_bg, badge_border = "#e8f5e9", "#2e7d32"
-        badge_icon = "✅"
-        badge_title = "INVESTIGATION PLAN: VALID"
-        badge_sub = "All SOP layers covered"
-    else:
-        errors = validation.get("errors", [])
-        badge_bg, badge_border = "#ffebee", "#c62828"
-        badge_icon = "❌"
-        badge_title = "INVESTIGATION PLAN: INVALID"
-        badge_sub = " · ".join(errors) if errors else "Validation errors found"
-
-    st.markdown(
-        f"""<div style="background:{badge_bg}; border:2px solid {badge_border};
-                       border-radius:10px; padding:28px 32px; text-align:center;
-                       margin-bottom:28px;">
-            <div style="font-size:2.4em; margin-bottom:8px;">{badge_icon}</div>
-            <div style="font-size:1.5em; font-weight:700; color:{badge_border};">
-                {badge_title}
-            </div>
-            <div style="color:#555; margin-top:8px; font-size:0.95em;">{badge_sub}</div>
-        </div>""",
-        unsafe_allow_html=True,
-    )
-
-    # SOP Coverage pills
-    covered = validation.get("sop_layers_covered", [])
-    missing = validation.get("sop_layers_missing", [])
-    covered_sorted = sorted(set(covered), key=layer_sort_key)
-
-    st.markdown("#### SOP Coverage")
-    pills_html = '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;">'
-    for lid in covered_sorted:
-        col = get_layer_color(lid)
-        pills_html += (
-            f'<span style="background:{col}; color:white; padding:5px 16px;'
-            f' border-radius:16px; font-size:0.85em; font-weight:600;">'
-            f'Layer {lid}</span>'
-        )
-    for lid in sorted(set(missing), key=layer_sort_key):
-        pills_html += (
-            f'<span style="background:#ffebee; color:#c62828;'
-            f' border:1px solid #c62828; padding:5px 16px;'
-            f' border-radius:16px; font-size:0.85em; font-weight:600;">'
-            f'Layer {lid} ⚠️</span>'
-        )
-    pills_html += "</div>"
-    st.markdown(pills_html, unsafe_allow_html=True)
-
-    # Escalation Gate
-    escalation_gate = claim.get("client_sop", {}).get("escalation_gate", {})
-    if escalation_gate:
-        st.markdown("#### Escalation Gate")
-        gate_desc_text = escalation_gate.get("description", "")
-        high_action = escalation_gate.get("high_concern_action", "")
-        hyps = escalation_gate.get("hypotheses", [])
-
-        info_text = gate_desc_text
-        if high_action:
-            info_text += f" {high_action}."
-        if info_text:
-            st.info(info_text)
-        if hyps:
-            for hyp in hyps:
-                st.markdown(f"- {hyp}")
-
-    # Next Stage Recommendations
-    next_stage = claim.get("task_tree", {}).get("next_stage_recommendations", [])
-    if next_stage:
-        st.markdown("---")
-        st.markdown("#### Next Stage Recommendations")
-        for i, rec in enumerate(next_stage, 1):
-            st.markdown(f"{i}. {rec}")
-'''
+# (disabled block below)
+# with tab4:
+#     validation = claim.get("validation", {})
+#     evaluation = claim.get("evaluation", {})
+#     is_valid = validation.get("valid", False)
+#     eval_approved = evaluation.get("approved", False)
+#
+#     if is_valid and eval_approved:
+#         badge_bg, badge_border = "#e8f5e9", "#2e7d32"
+#         badge_icon = "✅"
+#         badge_title = "INVESTIGATION PLAN: VALID"
+#         badge_sub = "All SOP layers covered · Budget compliant · Evaluator approved"
+#     elif is_valid:
+#         badge_bg, badge_border = "#e8f5e9", "#2e7d32"
+#         badge_icon = "✅"
+#         badge_title = "INVESTIGATION PLAN: VALID"
+#         badge_sub = "All SOP layers covered"
+#     else:
+#         errors = validation.get("errors", [])
+#         badge_bg, badge_border = "#ffebee", "#c62828"
+#         badge_icon = "❌"
+#         badge_title = "INVESTIGATION PLAN: INVALID"
+#         badge_sub = " · ".join(errors) if errors else "Validation errors found"
+#
+#     st.markdown(
+#         f"""<div style="background:{badge_bg}; border:2px solid {badge_border};
+#                        border-radius:10px; padding:28px 32px; text-align:center;
+#                        margin-bottom:28px;">
+#             <div style="font-size:2.4em; margin-bottom:8px;">{badge_icon}</div>
+#             <div style="font-size:1.5em; font-weight:700; color:{badge_border};">
+#                 {badge_title}
+#             </div>
+#             <div style="color:#555; margin-top:8px; font-size:0.95em;">{badge_sub}</div>
+#         </div>""",
+#         unsafe_allow_html=True,
+#     )
+#
+#     # SOP Coverage pills
+#     covered = validation.get("sop_layers_covered", [])
+#     missing = validation.get("sop_layers_missing", [])
+#     covered_sorted = sorted(set(covered), key=layer_sort_key)
+#
+#     st.markdown("#### SOP Coverage")
+#     pills_html = '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;">'
+#     for lid in covered_sorted:
+#         col = get_layer_color(lid)
+#         pills_html += (
+#             f'<span style="background:{col}; color:white; padding:5px 16px;'
+#             f' border-radius:16px; font-size:0.85em; font-weight:600;">'
+#             f'Layer {lid}</span>'
+#         )
+#     for lid in sorted(set(missing), key=layer_sort_key):
+#         pills_html += (
+#             f'<span style="background:#ffebee; color:#c62828;'
+#             f' border:1px solid #c62828; padding:5px 16px;'
+#             f' border-radius:16px; font-size:0.85em; font-weight:600;">'
+#             f'Layer {lid} ⚠️</span>'
+#         )
+#     pills_html += "</div>"
+#     st.markdown(pills_html, unsafe_allow_html=True)
+#
+#     # Escalation Gate
+#     escalation_gate = claim.get("client_sop", {}).get("escalation_gate", {})
+#     if escalation_gate:
+#         st.markdown("#### Escalation Gate")
+#         gate_desc_text = escalation_gate.get("description", "")
+#         high_action = escalation_gate.get("high_concern_action", "")
+#         hyps = escalation_gate.get("hypotheses", [])
+#
+#         info_text = gate_desc_text
+#         if high_action:
+#             info_text += f" {high_action}."
+#         if info_text:
+#             st.info(info_text)
+#         if hyps:
+#             for hyp in hyps:
+#                 st.markdown(f"- {hyp}")
+#
+#     # Next Stage Recommendations
+#     next_stage = claim.get("task_tree", {}).get("next_stage_recommendations", [])
+#     if next_stage:
+#         st.markdown("---")
+#         st.markdown("#### Next Stage Recommendations")
+#         for i, rec in enumerate(next_stage, 1):
+#             st.markdown(f"{i}. {rec}")
+# (end disabled block)
